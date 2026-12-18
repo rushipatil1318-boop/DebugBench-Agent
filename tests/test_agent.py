@@ -1,3 +1,5 @@
+"""Use scripted replies to exercise real MCP calls without contacting a model."""
+
 import asyncio
 import json
 import sys

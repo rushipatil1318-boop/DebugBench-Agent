@@ -34,7 +34,7 @@ class Case:
         return self.tests[0].split("::")[0]
 
     def suite(self, tree):
-        # Keep network-dependent extractors and download tests out of the panel.
+        # Include nearby regression tests that can run with networking disabled.
         files = [self.test_file]
         if self.package == "youtube_dl":
             files += [f"test/test_{name}.py" for name in ("utils", "jsinterp", "InfoExtractor")]
@@ -126,6 +126,7 @@ def unpack(archive, dest):
 
 
 def prepare(case, base):
+    """Give the original and fixed revisions the same regression test."""
     buggy, fixed = base / "buggy", base / "fixed"
     for folder, sha in [(buggy, case.buggy), (fixed, case.fixed)]:
         unpack(source(case.repo, sha), folder)

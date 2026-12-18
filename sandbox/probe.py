@@ -1,4 +1,4 @@
-"""Runs under the historical interpreter. No model or provider credentials here."""
+"""Run pytest under Python 3.8 and return the test IDs, failures and optional debugger output."""
 
 import io
 import json
@@ -32,6 +32,7 @@ class Recorder:
         if not os.getenv("DB_PDB") or self.debug or report.when != "call":
             return
         # The command list is fixed. The model never gets a debugger prompt.
+        # A fixed command list lets us inspect the failure without an interactive shell.
         stream = io.StringIO()
         debug = pdb.Pdb(
             stdin=io.StringIO("where\nargs\np sorted(locals())\nquit\n"),

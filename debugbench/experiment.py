@@ -1,4 +1,4 @@
-"""Orchestration and durable records. Each case sees the same starting tree."""
+"""Run each strategy on a clean copy and save enough detail to resume a stopped run."""
 
 import asyncio
 import hashlib
@@ -28,6 +28,7 @@ def write_json(path, data):
 
 
 def describe_run(args, cases, chats, image):
+    # Resuming with different code could mix results from two experiments.
     digest = hashlib.sha256()
     for folder in ("debugbench", "sandbox", "data"):
         for path in sorted((ROOT / folder).glob("*")):
@@ -95,7 +96,7 @@ def attempt(
         )
         (directory / "candidate.diff").write_text(diff, encoding="utf-8")
         record["changed_files"] = sorted(changes)
-        # This is a review flag, not a judgment about whether an edit was necessary.
+        # A change in another file can be legitimate. Flag it for review without blocking it.
         nearby = {f.path for f in index.related(log)}
         record["off_context"] = bool(set(changes) - nearby) if nearby else None
         if pilot:

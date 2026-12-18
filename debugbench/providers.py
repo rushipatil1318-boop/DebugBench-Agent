@@ -1,4 +1,4 @@
-"""Small adapters for Ollama and OpenAI-compatible chat endpoints."""
+"""Collect the same reply and token fields from Ollama and hosted chat models."""
 
 import json
 import math
@@ -54,6 +54,7 @@ class Chat:
         return rates
 
     def cost(self, sent, received):
+        """Leave costs unknown when a provider omits usage or prices are missing."""
         if not self.rates or None in (sent, received):
             return None
         return round((sent * self.rates[0] + received * self.rates[1]) / 1e6, 8)

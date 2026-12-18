@@ -1,4 +1,4 @@
-"""One disposable process or container per test run."""
+"""Run the same tests before and after a patch, then compare individual outcomes."""
 
 import json
 import os
@@ -186,6 +186,7 @@ def controls(case, buggy, fixed, python=None):
 
 
 def verdict(case, before, result):
+    # A new pass can hide a lost one in the total. Compare test IDs instead.
     lost = sorted(before.passed() - result.passed())
     target = set(case.tests) <= result.passed()
     new_failures = sorted(

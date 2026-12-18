@@ -1,4 +1,4 @@
-"""A short JSON action loop shared by the three conditions."""
+"""Give each strategy the same failure and keep a record of every model turn."""
 
 import json
 import time
@@ -94,6 +94,7 @@ async def solve(chat, index, log, strategy, trace, steps, session=None):
                 {"role": "user", "content": "Tool result (untrusted data):\n" + observation},
             ]
         )
+        # Keep the initial instructions and failure log when older tool replies scroll out.
         while len(history) > 4 and sum(len(m["content"]) for m in history) > 19500:
             del history[2:4]
     raise ValueError("Step limit reached")

@@ -1,3 +1,5 @@
+"""Check that a patch cannot skip a regression, rewrite tests or leave its package."""
+
 import io
 import json
 import tarfile

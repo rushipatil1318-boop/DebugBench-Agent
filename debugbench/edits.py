@@ -1,4 +1,4 @@
-"""Apply anchored replacements atomically to a private copy and export a unified diff."""
+"""Validate each replacement in memory before writing a separate copy for testing."""
 
 import ast
 import difflib
@@ -49,6 +49,7 @@ def plan(tree, package, edits):
             raise ValueError("Expected distinct strings with a nonempty anchor")
         if len(old) + len(new) > 12000:
             raise Rejected("Replacement exceeds the character limit")
+        # A repeated snippet could silently change the wrong function.
         if modified[name].count(old) != 1:
             raise ValueError(f"Anchor must match exactly once in {name}")
         modified[name] = modified[name].replace(old, new, 1)

@@ -1,8 +1,12 @@
-# IntroClass debugging lab
+# Debugging ten small C programs
 
-Ten real submissions from four C assignments use one positive and one negative black-box input per submission. See cases.json for input, expected output and upstream paths. Original source and tests come from [IntroClass](https://github.com/BugZooOrg/IntroClass/tree/3f7125320fbe9f1a20fb65ff7dadad6d6ac37289) under the bundled BSD license.
+One program found the right median and still failed. When all three inputs were equal, [median-1c2bb3a4.c](median-1c2bb3a4.c) printed the answer three times. The checker expected one answer. That explains why one input marked positive in the original dataset failed here.
 
-Run the following from the repository root on a disposable Linux system. The script compiles the bundled sources with debug information and executes them on the host with a timeout. It never applies a model edit.
+These ten [IntroClass](../../THIRD_PARTY.md) submissions cover four assignments. Each has two [recorded inputs and expected answers](cases.json). GCC compiled all ten. The checker compared the sequence of answers while ignoring prompts. **Nine of 20 checks matched** and eleven differed. The [saved results](../../evidence/c.json) include the expected and observed answers.
+
+## Inspect a mismatch
+
+Run from the repository root on a disposable Linux machine with Python and GCC. These commands compile and execute the supplied programs directly on the host. A timeout limits each execution. The last two commands also need GDB.
 
 ```bash
 python extensions/c/run.py
@@ -10,6 +14,6 @@ python extensions/c/run.py --symbols --out runs/c-symbols.json
 python extensions/c/run.py --gdb --out runs/c-live.json
 ```
 
-The local checker compares extracted answer sequences to avoid false differences in prompts. A repeated answer is considered a mismatch. This differs from some of the original graders. In median-1c2bb3a4, the input with three equal values printed the same answer three times. This explains why 20 checks produced nine matches and eleven differences. All ten submissions compiled. Offline GDB 16.3 symbol lookup worked on every mismatch. The current environment blocked live process tracing. The live mode is intended for a machine with debugger access and stops just after the last input read to inspect the stack and local variables.
+The first command prints two outcomes per program in input order. Use `--symbols` to locate `main` without tracing a process. That worked for all eleven mismatches with GDB 16.3. Use `--gdb` on a machine that permits tracing to inspect the stack and local variables just after the final input read. Live tracing was unavailable during the pilot.
 
-These results describe a separate C debugging exercise. They are excluded from Python repair statistics.
+This exercise uses the [original submissions and license](LICENSE). It runs independently of the Python model comparison.

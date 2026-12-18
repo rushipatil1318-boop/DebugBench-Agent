@@ -1,3 +1,5 @@
+"""Run a single reproduction check, a model experiment or an offline report."""
+
 import argparse
 import json
 import subprocess
@@ -14,22 +16,45 @@ PILOT = [f"youtube-dl-{i}" for i in [1, 3, 4, 5, 6, 7, 11, 16]] + ["tqdm-3", "Py
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="python -m debugbench")
-    parser.add_argument("command", choices=["list", "controls", "pilot", "run", "report"])
-    parser.add_argument(
-        "--cases", nargs="+", help="Case IDs, or the word sample for the 10-case pilot"
+    parser = argparse.ArgumentParser(
+        prog="python -m debugbench",
+        description="Reproduce a Python bug and check whether a proposed fix passes its tests.",
+        epilog="First run: python -m debugbench controls --cases youtube-dl-5 --out runs/first",
     )
-    parser.add_argument("--limit", type=int)
-    parser.add_argument("--out", type=Path)
-    parser.add_argument("--models", nargs="+", choices=["ollama", "api"], default=["ollama"])
-    parser.add_argument("--strategies", nargs="+", choices=["S1", "S2", "S3"])
     parser.add_argument(
-        "--require-tool", action="store_true", help="Constrain S3 to start with a tool call"
+        "command",
+        choices=["list", "controls", "pilot", "run", "report"],
+        help="List bugs, check failures, propose edits, test patches or rebuild a report",
     )
-    parser.add_argument("--steps", type=int, default=6)
-    parser.add_argument("--ablations", action="store_true")
     parser.add_argument(
-        "--trusted-python", type=Path, help="Controls or pilot only. Never executes model edits."
+        "--cases", nargs="+", help="Case IDs, or 'sample' for the ten bugs in the pilot"
+    )
+    parser.add_argument("--limit", type=int, help="Stop after this many selected cases")
+    parser.add_argument("--out", type=Path, help="Directory to save, resume or read a run")
+    parser.add_argument(
+        "--models",
+        nargs="+",
+        choices=["ollama", "api"],
+        default=["ollama"],
+        help="Use local Ollama by default. Hosted models also need --allow-api",
+    )
+    parser.add_argument(
+        "--strategies",
+        nargs="+",
+        choices=["S1", "S2", "S3"],
+        help="S1 uses the log, S2 adds source context and S3 can call tools",
+    )
+    parser.add_argument(
+        "--require-tool", action="store_true", help="Ask S3 to use a tool on its first turn"
+    )
+    parser.add_argument("--steps", type=int, default=6, help="Maximum S3 turns per attempt (1-12)")
+    parser.add_argument(
+        "--ablations", action="store_true", help="Repeat S3 with each tool removed in turn"
+    )
+    parser.add_argument(
+        "--trusted-python",
+        type=Path,
+        help="Run trusted upstream code on the host for controls or pilot only",
     )
     parser.add_argument(
         "--allow-api", action="store_true", help="Allow remote prompts and possible charges"

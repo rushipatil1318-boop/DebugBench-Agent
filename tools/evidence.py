@@ -1,4 +1,4 @@
-"""Rebuild the public, offline pilot report from redacted observations."""
+"""Rebuild the chart, spreadsheets and offline report from the saved pilot runs."""
 
 import base64
 import html
@@ -96,22 +96,27 @@ def main():
     overview["median_s"] = overview.median_s.round(2)
     summary = overview.merge(pd.crosstab(trials.condition, trials.status), on="condition")
     parts = [
-        "<p><b>Qwen2.5-Coder 1.5B produced four applicable edits in 30 attempts.</b> All four still failed their target after individual review and replay. No successful repair was observed. This small CPU pilot used a local Python 3.8 environment. A Docker and paid API comparison remains open.</p>",
+        "<p><b>Four of 30 edits applied. None fixed the bug.</b> I tried Qwen2.5-Coder 1.5B on the same ten bugs with three different kinds of help. I checked the four edits that applied by rerunning the original tests in a separate Python 3.8 environment.</p>",
+        "<aside><strong>One change lost 12 hours.</strong> In youtube-dl-5, the patch stopped "
+        "the date parser from crashing. It read 11:15 PM as 11:15 AM. The original assertion "
+        "caught the error even though all 80 previously passing tests still passed.</aside>",
+        "<p>S1 saw the traceback. S2 also saw nearby functions when available. "
+        "S3 could read code, search, rerun tests and inspect the failure in a debugger.</p>",
         f'<img alt="Proposal outcomes and median seconds by strategy" src="data:image/png;base64,{image}">',
         "<h2>Same ten bugs, three strategies</h2>" + table(summary),
-        "<p>Blocked proposals targeted protected paths. Invalid replies failed format, anchor or syntax checks. Applicable edits matched the original source. The known_tokens column counts attempts with usage data. Times exclude test replay. Calls ran sequentially within each strategy, with some workloads overlapping on a shared CPU.</p>",
+        "<p>The harness blocked 14 proposals that tried to change tests. Another 12 had invalid formatting, unmatched source text or invalid Python. Times cover proposal generation only. Some runs shared a CPU, so treat timing differences as approximate.</p>",
         "<h2>What changed when the agent had to investigate?</h2>",
-        f"<p>S3 chose no tools in the main pilot. A second run required a tool on turn one, capped at three turns. It made {guided.tool_calls.sum()} calls across {len(guided)} cases. It requested a source read followed by a search each time. Nine reads targeted protected tests. None of the final edits applied.</p>",
+        f"<p>S3 chose no tools in the main pilot. A second run required a tool on turn one, capped at three turns. It made {guided.tool_calls.sum()} calls across {len(guided)} cases. It requested a source read followed by a search each time. Eight reads targeted tests and one targeted an installed dependency. Only one read reached project code. None of the final edits applied.</p>",
     ]
     if (DATA / "ablation.json").is_file():
         reduced = condense(read("ablation"))
         pairs = paired(reduced, pilot=True)
         pairs.to_csv(DATA / "ablations.csv", index=False)
         parts.append(
-            "<h2>Removing one tool at a time</h2><p>Separate three-case check. The comparison measures applicable proposals only. Delta is the full S3 rate minus the reduced rate, in percentage points. Removing file reads yielded a return type annotation. A separate replay still failed the assertion. Three pairs per tool cannot establish which tool improves repairs.</p>"
+            "<h2>Removing one tool at a time</h2><p>I compared three bugs per tool. Positive differences favor the full agent. The only edit that applied was a return type annotation proposed without file reads. The test still failed. These numbers measure whether a patch applied and cannot rank tools by fixes.</p>"
             + table(pairs)
         )
-    parts.append("<h2>Ten failure reviews</h2>")
+    parts.append("<h2>Why each attempt fell short</h2>")
     for review in read("reviews"):
         key = review["case"]
         sample = trials[trials.case.eq(key)]
@@ -140,7 +145,7 @@ def main():
     )
     template = (ROOT / "debugbench/report.html").read_text(encoding="utf-8")
     page = (
-        template.replace("@title@", "Can a small model repair real bugs?")
+        template.replace("@title@", "Can a small model fix a real bug?")
         .replace("@counts@", "48 screened · 42 reproducible · 10 in the model pilot")
         .replace("@body@", "".join(parts))
     )

@@ -1,3 +1,5 @@
+"""Check which attempts count and preserve review notes when reports are rebuilt."""
+
 import json
 
 import pandas as pd
@@ -56,7 +58,10 @@ def test_reports_keep_notes_and_escape_html(tmp_path):
         ),
     )
     report(tmp_path)
-    assert "<script>bad()" not in (tmp_path / "report.html").read_text()
+    page = (tmp_path / "report.html").read_text()
+    assert "<script>bad()" not in page
+    assert "Strategy" in page and "Total time (s)" in page
+    assert "elapsed_s" in pd.read_csv(tmp_path / "attempts.csv").columns
     notes = tmp_path / "review_queue.csv"
     frame = pd.read_csv(notes)
     frame["review_notes"] = "checked"

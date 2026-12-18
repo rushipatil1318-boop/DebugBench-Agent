@@ -1,68 +1,72 @@
 # DebugBench-Agent
 
-**Can a small coding model fix a real bug without breaking a passing test?**
+[![Test DebugBench](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml)
 
-A debugging benchmark for Python that compares a traceback, static code context and an agent with tools. It keeps reproduction failures, rejected edits, execution errors and successful repairs separate. You can inspect every attempted edit and see what the original tests did.
+**When an AI patch makes an error disappear, did it actually fix the bug?**
 
-**[Pilot report](evidence/DebugBench-Pilot.html)** · [Quick start](docs/setup.md) · [Experiment design](docs/method.md) · [Azure deployment](docs/azure.md) · [मराठी मार्गदर्शक](START-HERE-MR.md)
+I built DebugBench to find out. It’s a Python test harness that replays real failures from [BugsInPy](THIRD_PARTY.md), checks the model’s patch and tracks what happens to every test that used to pass.
 
-Download and open the HTML report locally. It works offline and includes ten case reviews.
+[Read the ten case notes](evidence/README.md) · [Run one bug](docs/setup.md) · [How scoring works](docs/method.md) · [मराठीत सुरुवात](START-HERE-MR.md)
 
-## What happened in the pilot
+## A patch that lost 12 hours
 
-Of 48 pinned BugsInPy cases, **42 reproduced** on Python 3.8.20. The target failed on the buggy checkout and passed on the upstream fixed checkout. The three projects contributed 35 youtube-dl cases, six tqdm cases and one PySnooper case. The other six cases remain visible in the [screening records](evidence/controls.json).
+In [youtube-dl-5](evidence/README.md#youtube-dl-5), a date parser crashed on `May 16, 2016 11:15 PM`. It called a method that doesn't exist on a tuple. Given just the traceback, the model suggested this one-line change.
 
-The pilot used the same ten eligible cases for each condition, running Qwen2.5-Coder 1.5B on a CPU through Ollama. Four proposals matched the source and produced valid Python. Each of those four one-line changes was reviewed and replayed individually in a separate local Python environment. **All four still failed the target.** The automated Docker evaluation, larger-model comparison and hosted API experiment remain to be run.
+```diff
+-        return calendar.timegm(timetuple.timetuple())
++        return calendar.timegm(timetuple)
+```
 
-| Condition | Attempts | Blocked test edits | Invalid edits | Applied | Verified repairs | Median proposal time |
-|---|---:|---:|---:|---:|---:|---:|
-| S1 · Traceback only | 10 | 6 | 2 | 2 | 0 | 2.85 s |
-| S2 · AST context | 10 | 2 | 7 | 1 | 0 | 10.33 s |
-| S3 · Optional MCP tools | 10 | 6 | 3 | 1 | 0 | 3.87 s |
+The parser now returned a timestamp, but it treated **11:15 PM as 11:15 AM**. All 80 previously passing tests still passed. The original failing test caught the mistake.
 
-![Observed edit outcomes and proposal times](evidence/pilot.png)
+| Code under test | Result for the same input | Tests passing |
+|---|---|---:|
+| Original code | `AttributeError` | 80 |
+| Model patch | `1463397300` · 12 hours early | 80 |
+| Upstream fix | `1463440500` · correct | 81 |
 
-The most useful example was youtube-dl-5. The suggested patch removed a call to a nonexistent tuple method. The exception disappeared. The timestamp came back **43,200 seconds early** because the PM adjustment was still missing. Checking for a clean process exit or a changed exception would miss that distinction.
+That’s why the [scoring function](debugbench/runner.py) checks the original assertion as well as regressions. A skipped or missing test that used to pass also counts as a regression.
 
-S3 made zero tool calls when left to choose. A separate [guided run](evidence/guided.json) required a tool on the first turn and produced 20 calls across ten bugs. Nine reads requested protected test files. No guided proposal applied. In a separate three-case [tool-removal check](evidence/ablations.csv), the only applicable proposal added a type annotation. The original assertion still failed. These small samples cannot rank tools or models.
+## What happened across ten bugs?
 
-## Try it
+I checked 48 bugs from youtube-dl, tqdm and PySnooper. **42 reproduced** in the test environment. I picked ten of those and gave the same ten to Qwen2.5-Coder 1.5B through Ollama on a CPU, once per strategy.
 
-Use Python 3.12 and Docker on Linux, macOS or WSL2. Start with a control that needs no API key or model.
+| Strategy | What the model could use | Edits that applied | Verified fixes |
+|---|---|---:|---:|
+| S1 · Log only | Failing test and traceback | 2/10 | 0/10 |
+| S2 · Code context | S1 plus related functions and likely calls from Python’s syntax tree | 1/10 | 0/10 |
+| S3 · Agent | S1 plus tools to read, search, rerun tests and inspect a failure with pdb | 1/10 | 0/10 |
+
+Of 30 proposals, **14 tried to change tests** and 12 were invalid. I reviewed and replayed the four remaining edits in a separate Python environment. All four still failed the original test. Three of the four came from the same [subtitle bug](evidence/README.md#youtube-dl-16).
+
+![Outcomes for ten bugs per strategy and median time to produce an edit](evidence/pilot.png)
+
+The agent chose to answer immediately on all ten bugs. In a [follow-up run](evidence/README.md#did-the-agent-use-its-tools), I required it to investigate first. The harness blocked nine of ten reads because eight targeted tests and one targeted a dependency. I’d next check whether showing the production file paths helps the model find the right code.
+
+This pilot covers one small model. It can't tell us which strategy works best across models. The hosted API comparison and a full Docker rerun of model edits are still open.
+
+## Reproduce one failure
+
+With Python 3.12 and Docker running, try this from the repository root on Linux, macOS or WSL2. The first run downloads two source snapshots. You don't need a model or API key.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-lock.txt
-python -m pytest -q -m "not docker"
-python -m debugbench controls --cases youtube-dl-1 --out runs/first
+python -m debugbench controls --cases youtube-dl-5 --out runs/first
 ```
 
-With a local Ollama service, run a small repair experiment.
+Open `runs/first/report.html`. **Eligible** means the test caught the bug and passed on the upstream fix. To try the model yourself, follow the [Ollama setup](docs/setup.md#run-locally-with-ollama).
 
-```bash
-ollama pull qwen2.5-coder:1.5b
-python -m debugbench run --cases sample --steps 3 --out runs/sample
-```
+## Where to look in the code
 
-After [configuring the API and spending limits](docs/setup.md), `make benchmark` runs both backends, all three strategies and four S3 tool removals over the panel. This command can incur API fees. The CLI defaults to local inference. To regenerate only the public pilot report, use `python -m tools.evidence`.
-
-## How the parts fit
-
-| Component | Responsibility |
+| Question | Start here |
 |---|---|
-| [Dataset loader](debugbench/data.py) | Verify source trees at pinned commits and copy the fixed revision's regression test into the buggy checkout. |
-| [Test runner](debugbench/runner.py) | Run controls and candidate tests in separate containers. Compare individual test IDs, including newly skipped tests. |
-| [Context builder](debugbench/context.py) | Find enclosing functions and likely callers and callees from Python syntax trees. |
-| [Agent](debugbench/agent.py) and [MCP tools](debugbench/tools.py) | Limit turns, expose a restricted tool list, log observations and remove one tool per ablation. |
-| [Edit policy](debugbench/edits.py) | Only accept unique replacements in existing production files. Generate a reviewable diff. |
-| [Report](debugbench/report.py) | Write CSV, a PNG chart and a filterable HTML report. Pair ablations by bug and model. |
-| [C extension](extensions/c/README.md) | Compile ten IntroClass submissions and check real black-box inputs with optional GDB diagnostics. |
+| How does each attempt get the same failing test? | [Source snapshots](debugbench/data.py) and [experiment loop](debugbench/experiment.py) |
+| How does the agent decide what to inspect? | [Model turns](debugbench/agent.py), [AST search](debugbench/context.py) and [MCP tools](debugbench/tools.py) |
+| What prevents the model from rewriting the test? | [Edit validation](debugbench/edits.py) and [policy tests](tests/test_harness.py) |
+| How do I compare time, tokens, cost and tool use? | [Report generator](debugbench/report.py) and [attempt history](evidence/pilot.csv) |
 
-## Boundaries
+[GitHub Actions](.github/workflows/ci.yml) runs unit tests and a Docker integration test, then checks three real bugs. The [first run](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50303907483) passed all 41 tests and reproduced all three cases. These checks verify the harness. The table above measures the model.
 
-The offline panel covers selected test modules. Passing the panel cannot prove semantic correctness or full-project compatibility. Static call relationships are approximate. Public bugs may have been seen during training. The pilot used one small model on ten cases with partially overlapping CPU workloads. Cost and speed comparisons need a fresh, controlled run.
-
-The [CI workflow](.github/workflows/ci.yml) includes unit tests and a Docker integration check. Local validation passed 40 non-Docker tests. Docker was unavailable during the pilot. The [Azure scripts](azure/deploy.sh) passed syntax and offline plan checks. They have not been tested against a live subscription.
-
-[Data sources and attribution](THIRD_PARTY.md) · [Per-attempt CSV](evidence/pilot.csv) · [Model responses and replay results](evidence/proposals.json) · [Failure analysis](evidence/reviews.json)
+For a separate debugging exercise, see [ten C programs with GDB](extensions/c/README.md). The [Azure guide](docs/azure.md) covers running experiments on a VM. Only the offline deployment plan has been checked.

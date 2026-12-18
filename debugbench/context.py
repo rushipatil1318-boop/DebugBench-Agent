@@ -1,4 +1,4 @@
-"""Small static index. Name matching deliberately over-approximates dynamic dispatch."""
+"""Find functions near a traceback. Matching names can link unrelated methods."""
 
 import ast
 import re
@@ -83,6 +83,7 @@ class Index:
         calls = set(re.findall(r"\b([\w]+)\s*\(", log))
         hints = {name.removeprefix("test_") for _, _, name in frames}
 
+        # Prefer an exact stack frame over a name guessed from a test or a call.
         def score(f):
             if any(
                 path.endswith(f.path) and f.first <= int(line) <= f.last for path, line, _ in frames

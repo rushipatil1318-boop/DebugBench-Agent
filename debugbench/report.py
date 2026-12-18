@@ -1,4 +1,4 @@
-"""One row per attempt, with separate denominators for controls, proposals and repairs."""
+"""Turn saved attempts into a report that distinguishes proposals from verified fixes."""
 
 import base64
 import html
@@ -43,6 +43,7 @@ def summarize(rows, pilot):
 
 
 def paired(rows, pilot=False):
+    """Compare S3 with a missing tool only on cases both versions attempted."""
     positive = "applicable" if pilot else "fixed"
     records = []
     clean = rows.loc[rows.status != "provider_error"]
@@ -119,6 +120,26 @@ def load_attempts(files):
 
 
 def table(frame, name=""):
+    labels = {
+        "condition": "Strategy",
+        "model_s": "Model time (s)",
+        "elapsed_s": "Total time (s)",
+        "median_s": "Median time (s)",
+        "known_tokens": "Attempts with token counts",
+        "tokens_known": "Attempts with token counts",
+        "delta_pp": "Difference (percentage points)",
+        "target_buggy": "Original target tests",
+        "target_fixed": "Upstream target tests",
+        "buggy_pass": "Original passes",
+        "fixed_pass": "Upstream passes",
+        "ablated_only": "Only without tool",
+        "rate_pct": "Rate (%)",
+        "estimated_usd": "Estimated API cost (USD)",
+        "cost_usd": "API cost (USD)",
+        "replay": "Test after review",
+    }
+    # Keep the original field names in CSV files for scripts that read them.
+    frame = frame.rename(columns=lambda key: labels.get(key, key.replace("_", " ").capitalize()))
     return (
         '<div class="table">'
         + frame.to_html(
@@ -157,12 +178,12 @@ def report(root):
         png = plot(summary, pilot)
         (root / "comparison.png").write_bytes(png)
         desc = (
-            "Applicable means the edit matched the source and parsed. Candidate tests were not run by the pilot."
+            "An applicable edit matched the source and parsed as Python. Run the tests to find out if it works."
             if pilot
-            else "A fix passes every target and preserves prior passes in the selected regression panel."
+            else "A fix passes every target, keeps all earlier passes and introduces no new failures."
         )
         sections.append(
-            f"<p>{desc} Rates exclude provider failures. Blocked edits, invalid responses and test execution errors count as misses.</p>"
+            f"<p>{desc} The rate excludes provider failures. Blocked edits, invalid responses and test errors count as misses.</p>"
         )
         sections.append(
             '<img alt="Comparison of rates and median latency" src="data:image/png;base64,'
@@ -171,13 +192,13 @@ def report(root):
         )
         sections.append("<h2>Strategy comparison</h2>" + table(summary))
         sections.append(
-            "<p>Costs cover estimated model API fees only. A dash means usage or rates were unavailable. Flagged files fall outside the approximate call graph and need review.</p>"
+            "<p>A dash means usage or prices were unavailable. Cost estimates cover API fees only. Review flagged edits to see why the model changed a file outside the suggested context.</p>"
         )
         ablations = paired(rows, pilot)
         if not ablations.empty:
             ablations.to_csv(root / "ablations.csv", index=False)
             sections.append(
-                "<h2>Tool removal</h2><p>Delta is the full S3 rate minus the reduced rate, in percentage points on matched cases.</p>"
+                "<h2>Did removing a tool change the outcome?</h2><p>Positive values favor the full agent. Each row compares only bugs attempted both with and without the tool.</p>"
                 + table(ablations)
             )
         failures = rows.loc[~rows.status.isin(["fixed", "applicable"])].copy()
@@ -212,7 +233,10 @@ def report(root):
             )
         )
     sections.append(
-        "<h2>Source checks</h2>"
+        "<h2>Which bugs could we reproduce?</h2>"
+        "<p>Eligible means a target failed on the original code and all targets passed on "
+        "the upstream fix. At least one other test passed on the original code. "
+        "These checks happen before the model sees the failure.</p>"
         + table(
             controls.reindex(
                 columns=[

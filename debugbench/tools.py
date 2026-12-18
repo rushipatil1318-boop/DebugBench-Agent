@@ -1,4 +1,4 @@
-"""One private MCP server per attempt. No shell, debugger input or arbitrary test selection."""
+"""Expose only the tools allowed for this attempt through a private MCP server."""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -56,6 +56,7 @@ def create_server(index, case, omit=None, audit=None, trusted_python=None, *, pr
         """Show the original failure stack, arguments and local names via post-mortem pdb."""
         return original(debug=True).debug or "No debug frame"
 
+    # Keep the same public tool name when the pilot can only replay the original failure.
     if trusted_python or not previews:
         original_tests.__name__ = "run_tests"
     for fn in (

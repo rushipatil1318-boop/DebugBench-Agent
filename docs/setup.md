@@ -1,10 +1,27 @@
-# Running DebugBench-Agent
+# Run your first debugging experiment
+
+[Back to the project](../README.md) · [Read the existing results](../evidence/README.md) · [Scoring rules](method.md)
+
+| If you want to… | Use | What you need |
+|---|---|---|
+| See the available bugs | `list` | Python and the project dependencies |
+| Check that a bug is reproducible | `controls` | Docker |
+| Collect proposed edits without running them | `pilot` | Docker and a model |
+| Evaluate patches against the tests | `run` | Docker and a model |
+| Rebuild a report from saved results | `report` | An existing run directory |
 
 ## Start with one bug
 
-Use Linux, macOS or Ubuntu under WSL2. For Windows, enable Docker Desktop's WSL integration for your Ubuntu distribution and place this repository under your Linux home directory. Use Python 3.12 for the controller. Python 3.8.20 lives inside the test container because several snapshots rely on older standard library behavior. Only use that legacy interpreter in a disposable environment.
+Use Python 3.12 and Docker on Linux, macOS or Ubuntu under WSL2. On Windows, enable Docker Desktop's WSL integration and work inside your Linux home directory. Docker supplies the older Python 3.8.20 interpreter needed by the tests.
 
-From the project directory, with Docker running, execute the following.
+If you already have the project, open its root directory and skip the clone step.
+
+```bash
+git clone https://github.com/rushipatil1318-boop/DebugBench-Agent.git
+cd DebugBench-Agent
+```
+
+Install the dependencies and reproduce the timestamp bug. This step makes no model requests.
 
 ```bash
 python3.12 -m venv .venv
@@ -12,11 +29,12 @@ source .venv/bin/activate
 python -m pip install -r requirements-lock.txt
 python -m pytest -q -m "not docker"
 python -m debugbench list --limit 3
-python -m debugbench controls --cases youtube-dl-1 --out runs/first
-python -m pytest -q -m docker
+python -m debugbench controls --cases youtube-dl-5 --out runs/first
 ```
 
-Open `runs/first/report.html`. The control should be eligible. The first run downloads GitHub archives, verifies their content digests and builds an image. An error is recorded separately if the baseline cannot run. A failing assertion on the buggy revision is expected.
+On the first run, Docker builds the test image and the harness downloads and verifies both source snapshots. Look for `eligible` in the terminal and open `runs/first/report.html`. The original code should fail the timestamp test. The developer's fix should pass it. If the check stops early, inspect `runs/first/youtube-dl-5/control.json` and confirm that `docker info` works.
+
+Run `python -m pytest -q -m docker` for the separate integration test.
 
 ## Run locally with Ollama
 
@@ -36,11 +54,18 @@ python -m debugbench run --cases sample --steps 3 --out runs/sample
 python -m debugbench run --strategies S3 --require-tool --ablations --out runs/tools
 ```
 
-The first command compares three strategies on one case. The second runs the same ten IDs as the included pilot, this time with Docker verification. The third uses the whole panel and requires an initial investigation step. Change OLLAMA_MODEL to try a stronger coding model after pulling it. Run to a new directory when changing conditions.
+Start with the first command and open `runs/one/report.html`. It compares all three strategies on the timestamp bug.
+
+- The second command tests patches on the ten pilot cases in Docker.
+- The third runs S3 across the full catalog, requires a tool on the first turn and repeats the experiment with each tool removed in turn.
+
+To change models, pull the model, set `OLLAMA_MODEL` and choose a new output directory.
 
 ## Hosted API and local comparison
 
-The API adapter expects OpenAI-compatible Chat Completions, JSON object output and reported token counts. Use a model that supports these features. For Azure OpenAI v1, use the resource's HTTPS base ending in `/openai/v1`, set API_MODEL to the deployment name and choose the authentication header your endpoint accepts. Set API_AUTH to `api-key` for that header or leave it at `bearer`. The optional forced first tool also needs JSON schema support. The normal S3 loop uses plain JSON.
+**This step can cost money.** Before running the example, check your provider’s prices and spending limit. The provider receives public source excerpts, failure logs and tool output. Keep your key out of Git.
+
+Use a Chat Completions endpoint that supports JSON responses and reports token usage. For Azure OpenAI v1, replace the example base URL with your resource URL ending in `/openai/v1`. Set `API_MODEL` to the deployment name. Use `API_AUTH=api-key` if the endpoint requires that header. The default is `bearer`. Forcing a first tool call also requires JSON schema support.
 
 ```bash
 export API_BASE=https://api.openai.com/v1
@@ -54,13 +79,13 @@ export API_INPUT_USD_PER_MILLION API_OUTPUT_USD_PER_MILLION
 python -m debugbench run --models api --allow-api --cases youtube-dl-5 --strategies S1 --out runs/api-check
 ```
 
-The API receives public project snippets, test logs and tool observations. Use an account with a spending limit. Check endpoint pricing first. Once the one-case check succeeds, the full experiment is one command.
+Check the single response in `runs/api-check` before starting the full experiment. The next command can send up to **32 requests per eligible case per provider** at the six-step limit. It needs a running local Ollama service too.
 
 ```bash
 python -m debugbench run --models ollama api --allow-api --ablations --steps 6 --out runs/full
 ```
 
-For each eligible case and model, this requests S1, S2, full S3 and four tool removals. Up to 32 model calls per eligible case per provider are possible at six steps. Cost columns use the input and output rates you specify. Discounts, cache pricing, VM time and electricity are excluded. Missing prices or usage produce missing costs. Unset the key after use with `unset API_KEY`. No keys are needed for CI.
+For each eligible case and model, this requests S1, S2, full S3 and four tool removals. Cost columns use the input and output rates you specify. Discounts, cache pricing, VM time and electricity are excluded. Missing prices or usage produce missing costs. Unset the key after use with `unset API_KEY`. No keys are needed for CI.
 
 ## Repeat the proposal pilot
 

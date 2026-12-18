@@ -1,4 +1,4 @@
-"""Rebuild the candidate list from an unpacked, pinned BugsInPy snapshot."""
+"""Read test names from BugsInPy scripts without executing the scripts."""
 
 import json
 import re

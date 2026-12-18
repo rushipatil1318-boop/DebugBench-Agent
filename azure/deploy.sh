@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from local Bash / WSL. Only --apply creates billable resources.
+# Preview settings with --plan. Use --apply only when ready to pay for a new VM.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 region=${AZURE_LOCATION:-germanywestcentral}

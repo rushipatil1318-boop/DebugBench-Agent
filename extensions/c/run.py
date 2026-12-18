@@ -1,4 +1,4 @@
-"""Reproduce the two selected IntroClass black-box observations per C submission."""
+"""Compile each IntroClass program and compare its answers on two recorded inputs."""
 
 import argparse
 import json
@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def answers(kind, text):
+    # Ignore interactive prompts but keep repeated answers so duplicates still fail.
     patterns = {
         "median": r"(-?\d+) is the median",
         "smallest": r"(-?\d+) is the smallest",
@@ -90,9 +91,9 @@ def replay(case, work, debug, symbols):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--symbols", action="store_true")
-    parser.add_argument("--gdb", action="store_true")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--symbols", action="store_true", help="Locate main for each mismatch")
+    parser.add_argument("--gdb", action="store_true", help="Inspect locals after the last input")
     parser.add_argument("--out", type=Path, default=Path("runs/c.json"))
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
