@@ -1,0 +1,302 @@
+[
+  {
+    "program": "smallest-2694af73",
+    "tests": [
+      {
+        "test": "8",
+        "passed": true,
+        "expected": [
+          "-1"
+        ],
+        "observed": [
+          "-1"
+        ]
+      },
+      {
+        "test": "6",
+        "passed": false,
+        "expected": [
+          "2"
+        ],
+        "observed": [],
+        "symbols": "Line 9 of \"extensions/c/smallest-2694af73.c\" starts at address 0x1149 <main> and ends at 0x1151 <main+8>.\n4\t#include <stdio.h>\n5\t#include <math.h>\n6\t\n7\tint\n8\tmain(void)\n9\t{\n10\t\tint a, b, c, d;\n11\t\n12\t\tprintf(\"Please enter 4 numbers separated by spaces > \");\n13\t\tscanf(\"%d%d%d%d\", &a, &b, &c, &d);\n"
+      }
+    ]
+  },
+  {
+    "program": "smallest-30074a0e",
+    "tests": [
+      {
+        "test": "8",
+        "passed": true,
+        "expected": [
+          "-1"
+        ],
+        "observed": [
+          "-1"
+        ]
+      },
+      {
+        "test": "6",
+        "passed": false,
+        "expected": [
+          "2"
+        ],
+        "observed": [],
+        "symbols": "Line 6 of \"extensions/c/smallest-30074a0e.c\" starts at address 0x1159 <main> and ends at 0x1161 <main+8>.\n1\t/**/\n2\t\n3\t#include <stdio.h>\n4\t#include <math.h>\n5\t\n6\tint main () {\n7\t\n8\tint a, b, c, d;\n9\t\n10\t\t\tprintf(\"Please enter 4 numbers separated by spaces > \");\n"
+      }
+    ]
+  },
+  {
+    "program": "smallest-36d8008b",
+    "tests": [
+      {
+        "test": "8",
+        "passed": true,
+        "expected": [
+          "-1"
+        ],
+        "observed": [
+          "-1"
+        ]
+      },
+      {
+        "test": "6",
+        "passed": false,
+        "expected": [
+          "2"
+        ],
+        "observed": [
+          "3"
+        ],
+        "symbols": "Line 5 of \"extensions/c/smallest-36d8008b.c\" starts at address 0x1149 <main> and ends at 0x1151 <main+8>.\n1\t//\n2\t#include <stdio.h>\n3\t#include <math.h>\n4\t\n5\tint main() {\n6\t  int a, b, c, d, e;\n7\t  printf (\"Please enter 4 numbers separated by spaces > \");\n8\t  scanf (\"%d %d %d %d\",&a,&b,&c,&d);\n9\t  if (a<b && a<c && a<d)\n10\t    e=a;\n"
+      }
+    ]
+  },
+  {
+    "program": "median-0cea42f9",
+    "tests": [
+      {
+        "test": "3",
+        "passed": true,
+        "expected": [
+          "6"
+        ],
+        "observed": [
+          "6"
+        ]
+      },
+      {
+        "test": "7",
+        "passed": false,
+        "expected": [
+          "9"
+        ],
+        "observed": [],
+        "symbols": "Line 3 of \"extensions/c/median-0cea42f9.c\" starts at address 0x1149 <main> and ends at 0x1151 <main+8>.\n1\t//\n2\t#include <stdio.h>\n3\tint main(){\n4\t        int a,b,c;\n5\t        printf(\"Please enter 3 numbers separated by spaces > \");\n6\t        scanf(\"%d%d%d\",&a,&b,&c);\n7\t        if(((a>b)&&(a<c))||((a<b)&&(a>c)))\n8\t        printf(\"%d is the median\\n\",a);\n9\t        else if(((b>a)&&(b<c))||((b<a)&&(b>c)))\n10\t        printf(\"%d is the median\\n\",b);\n"
+      }
+    ]
+  },
+  {
+    "program": "median-1b31fa5c",
+    "tests": [
+      {
+        "test": "3",
+        "passed": true,
+        "expected": [
+          "6"
+        ],
+        "observed": [
+          "6"
+        ]
+      },
+      {
+        "test": "7",
+        "passed": false,
+        "expected": [
+          "9"
+        ],
+        "observed": [],
+        "symbols": "Line 6 of \"extensions/c/median-1b31fa5c.c\" starts at address 0x1149 <main> and ends at 0x1151 <main+8>.\n1\t/**/\n2\t\n3\t#include <stdio.h>\n4\t\n5\tint main(void)\n6\t{\n7\t\tint num1, num2, num3;\n8\t\n9\t\tprintf(\"Please enter 3 numbers separated by spaces > \");\n10\t\tscanf(\"%i %i %i\", &num1, &num2, &num3);\n"
+      }
+    ]
+  },
+  {
+    "program": "median-1c2bb3a4",
+    "tests": [
+      {
+        "test": "7",
+        "passed": false,
+        "expected": [
+          "9"
+        ],
+        "observed": [
+          "9",
+          "9",
+          "9"
+        ],
+        "symbols": "Line 8 of \"extensions/c/median-1c2bb3a4.c\" starts at address 0x1149 <main> and ends at 0x1151 <main+8>.\n3\t#include <stdio.h>\n4\t#include <math.h>\n5\t\n6\tint\n7\tmain(void)\n8\t{\n9\t\n10\tint x,y,z;\n11\t\n12\tprintf(\"Please enter 3 numbers separated by spaces > \");\n"
+      },
+      {
+        "test": "3",
+        "passed": false,
+        "expected": [
+          "6"
+        ],
+        "observed": [],
+        "symbols": "Line 8 of \"extensions/c/median-1c2bb3a4.c\" starts at address 0x1149 <main> and ends at 0x1151 <main+8>.\n3\t#include <stdio.h>\n4\t#include <math.h>\n5\t\n6\tint\n7\tmain(void)\n8\t{\n9\t\n10\tint x,y,z;\n11\t\n12\tprintf(\"Please enter 3 numbers separated by spaces > \");\n"
+      }
+    ]
+  },
+  {
+    "program": "grade-0cea42f9",
+    "tests": [
+      {
+        "test": "9",
+        "passed": true,
+        "expected": [
+          [
+            "",
+            "failed"
+          ]
+        ],
+        "observed": [
+          [
+            "",
+            "failed"
+          ]
+        ]
+      },
+      {
+        "test": "8",
+        "passed": false,
+        "expected": [
+          [
+            "d",
+            ""
+          ]
+        ],
+        "observed": [],
+        "symbols": "Line 3 of \"extensions/c/grade-0cea42f9.c\" starts at address 0x1159 <main> and ends at 0x1161 <main+8>.\n1\t//\n2\t#include <stdio.h>\n3\tint main(){\n4\tfloat a,b,c,d;\n5\tprintf(\"Enter threshold for grades A,B,C,D\\n\");\n6\tprintf(\"in this order, decreasing persentages > \");\n7\tscanf(\"%f%f%f%f\",&a,&b,&c,&d);\n8\tif(a>b && b>c && c>d ){\n9\tprintf(\"Thank you. Now enter student score (percent) > \");\n10\tfloat num;\n"
+      }
+    ]
+  },
+  {
+    "program": "grade-1b31fa5c",
+    "tests": [
+      {
+        "test": "9",
+        "passed": true,
+        "expected": [
+          [
+            "",
+            "failed"
+          ]
+        ],
+        "observed": [
+          [
+            "",
+            "failed"
+          ]
+        ]
+      },
+      {
+        "test": "8",
+        "passed": false,
+        "expected": [
+          [
+            "d",
+            ""
+          ]
+        ],
+        "observed": [
+          [
+            "c",
+            ""
+          ]
+        ],
+        "symbols": "Line 5 of \"extensions/c/grade-1b31fa5c.c\" starts at address 0x1159 <main> and ends at 0x1161 <main+8>.\n1\t/**/\n2\t#include <stdio.h>\n3\t\n4\tint main()\n5\t{\n6\t\tfloat A, B, C, D, grade;\n7\t\n8\t\tprintf(\"Enter thresholds for A, B, C, D\\n\");\n9\t\tprintf(\"in that order, decreasing percentages > \");\n10\t\tscanf(\"%f %f %f %f\", &A, &B, &C, &D);\n"
+      }
+    ]
+  },
+  {
+    "program": "digits-07045530",
+    "tests": [
+      {
+        "test": "3",
+        "passed": true,
+        "expected": [
+          "2\n",
+          "7\n",
+          "2\n",
+          "0\n",
+          "3\n",
+          "7\n",
+          "3\n"
+        ],
+        "observed": [
+          "2\n",
+          "7\n",
+          "2\n",
+          "0\n",
+          "3\n",
+          "7\n",
+          "3\n"
+        ]
+      },
+      {
+        "test": "2",
+        "passed": false,
+        "expected": [
+          "6\n",
+          "7\n",
+          "8\n",
+          "-9\n"
+        ],
+        "observed": [],
+        "symbols": "Line 7 of \"extensions/c/digits-07045530.c\" starts at address 0x1159 <main> and ends at 0x1161 <main+8>.\n2\t\n3\t#include <stdio.h>\n4\t#include <math.h>\n5\t\n6\t\n7\tint main() {\n8\t\tint n, r, nn;\n9\t\n10\t\tprintf(\"\\nEnter an integer > \");\n11\t\tscanf(\"%d\", &n);\n"
+      }
+    ]
+  },
+  {
+    "program": "digits-08c7ea4a",
+    "tests": [
+      {
+        "test": "3",
+        "passed": true,
+        "expected": [
+          "2\n",
+          "7\n",
+          "2\n",
+          "0\n",
+          "3\n",
+          "7\n",
+          "3\n"
+        ],
+        "observed": [
+          "2\n",
+          "7\n",
+          "2\n",
+          "0\n",
+          "3\n",
+          "7\n",
+          "3\n"
+        ]
+      },
+      {
+        "test": "2",
+        "passed": false,
+        "expected": [
+          "6\n",
+          "7\n",
+          "8\n",
+          "-9\n"
+        ],
+        "observed": [
+          "-6\n"
+        ],
+        "symbols": "Line 5 of \"extensions/c/digits-08c7ea4a.c\" starts at address 0x1159 <main> and ends at 0x1161 <main+8>.\n1\t/**/\n2\t#include <stdio.h>\n3\t\n4\tint main(void)\n5\t{\n6\t\n7\tint num, numl, n, d0, d1, d2, d3, d4, d5, d6, d7, d8, d9;\n8\t\n9\t//**/\n10\tprintf(\"\\nEnter an integer > \");\n"
+      }
+    ]
+  }
+]

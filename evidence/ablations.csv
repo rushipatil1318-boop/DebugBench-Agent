@@ -1,0 +1,5 @@
+backend,model,removed,pairs,full_only,ablated_only,delta_pp
+ollama,qwen2.5-coder:1.5b,pdb,3,0,0,0.0
+ollama,qwen2.5-coder:1.5b,read_file,3,0,1,-33.33
+ollama,qwen2.5-coder:1.5b,run_tests,3,0,0,0.0
+ollama,qwen2.5-coder:1.5b,search,3,0,0,0.0

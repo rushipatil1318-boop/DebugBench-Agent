@@ -1,0 +1,487 @@
+{
+  "revision": "11c5f1eea954a42132cfd06bf257766a7963e0fd",
+  "cases": [
+    {
+      "id": "youtube-dl-1",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "99036a1298089068dcf80c0985bfcc3f8c24f281",
+      "fixed": "1cc47c667419e0eadc0a6989256ab7b276852adf",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_match_str"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-2",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "84f085d4bdb66ee025fb337bcd571eab7469da97",
+      "fixed": "9d6ac71c27b1dfb662c795ef598dbfd0286682da",
+      "tests": [
+        "test/test_InfoExtractor.py::TestInfoExtractor::test_parse_mpd_formats"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-3",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "f5469da9e6e259c1690c7ef54f1da1c19f65036f",
+      "fixed": "95f3f7c20a05e7ac490e768b8470b20538ef8581",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_unescape_html"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-4",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "bc40b3a5ba44006c23daf7fe0ed872af5e33bdc5",
+      "fixed": "189935f15960300d316e8b07108b076ac6c2186a",
+      "tests": [
+        "test/test_jsinterp.py::TestJSInterpreter::test_call"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-5",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "b02b960c6bba834d9e7199ac53430c7933079dc8",
+      "fixed": "7dc2a74e0ac9cfa74cc9de6f586ffd5cc8bac0d9",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_unified_timestamps"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-6",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "4f29fa99069760dc47ef9ca5dbf607a567d2982f",
+      "fixed": "d631d5f9f27f93767226192e4288990413fa9dbd",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_parse_dfxp_time_expr"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-7",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "63a64948342ebfe46db8c258765e698a04a61904",
+      "fixed": "d01949dc89feb2441f251e42e8a6bfa4711b9715",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-8",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "cf2ac6df6896dac4d23918867bb86fac1e1088d9",
+      "fixed": "f5f4a27a964b41646303921104f4d6d6fd2098e4",
+      "tests": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-9",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "0130afb76e5cb6f470f39f127c8d09eea3e82d0d",
+      "fixed": "cf2ac6df6896dac4d23918867bb86fac1e1088d9",
+      "tests": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-10",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "85d586617750d38d742a24f141b099f6b898d269",
+      "fixed": "d305dd73a3d6927f0a2c63d08662a183fa173833",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "original_python": "3.7.0"
+    },
+    {
+      "id": "youtube-dl-11",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "b568561eba6f4aceb87419e21aba11567c5de7da",
+      "fixed": "348c6bf1c1a00eec323d6e21ff7b9b12699afe04",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_str_to_int"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-12",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "435e382423f860aca82a58d7c3db58cbfa242b40",
+      "fixed": "e118a8794ffe5a3a414afd489726f34d753b0b23",
+      "tests": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-13",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "6945b9e78f38284eb4e440b7badea2fc60b66c2f",
+      "fixed": "fad4ceb53404227f471af2f3544c4c14a5df4acb",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_urljoin"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-15",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "e7f3529f68ee7c8ca78366d37f851cb31fa00f31",
+      "fixed": "c384d537f882efab10a78a56ce6dcb0a30f54b47",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json_edgecases",
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-16",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "68d43a61b552007a718894967b869c0f1d8ff00f",
+      "fixed": "3869028ffb6be6ab719e5cf1004276dfdfd1216d",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_dfxp2srt"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-17",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "4bf22f7a1014c55e3358b5a419945071b152eafc",
+      "fixed": "5b232f46dcbdc805507c02edd4fd598f31d544d5",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_cli_bool_option"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-18",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "dc6520aa3d1fe7afc52613e392f15dde90af4844",
+      "fixed": "0396806f671e5828c2abdeb8048acf8b654507b6",
+      "tests": [
+        "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-19",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "9a0942ad55bba714d6eaeb9ee4f66a138ec85e17",
+      "fixed": "15da37c7dc8cf14ba5ce880aa1805fceaa71fc44",
+      "tests": [
+        "test/test_YoutubeDL.py::TestYoutubeDL::test_prepare_filename"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-20",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "b6c9fe416243373bcb59eb8aa5ef0baca8f3c97c",
+      "fixed": "609ff8ca19f1c4c168a81121074b91cc0f0d4c47",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_get_element_by_attribute"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-21",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "96182695e4e37795a30ab143129c91dab18a9865",
+      "fixed": "4b5de77bdb7765df4797bf068592926285ba709a",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_urljoin"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-22",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "1bd05345ea4b91598ec04b8e0d33fd14f9e2eddc",
+      "fixed": "db13c16ef8968613680e2bbc85f373c3e74faf98",
+      "tests": [
+        "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-23",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "a22b2fd19bd8c08d50f884d1903486d4f00f76ec",
+      "fixed": "b3ee552e4b918fb720111b23147e24fa5475a74b",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json_edgecases"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-24",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "2c6da7df4a4d69ec933688e3c53795fd3436a1c6",
+      "fixed": "e5a088dc4be4fdcc96927a9f1b7284d4cd49c415",
+      "tests": [
+        "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-25",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "9e5751b9fe72f7425e4cb3f22a56b6a95b59e41d",
+      "fixed": "e4659b45474acb563db0ab4284abdfc80837307e",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-26",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "4c93ee8d14dc081d413304d2d2eb694cb62cc71a",
+      "fixed": "47212f7bcbd59af40f91796562a6b72ba0439ac4",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-27",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "d631d5f9f27f93767226192e4288990413fa9dbd",
+      "fixed": "db2fe38b5508cbd28b89893219d9cccd41406851",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_parse_dfxp_time_expr"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-28",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "bd1512d19649c280197729814766d590ea6c023b",
+      "fixed": "7aefc49c4013efb5056b2c1237e22c52cb5d3c49",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_unescape_html"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-29",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "c514b0ec655b23e7804eb18df04daa863d973f32",
+      "fixed": "6a750402787dfc1f39a9ad347f2d78ae1c94c52c",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_unified_dates"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-30",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "f5f4a27a964b41646303921104f4d6d6fd2098e4",
+      "fixed": "bb8e55366289e0c129ef85abb8c1ac1cbae86a66",
+      "tests": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_format_filtering"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-31",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "ab07963b5cc79812c6fb7e4f9e363533d8123830",
+      "fixed": "e8df5cee12378acd708b6686130a73c5edc06f0e",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_parse_duration"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-32",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "bf951c5e29548cfed80480389762edd29fcc8825",
+      "fixed": "609a61e3e6fffce3d45e845f33ae2c5fa2d432ac",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_strip_jsonp"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-33",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "50c8266ef0b2b6d011257a909f47fd623dda8eb2",
+      "fixed": "6ad4013d40e839211e2896129eed05ccd40ee963",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_parse_iso8601"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-34",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "07e764439a1cdd3a3b95fbf21acc6a517c6a889e",
+      "fixed": "410f3e73ab268f74a455798ee39de5caba90caea",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-35",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "89294b5f50462ede8ba83463ff262eb2c5219e1b",
+      "fixed": "99b67fecc5ab6c57eada1e1678034dd71c57e338",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_unified_dates"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-37",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "98b7cf1acefe398f792ca6ff4c5f84f1b7785fcb",
+      "fixed": "676eb3f2dd542be3e84780b18388253382d3e465",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_uppercase_escpae"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "youtube-dl-38",
+      "repo": "ytdl-org/youtube-dl",
+      "buggy": "94eae04c94a43847e8ce7c9bf3d88dd029ef62f6",
+      "fixed": "b74fa8cd2c9deb412ac277c6cc44847c3839b844",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_urlencode_postdata"
+      ],
+      "original_python": "3.7.4"
+    },
+    {
+      "id": "tqdm-1",
+      "repo": "tqdm/tqdm",
+      "buggy": "8cc777fe8401a05d07f2c97e65d15e4460feab88",
+      "fixed": "c0dcf39b046d1b4ff6de14ac99ad9a1b10487512",
+      "tests": [
+        "tqdm/tests/tests_contrib.py::test_enumerate"
+      ],
+      "original_python": "3.6.9"
+    },
+    {
+      "id": "tqdm-2",
+      "repo": "tqdm/tqdm",
+      "buggy": "bef86db56654d271838b145ad77f7040a73a7b4d",
+      "fixed": "127af5caf19e7d29c346f5ca8a9c7ef3004b664b",
+      "tests": [
+        "tqdm/tests/tests_tqdm.py::test_format_meter"
+      ],
+      "original_python": "3.6.9"
+    },
+    {
+      "id": "tqdm-3",
+      "repo": "tqdm/tqdm",
+      "buggy": "c2599e3cd6087429f48bae34347ec5d2473c8392",
+      "fixed": "73962a47026dd980ac0758820efc9c41cbf938e0",
+      "tests": [
+        "tqdm/tests/tests_tqdm.py::test_bool"
+      ],
+      "original_python": "3.6.9"
+    },
+    {
+      "id": "tqdm-4",
+      "repo": "tqdm/tqdm",
+      "buggy": "03b347646492131d889871939b40457d29147216",
+      "fixed": "964dee631d0ed30e2f799b42fc58ba5e73795a08",
+      "tests": [
+        "tqdm/tests/tests_tqdm.py::test_nototal"
+      ],
+      "original_python": "3.6.9"
+    },
+    {
+      "id": "tqdm-5",
+      "repo": "tqdm/tqdm",
+      "buggy": "19b08ab34fdbfa0275bc5cb2430436c724c7e759",
+      "fixed": "4f340697af69b71850aad496387c9c5aa1904136",
+      "tests": [
+        "tqdm/tests/tests_tqdm.py::test_bool"
+      ],
+      "original_python": "3.6.9"
+    },
+    {
+      "id": "tqdm-6",
+      "repo": "tqdm/tqdm",
+      "buggy": "a4b9c86db548b2d0dbb5af7a6bbdc26ab47e1eec",
+      "fixed": "6dad2e89019317e875c46d5a3a82a811ad6de2f9",
+      "tests": [
+        "tqdm/tests/tests_synchronisation.py::test_imap"
+      ],
+      "original_python": "3.6.9"
+    },
+    {
+      "id": "tqdm-7",
+      "repo": "tqdm/tqdm",
+      "buggy": "caefe02fd6f3165e5634460ab20caf4c60400120",
+      "fixed": "4efd35246c924236f34d8130b1055a3c3ba78605",
+      "tests": [
+        "tqdm/tests/tests_main.py::test_main"
+      ],
+      "original_python": "3.6.9"
+    },
+    {
+      "id": "tqdm-8",
+      "repo": "tqdm/tqdm",
+      "buggy": "08b8ad1ff3bd003ef8309faaa0cc108ffa40317d",
+      "fixed": "cae9d139c6df5614be3bf6e25ccbd600ee3286dc",
+      "tests": [
+        "tqdm/tests/tests_tqdm.py::test_format_meter"
+      ],
+      "original_python": "3.6.9"
+    },
+    {
+      "id": "tqdm-9",
+      "repo": "tqdm/tqdm",
+      "buggy": "9da1d5d116aec7a23d8f6dc22d5e23ecb1c40a7c",
+      "fixed": "d877c1dfb4739852105f7b967a8fceb869ac5042",
+      "tests": [
+        "tqdm/tests/tests_tqdm.py::test_si_format",
+        "tqdm/tests/tests_tqdm.py::test_update"
+      ],
+      "original_python": "3.6.9"
+    },
+    {
+      "id": "PySnooper-1",
+      "repo": "cool-RR/PySnooper",
+      "buggy": "e21a31162f4c54be693d8ca8260e42393b39abd3",
+      "fixed": "56f22f8ffe1c6b2be4d2cf3ad1987fdb66113da2",
+      "tests": [
+        "tests/test_chinese.py::test_chinese"
+      ],
+      "original_python": "3.8.1"
+    },
+    {
+      "id": "PySnooper-2",
+      "repo": "cool-RR/PySnooper",
+      "buggy": "e21a31162f4c54be693d8ca8260e42393b39abd3",
+      "fixed": "814abc34a098c1b98cb327105ac396f985d2413e",
+      "tests": [
+        "tests/test_pysnooper.py::test_custom_repr_single"
+      ],
+      "original_python": "3.8.1"
+    },
+    {
+      "id": "PySnooper-3",
+      "repo": "cool-RR/PySnooper",
+      "buggy": "6e3d797be3fa0a746fb5b1b7c7fea78eb926c208",
+      "fixed": "15555ed760000b049aff8fecc79d29339c1224c3",
+      "tests": [
+        "tests/test_pysnooper.py::test_file_output"
+      ],
+      "original_python": "3.8.1"
+    }
+  ]
+}

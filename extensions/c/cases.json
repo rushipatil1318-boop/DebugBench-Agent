@@ -1,0 +1,162 @@
+[
+  {
+    "name": "smallest-2694af73",
+    "source": "smallest/2694af73c71cb375afbf48eafad870d9f8d0e2962411c4d96ab2f0b6c31ffdd3a5b84f8ed59c08a809df688abffcb5ab9fb88e7b1df1970eadb6e8fa0ac34309/000/smallest.c",
+    "tests": [
+      {
+        "id": "8",
+        "stdin": "0 -1 0 0\n",
+        "expected": "Please enter 4 numbers separated by spaces > -1 is the smallest\n"
+      },
+      {
+        "id": "6",
+        "stdin": "2 2 2 3\n",
+        "expected": "Please enter 4 numbers separated by spaces > 2 is the smallest\n"
+      }
+    ]
+  },
+  {
+    "name": "smallest-30074a0e",
+    "source": "smallest/30074a0e036669b5681720e6481cc101877d52ee589bab434417ece22b4133ed584c6a84f80047c10ab47aa73a7807720b5375983e8b489e8e69978e5e0e8b71/000/smallest.c",
+    "tests": [
+      {
+        "id": "8",
+        "stdin": "0 -1 0 0\n",
+        "expected": "Please enter 4 numbers separated by spaces > -1 is the smallest\n"
+      },
+      {
+        "id": "6",
+        "stdin": "2 2 2 3\n",
+        "expected": "Please enter 4 numbers separated by spaces > 2 is the smallest\n"
+      }
+    ]
+  },
+  {
+    "name": "smallest-36d8008b",
+    "source": "smallest/36d8008b13f6475ca8fa4553fea10042b0a6c623665065672051445c3464d61b29b47cb66321844a0264505a0f5ccf5aa6de072aa266b5a8b0cf13198380a389/000/smallest.c",
+    "tests": [
+      {
+        "id": "8",
+        "stdin": "0 -1 0 0\n",
+        "expected": "Please enter 4 numbers separated by spaces > -1 is the smallest\n"
+      },
+      {
+        "id": "6",
+        "stdin": "2 2 2 3\n",
+        "expected": "Please enter 4 numbers separated by spaces > 2 is the smallest\n"
+      }
+    ]
+  },
+  {
+    "name": "median-0cea42f9",
+    "source": "median/0cea42f9680f35f5a84c724c396d4d588b65c303453f9585562f2e2af8db74f5096a83a70b17c5126538222b111a0795a34e9fb6db95d62d771d01592abe3ff6/000/median.c",
+    "tests": [
+      {
+        "id": "3",
+        "stdin": "6 2 8\n",
+        "expected": "Please enter 3 numbers separated by spaces > 6 is the median\n"
+      },
+      {
+        "id": "7",
+        "stdin": "9 9 9\n",
+        "expected": "Please enter 3 numbers separated by spaces > 9 is the median\n"
+      }
+    ]
+  },
+  {
+    "name": "median-1b31fa5c",
+    "source": "median/1b31fa5c50f7725ce468ebf24282f2d080a83aed87e4ee35522ae7710c8e0136bc263cc460b8ec7bf2c3519cb59af4a138e114d36541515b2609ab56ad2b8ee9/000/median.c",
+    "tests": [
+      {
+        "id": "3",
+        "stdin": "6 2 8\n",
+        "expected": "Please enter 3 numbers separated by spaces > 6 is the median\n"
+      },
+      {
+        "id": "7",
+        "stdin": "9 9 9\n",
+        "expected": "Please enter 3 numbers separated by spaces > 9 is the median\n"
+      }
+    ]
+  },
+  {
+    "name": "median-1c2bb3a4",
+    "source": "median/1c2bb3a40a82cba97b2937bc6825903a28ecfe91f993fc177a0f2ae003bcc7b1073eb49e35d3f0f69d6b612e8347e9c1b93306bf25a7e5390098c1a06845baac/000/median.c",
+    "tests": [
+      {
+        "id": "7",
+        "stdin": "9 9 9\n",
+        "expected": "Please enter 3 numbers separated by spaces > 9 is the median\n"
+      },
+      {
+        "id": "3",
+        "stdin": "6 2 8\n",
+        "expected": "Please enter 3 numbers separated by spaces > 6 is the median\n"
+      }
+    ]
+  },
+  {
+    "name": "grade-0cea42f9",
+    "source": "grade/0cea42f9680f35f5a84c724c396d4d588b65c303453f9585562f2e2af8db74f5096a83a70b17c5126538222b111a0795a34e9fb6db95d62d771d01592abe3ff6/000/grade.c",
+    "tests": [
+      {
+        "id": "9",
+        "stdin": "80 70 60 50\n45\n",
+        "expected": "Enter thresholds for A, B, C, D\nin that order, decreasing percentages > Thank you. Now enter student score (percent) >Student has failed the course\n"
+      },
+      {
+        "id": "8",
+        "stdin": "80 70 60 50\n50\n",
+        "expected": "Enter thresholds for A, B, C, D\nin that order, decreasing percentages > Thank you. Now enter student score (percent) >Student has an D grade\n"
+      }
+    ]
+  },
+  {
+    "name": "grade-1b31fa5c",
+    "source": "grade/1b31fa5c50f7725ce468ebf24282f2d080a83aed87e4ee35522ae7710c8e0136bc263cc460b8ec7bf2c3519cb59af4a138e114d36541515b2609ab56ad2b8ee9/000/grade.c",
+    "tests": [
+      {
+        "id": "9",
+        "stdin": "80 70 60 50\n45\n",
+        "expected": "Enter thresholds for A, B, C, D\nin that order, decreasing percentages > Thank you. Now enter student score (percent) >Student has failed the course\n"
+      },
+      {
+        "id": "8",
+        "stdin": "80 70 60 50\n50\n",
+        "expected": "Enter thresholds for A, B, C, D\nin that order, decreasing percentages > Thank you. Now enter student score (percent) >Student has an D grade\n"
+      }
+    ]
+  },
+  {
+    "name": "digits-07045530",
+    "source": "digits/070455301c2e18c7c89b850c2e86c311ac5fd223c84e723591012e163d60f11f5fd030343a444049a44940f8607d36c463f30556bf1efa98916d7417c2b4393c/000/digits.c",
+    "tests": [
+      {
+        "id": "3",
+        "stdin": "3730272\n",
+        "expected": "\nEnter an integer > \n2\n7\n2\n0\n3\n7\n3\nThat's all, have a nice day!\n"
+      },
+      {
+        "id": "2",
+        "stdin": "-9876\n",
+        "expected": "\nEnter an integer > \n6\n7\n8\n-9\nThat's all, have a nice day!\n"
+      }
+    ]
+  },
+  {
+    "name": "digits-08c7ea4a",
+    "source": "digits/08c7ea4ac39aa6a5ab206393bb4412de9d2c365ecdda9c1b391be963c1811014ed23d2722d7433b8e8a95305eee314d39da4950f31e01f9147f90af91a5c433a/000/digits.c",
+    "tests": [
+      {
+        "id": "3",
+        "stdin": "3730272\n",
+        "expected": "\nEnter an integer > \n2\n7\n2\n0\n3\n7\n3\nThat's all, have a nice day!\n"
+      },
+      {
+        "id": "2",
+        "stdin": "-9876\n",
+        "expected": "\nEnter an integer > \n6\n7\n8\n-9\nThat's all, have a nice day!\n"
+      }
+    ]
+  }
+]

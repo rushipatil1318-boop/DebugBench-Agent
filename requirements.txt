@@ -1,0 +1,10 @@
+# Python 3.11 or 3.12 for the orchestrator. The test image has its own environment.
+mcp==1.29.0
+httpx==0.28.1
+pandas==2.2.3
+matplotlib==3.10.8
+numpy==2.3.5
+
+# Match the MCP SDK version used for the pilot.
+pydantic==2.13.4
+pydantic-settings==2.15.0

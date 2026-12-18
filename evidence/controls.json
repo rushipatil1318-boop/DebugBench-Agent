@@ -1,0 +1,1022 @@
+[
+  {
+    "case": "youtube-dl-1",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 100,
+    "fixed_pass": 101,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.088,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_match_str": "test/test_utils.py:1076: in test_match_str\n    self.assertFalse(match_str('is_live', {'is_live': False}))\nE   AssertionError: True is not false"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-2",
+    "status": "eligible",
+    "suite": [
+      "test/test_InfoExtractor.py",
+      "test/test_utils.py",
+      "test/test_jsinterp.py"
+    ],
+    "buggy_pass": 96,
+    "fixed_pass": 97,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.988,
+    "target_errors": {
+      "test/test_InfoExtractor.py::TestInfoExtractor::test_parse_mpd_formats": "test/test_InfoExtractor.py:668: in test_parse_mpd_formats\n    expect_value(self, formats, expected_formats, None)\ntest/helper.py:137: in expect_value\n    self.assertEqual(\nE   AssertionError: 7 != 6 : Expect a list of length 7, but got a list of length 6 for field None"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-3",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 95,
+    "fixed_pass": 96,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.034,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_unescape_html": "test/test_utils.py:282: in test_unescape_html\n    self.assertEqual(unescapeHTML('&a&quot;'), '&a\"')\nE   AssertionError: '&a&quot;' != '&a\"'\nE   - &a&quot;\nE   + &a\""
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-4",
+    "status": "eligible",
+    "suite": [
+      "test/test_jsinterp.py",
+      "test/test_utils.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 85,
+    "fixed_pass": 86,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.84,
+    "target_errors": {
+      "test/test_jsinterp.py::TestJSInterpreter::test_call": "test/test_jsinterp.py:113: in test_call\n    self.assertEqual(jsi.call_function('z'), 5)\nyoutube_dl/jsinterp.py:248: in call_function\n    return f(args)\nyoutube_dl/jsinterp.py:254: in resf\n    res, abort = self.interpret_statement(stmt, local_vars)\nyoutube_dl/jsinterp.py:55: in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\nyoutube_dl/jsinterp.py:209: in interpret_expression\n    return self._functions[fname](argvals)\nyoutube_dl/jsinterp.py:254: in resf\n    res, abort = self.interpret_statement(stmt, local_vars)\nyoutube_dl/jsinterp.py:55: in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\nyoutube_dl/jsinterp.py:188: in interpret_expression\n    x, abort = self.interpret_statement(\nyoutube_dl/jsinterp.py:55: in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\nyoutube_dl/jsinterp.py:211: in interpret_expression\n    raise ExtractorError('Unsupported JS expression %r' % expr)\nE   youtube_dl.utils.ExtractorError: Unsupported JS expression 'x()'; please report this issue on https://yt-dl.org/bug . Make sure you are using the latest version; see  https://yt-dl.org/update  on how to update. Be sure to call youtube-dl with the --verbose flag and include its complete output."
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-5",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 80,
+    "fixed_pass": 81,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.635,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_unified_timestamps": "test/test_utils.py:311: in test_unified_timestamps\n    self.assertEqual(unified_timestamp('May 16, 2016 11:15 PM'), 1463440500)\nyoutube_dl/utils.py:1118: in unified_timestamp\n    return calendar.timegm(timetuple.timetuple())\nE   AttributeError: 'tuple' object has no attribute 'timetuple'"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-6",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 65,
+    "fixed_pass": 67,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.586,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_parse_dfxp_time_expr": "test/test_utils.py:664: in test_parse_dfxp_time_expr\n    self.assertEqual(parse_dfxp_time_expr(None), None)\nE   AssertionError: 0.0 != None"
+    },
+    "other_failures": [
+      "test/test_utils.py::TestUtil::test_dfxp2srt"
+    ]
+  },
+  {
+    "case": "youtube-dl-7",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 64,
+    "fixed_pass": 65,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.432,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_js_to_json_realworld": "test/test_utils.py:499: in test_js_to_json_realworld\n    self.assertEqual(js_to_json(inp), '''\"The CW's 'Crazy Ex-Girlfriend'\"''')\nE   AssertionError: '\"The CW\\\\\\'s \\\\\\'Crazy Ex-Girlfriend\\\\\\'\"' != '\"The CW\\'s \\'Crazy Ex-Girlfriend\\'\"'\nE   - \"The CW\\'s \\'Crazy Ex-Girlfriend\\'\"\nE   ?        -   -                    -\nE   + \"The CW's 'Crazy Ex-Girlfriend'\""
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-8",
+    "status": "eligible",
+    "suite": [
+      "test/test_YoutubeDL.py",
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 73,
+    "fixed_pass": 74,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.543,
+    "target_errors": {
+      "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection": "test/test_YoutubeDL.py:260: in test_youtube_format_selection\n    ydl.process_ie_result(info_dict)\nyoutube_dl/YoutubeDL.py:713: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1272: in process_video_result\n    format_selector = self.build_format_selector(req_format)\nyoutube_dl/YoutubeDL.py:1129: in build_format_selector\n    return _build_selector_function(parsed_selector)\nyoutube_dl/YoutubeDL.py:987: in _build_selector_function\n    fs = [_build_selector_function(s) for s in selector]\nyoutube_dl/YoutubeDL.py:987: in <listcomp>\n    fs = [_build_selector_function(s) for s in selector]\nyoutube_dl/YoutubeDL.py:994: in _build_selector_function\n    elif selector.type == GROUP:\nE   AttributeError: 'NoneType' object has no attribute 'type'"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-9",
+    "status": "eligible",
+    "suite": [
+      "test/test_YoutubeDL.py",
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 73,
+    "fixed_pass": 74,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.438,
+    "target_errors": {
+      "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection": "test/test_YoutubeDL.py:252: in test_youtube_format_selection\n    ydl.process_ie_result(info_dict)\nyoutube_dl/YoutubeDL.py:713: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1270: in process_video_result\n    raise ExtractorError('requested format not available',\nE   youtube_dl.utils.ExtractorError: requested format not available"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-10",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 52,
+    "fixed_pass": 53,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 25.565,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_js_to_json_realworld": "test/test_utils.py:375: in test_js_to_json_realworld\n    self.assertEqual(json.loads(json_code), json.loads(inp))\n<python>/lib/python3.8/json/__init__.py:357: in loads\n    return _default_decoder.decode(s)\n<python>/lib/python3.8/json/decoder.py:340: in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\nE   json.decoder.JSONDecodeError: Extra data: line 1 column 3 (char 2)"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-11",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 111,
+    "fixed_pass": 112,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.289,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_str_to_int": "test/test_utils.py:502: in test_str_to_int\n    self.assertEqual(str_to_int(523), 523)\nyoutube_dl/utils.py:3524: in str_to_int\n    int_str = re.sub(r'[,\\.\\+]', '', int_str)\n<python>/lib/python3.8/re.py:210: in sub\n    return _compile(pattern, flags).sub(repl, string, count)\nE   TypeError: expected string or bytes-like object"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-12",
+    "status": "eligible",
+    "suite": [
+      "test/test_YoutubeDL.py",
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 125,
+    "fixed_pass": 126,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.996,
+    "target_errors": {
+      "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops": "test/test_YoutubeDL.py:257: in test_format_selection_string_ops\n    ydl.process_ie_result(info_dict.copy())\nyoutube_dl/YoutubeDL.py:858: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1630: in process_video_result\n    raise ExtractorError('requested format not available',\nE   youtube_dl.utils.ExtractorError: requested format not available"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-13",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 102,
+    "fixed_pass": 104,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.291,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_urljoin": "test/test_utils.py:511: in test_urljoin\n    self.assertEqual(urljoin(None, 'rtmp://foo.de'), 'rtmp://foo.de')\nE   AssertionError: None != 'rtmp://foo.de'"
+    },
+    "other_failures": [
+      "test/test_InfoExtractor.py::TestInfoExtractor::test_extract_jwplayer_data_realworld"
+    ]
+  },
+  {
+    "case": "youtube-dl-15",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 95,
+    "fixed_pass": 97,
+    "target_buggy": [
+      "failed",
+      "failed"
+    ],
+    "target_fixed": [
+      "passed",
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.937,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_js_to_json_edgecases": "test/test_utils.py:892: in test_js_to_json_edgecases\n    self.assertEqual(json.loads(on), {'42': 42.0})\n<python>/lib/python3.8/json/__init__.py:357: in loads\n    return _default_decoder.decode(s)\n<python>/lib/python3.8/json/decoder.py:337: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n<python>/lib/python3.8/json/decoder.py:353: in raw_decode\n    obj, end = self.scan_once(s, idx)\nE   json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 10 (char 9)",
+      "test/test_utils.py::TestUtil::test_js_to_json_realworld": "test/test_utils.py:818: in test_js_to_json_realworld\n    self.assertEqual(js_to_json(inp), '''{\"segments\": [{\"offset\":-3.885780586188048e-16,\"duration\":39.75000000000001}]}''')\nE   AssertionError: '{\"se[14 chars]fset\":-3.885780586188048\"e\"-16,\"duration\":39.75000000000001}]}' != '{\"se[14 chars]fset\":-3.885780586188048e-16,\"duration\":39.75000000000001}]}'\nE   - {\"segments\": [{\"offset\":-3.885780586188048\"e\"-16,\"duration\":39.75000000000001}]}\nE   ?                                           - -\nE   + {\"segments\": [{\"offset\":-3.885780586188048e-16,\"duration\":39.75000000000001}]}"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-16",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 95,
+    "fixed_pass": 96,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.985,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_dfxp2srt": "test/test_utils.py:1083: in test_dfxp2srt\n    self.assertEqual(dfxp2srt(dfxp_data), srt_data)\nyoutube_dl/utils.py:2675: in dfxp2srt\n    dfxp_data = dfxp_data.replace(ns, k)\nE   TypeError: a bytes-like object is required, not 'str'"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-17",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 94,
+    "fixed_pass": 95,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.933,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_cli_bool_option": "test/test_utils.py:1186: in test_cli_bool_option\n    cli_bool_option(\nyoutube_dl/utils.py:2736: in cli_bool_option\n    assert isinstance(param, bool)\nE   AssertionError"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-18",
+    "status": "eligible",
+    "suite": [
+      "test/test_YoutubeDL.py",
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 113,
+    "fixed_pass": 114,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.335,
+    "target_errors": {
+      "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent": "test/test_YoutubeDL.py:792: in test_do_not_override_ie_key_in_url_transparent\n    self.assertEqual(downloaded['id'], 'testid')\nE   AssertionError: 'foo1_id' != 'testid'\nE   - foo1_id\nE   + testid"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-19",
+    "status": "eligible",
+    "suite": [
+      "test/test_YoutubeDL.py",
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 113,
+    "fixed_pass": 114,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.287,
+    "target_errors": {
+      "test/test_YoutubeDL.py::TestYoutubeDL::test_prepare_filename": "test/test_YoutubeDL.py:556: in test_prepare_filename\n    self.assertEqual(fname('Hello %(title1)s'), 'Hello $PATH')\nE   AssertionError: 'Hello /bin:/usr/bin' != 'Hello $PATH'\nE   - Hello /bin:/usr/bin\nE   + Hello $PATH"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-20",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 94,
+    "fixed_pass": 95,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.732,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_get_element_by_attribute": "test/test_utils.py:1235: in test_get_element_by_attribute\n    self.assertEqual(get_element_by_attribute('itemprop', 'author', html), 'foo')\nE   AssertionError: None != 'foo'"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-21",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 90,
+    "fixed_pass": 91,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.835,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_urljoin": "test/test_utils.py:458: in test_urljoin\n    self.assertEqual(urljoin(b'http://foo.de/', '/a/b/c.txt'), 'http://foo.de/a/b/c.txt')\nE   AssertionError: None != 'http://foo.de/a/b/c.txt'"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-22",
+    "status": "eligible",
+    "suite": [
+      "test/test_YoutubeDL.py",
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 108,
+    "fixed_pass": 109,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.414,
+    "target_errors": {
+      "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter": "test/test_YoutubeDL.py:664: in test_match_filter\n    res = get_videos(f)\ntest/test_YoutubeDL.py:629: in get_videos\n    ydl.process_ie_result(v, download=True)\nyoutube_dl/YoutubeDL.py:753: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1440: in process_video_result\n    self.process_info(new_info)\ntest/test_YoutubeDL.py:594: in process_info\n    super(YDL, self).process_info(info_dict)\nyoutube_dl/YoutubeDL.py:1511: in process_info\n    reason = self._match_entry(info_dict, incomplete=False)\ntest/test_YoutubeDL.py:597: in _match_entry\n    res = super(FilterYDL, self)._match_entry(info_dict, incomplete)\nyoutube_dl/YoutubeDL.py:658: in _match_entry\n    ret = match_filter(info_dict)\nyoutube_dl/utils.py:2446: in _match_func\n    if match_str(filter_str, info_dict):\nyoutube_dl/utils.py:2440: in match_str\n    return all(\nyoutube_dl/utils.py:2441: in <genexpr>\n    _match_one(filter_part, dct) for filter_part in filter_str.split('&'))\nyoutube_dl/utils.py:2434: in _match_one\n    raise ValueError('Invalid filter part %r' % filter_part)\nE   ValueError: Invalid filter part 'uploader = \"變態妍字幕版 太妍 тест\"'"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-23",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 86,
+    "fixed_pass": 87,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.784,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_js_to_json_edgecases": "test/test_utils.py:795: in test_js_to_json_edgecases\n    self.assertEqual(json.loads(on), {'0': 1})\n<python>/lib/python3.8/json/__init__.py:357: in loads\n    return _default_decoder.decode(s)\n<python>/lib/python3.8/json/decoder.py:337: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n<python>/lib/python3.8/json/decoder.py:355: in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\nE   json.decoder.JSONDecodeError: Expecting value: line 1 column 8 (char 7)"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-24",
+    "status": "eligible",
+    "suite": [
+      "test/test_YoutubeDL.py",
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 102,
+    "fixed_pass": 103,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.221,
+    "target_errors": {
+      "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter": "test/test_YoutubeDL.py:657: in test_match_filter\n    self.assertEqual(res, ['1'])\nE   AssertionError: Lists differ: [] != ['1']\nE   \nE   Second list contains 1 additional elements.\nE   First extra element 0:\nE   '1'\nE   \nE   - []\nE   + ['1']"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-25",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 81,
+    "fixed_pass": 82,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.834,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_js_to_json_realworld": "test/test_utils.py:716: in test_js_to_json_realworld\n    self.assertEqual(js_to_json(inp), '''{\"duration\": \"00:01:07\"}''')\nE   AssertionError: '{\"duration\": 0}' != '{\"duration\": \"00:01:07\"}'\nE   - {\"duration\": 0}\nE   + {\"duration\": \"00:01:07\"}\nE   ?              + ++++++++"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-26",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 76,
+    "fixed_pass": 77,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.836,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_js_to_json_realworld": "test/test_utils.py:644: in test_js_to_json_realworld\n    self.assertEqual(js_to_json(inp), '''{\"foo\":101}''')\nE   AssertionError: '{\"foo\":11}' != '{\"foo\":101}'\nE   - {\"foo\":11}\nE   + {\"foo\":101}\nE   ?         +"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-27",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 66,
+    "fixed_pass": 67,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.433,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_parse_dfxp_time_expr": "test/test_utils.py:670: in test_parse_dfxp_time_expr\n    self.assertEqual(parse_dfxp_time_expr('00:00:01:100'), 1.1)\nE   AssertionError: None != 1.1"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-28",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 64,
+    "fixed_pass": 65,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.433,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_unescape_html": "test/test_utils.py:214: in test_unescape_html\n    self.assertEqual(unescapeHTML('&#2013266066;'), '&#2013266066;')\nyoutube_dl/utils.py:410: in unescapeHTML\n    return re.sub(\n<python>/lib/python3.8/re.py:210: in sub\n    return _compile(pattern, flags).sub(repl, string, count)\nyoutube_dl/utils.py:411: in <lambda>\n    r'&([^;]+);', lambda m: _htmlentity_transform(m.group(1)), s)\nyoutube_dl/utils.py:399: in _htmlentity_transform\n    return compat_chr(int(numstr, base))\nE   ValueError: chr() arg not in range(0x110000)"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-29",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 64,
+    "fixed_pass": 65,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.384,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_unified_dates": "test/test_utils.py:239: in test_unified_dates\n    self.assertEqual(unified_strdate('UNKNOWN DATE FORMAT'), None)\nE   AssertionError: 'None' != None"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-30",
+    "status": "eligible",
+    "suite": [
+      "test/test_YoutubeDL.py",
+      "test/test_utils.py",
+      "test/test_jsinterp.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 73,
+    "fixed_pass": 74,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.588,
+    "target_errors": {
+      "test/test_YoutubeDL.py::TestFormatSelection::test_format_filtering": "test/test_YoutubeDL.py:367: in test_format_filtering\n    ydl.process_ie_result(info_dict)\nyoutube_dl/YoutubeDL.py:713: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1272: in process_video_result\n    formats_to_download = list(format_selector(formats))\nyoutube_dl/YoutubeDL.py:990: in selector_function\n    for format in f(formats):\nyoutube_dl/YoutubeDL.py:1021: in selector_function\n    yield formats[format_idx]\nE   IndexError: list index out of range"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-31",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 34,
+    "fixed_pass": 35,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.084,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_parse_duration": "test/test_utils.py:224: in test_parse_duration\n    self.assertEqual(parse_duration('3 min'), 180)\nE   AssertionError: None != 180"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-32",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 32,
+    "fixed_pass": 33,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.082,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_strip_jsonp": "test/test_utils.py:288: in test_strip_jsonp\n    d = json.loads(stripped)\n<python>/lib/python3.8/json/__init__.py:357: in loads\n    return _default_decoder.decode(s)\n<python>/lib/python3.8/json/decoder.py:337: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n<python>/lib/python3.8/json/decoder.py:355: in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\nE   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-33",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 31,
+    "fixed_pass": 32,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 2.087,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_parse_iso8601": "test/test_utils.py:292: in test_parse_iso8601\n    self.assertEqual(parse_iso8601('2014-03-23T22:04:26.1234Z'), 1395612266)\nyoutube_dl/utils.py:942: in parse_iso8601\n    dt = datetime.datetime.strptime(date_str, date_format) - timezone\n<python>/lib/python3.8/_strptime.py:568: in _strptime_datetime\n    tt, fraction, gmtoff_fraction = _strptime(data_string, format)\n<python>/lib/python3.8/_strptime.py:352: in _strptime\n    raise ValueError(\"unconverted data remains: %s\" %\nE   ValueError: unconverted data remains: .1234"
+    },
+    "other_failures": [
+      "test/test_utils.py::TestUtil::test_compat_expanduser",
+      "test/test_utils.py::TestUtil::test_compat_getenv"
+    ]
+  },
+  {
+    "case": "youtube-dl-34",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 30,
+    "fixed_pass": 31,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.035,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_js_to_json": "test/test_utils.py:339: in test_js_to_json\n    self.assertEqual(js_to_json(inp), '''{\nE   AssertionError: '{\\n                \"clip\":{\\'provider\\':\\'pseudo\\'}\\n        }' != '{\\n                \"clip\":{\"provider\":\"pseudo\"}\\n        }'\nE     {\nE   -                 \"clip\":{'provider':'pseudo'}\nE   ?                         ^        ^ ^      ^\nE   +                 \"clip\":{\"provider\":\"pseudo\"}\nE   ?                         ^        ^ ^      ^\nE             }"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-35",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 29,
+    "fixed_pass": 30,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 0.935,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_unified_dates": "test/test_utils.py:141: in test_unified_dates\n    self.assertEqual(unified_strdate('28/01/2014 21:00:00 +0100'), '20140128')\nE   AssertionError: None != '20140128'"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "youtube-dl-37",
+    "status": "eligible",
+    "suite": [
+      "test/test_utils.py",
+      "test/test_InfoExtractor.py"
+    ],
+    "buggy_pass": 23,
+    "fixed_pass": 24,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.132,
+    "target_errors": {
+      "test/test_utils.py::TestUtil::test_uppercase_escpae": "test/test_utils.py:285: in test_uppercase_escpae\n    self.assertEqual(uppercase_escape(u'\\\\U0001d550'), u'𝕐')\nyoutube_dl/utils.py:1266: in uppercase_escape\n    return re.sub(\n<python>/lib/python3.8/re.py:210: in sub\n    return _compile(pattern, flags).sub(repl, string, count)\nyoutube_dl/utils.py:1268: in <lambda>\n    lambda m: m.group(0).decode('unicode-escape'), s)\nE   AttributeError: 'str' object has no attribute 'decode'"
+    },
+    "other_failures": [
+      "test/test_InfoExtractor.py::TestInfoExtractor::test_html_search_regex",
+      "test/test_InfoExtractor.py::TestInfoExtractor::test_ie_key",
+      "test/test_InfoExtractor.py::TestInfoExtractor::test_opengraph"
+    ]
+  },
+  {
+    "case": "youtube-dl-38",
+    "status": "error",
+    "detail": "Test runner exited 2: \n==================================== ERRORS ====================================\n_____________________ ERROR collecting test/test_utils.py ______________________\nImportError while importing test module '<work>/buggy/test/test_utils.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n<python>/lib/python3.8/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntest/test_utils.py:16: in <module>\n    from youtube_dl.utils import (\nE   ImportError: cannot import name 'urlencode_postdata' from 'youtube_dl.utils' (<work>/buggy/youtube_dl/utils.py)\n=========================== short test summary info ============================\nERROR test/test_utils.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n22 warnings, 1 error in 0.24s\n"
+  },
+  {
+    "case": "tqdm-1",
+    "status": "error",
+    "detail": "Unusable or incomplete test report: _init__\n    self.refresh(lock_args=self.lock_args)\ntqdm/std.py:1311: in refresh\n    self.display()\ntqdm/std.py:1435: in display\n    self.sp(self.__repr__() if msg is None else msg)\ntqdm/std.py:1065: in __repr__\n    return self.format_meter(**self.format_dict)\ntqdm/std.py:423: in format_meter\n    bool_prefix_colon_already = (prefix[-2:] == \": \")\nE   TypeError: 'int' object is not subscriptable\n=========================== short test summary info ============================\nFAILED tqdm/tests/tests_contrib.py::test_enumerate - TypeError: 'int' object ...\nERROR tqdm/tests/tests_contrib.py::test_enumerate - OSError: 1 `tqdm` instanc...\n1 failed, 2 passed, 1 skipped, 10 warnings, 1 error in 0.14s\n"
+  },
+  {
+    "case": "tqdm-2",
+    "status": "error",
+    "detail": "Unusable or incomplete test report: ts/tests_tqdm.py::test_repr - OSError: 1 `tqdm` instances still...\nERROR tqdm/tests/tests_tqdm.py::test_autodisable_enable - OSError: 1 `tqdm` i...\nERROR tqdm/tests/tests_tqdm.py::test_file_redirection - OSError: 1 `tqdm` ins...\nERROR tqdm/tests/tests_tqdm.py::test_external_write - OSError: 1 `tqdm` insta...\nERROR tqdm/tests/tests_tqdm.py::test_unit_scale - OSError: 1 `tqdm` instances...\nERROR tqdm/tests/tests_tqdm.py::test_bool - OSError: 1 `tqdm` instances still...\nERROR tqdm/tests/tests_tqdm.py::test_auto - OSError: 1 `tqdm` instances still...\nERROR tqdm/tests/tests_tqdm.py::test_float_progress - OSError: 1 `tqdm` insta...\n39 failed, 19 passed, 1 skipped, 106 warnings, 36 errors in 2.94s\n"
+  },
+  {
+    "case": "tqdm-3",
+    "status": "eligible",
+    "suite": [
+      "tqdm/tests/tests_tqdm.py"
+    ],
+    "buggy_pass": 54,
+    "fixed_pass": 55,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 1.286,
+    "target_errors": {
+      "tqdm/tests/tests_tqdm.py::test_bool": "tqdm/tests/tests_tqdm.py:1742: in test_bool\n    internal(our_file, False)\ntqdm/tests/tests_tqdm.py:1730: in internal\n    assert get_bool_for_tqdm((x for x in []))\ntqdm/tests/tests_tqdm.py:1724: in get_bool_for_tqdm\n    return bool(t)\nE   TypeError: 'NoneType' object cannot be interpreted as an integer"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "tqdm-4",
+    "status": "error",
+    "detail": "Unusable or incomplete test report: r i in range(10)), file=our_file, unit_scale=10):\ntqdm/_tqdm.py:927: in __init__\n    self.display()\ntqdm/_tqdm.py:1297: in display\n    self.sp(self.__repr__() if msg is None else msg)\ntqdm/_tqdm.py:966: in __repr__\n    return self.format_meter(**self.format_dict)\ntqdm/_tqdm.py:323: in format_meter\n    total *= unit_scale\nE   TypeError: unsupported operand type(s) for *=: 'NoneType' and 'int'\n=========================== short test summary info ============================\nFAILED tqdm/tests/tests_tqdm.py::test_nototal - TypeError: unsupported operan...\nERROR tqdm/tests/tests_tqdm.py::test_nototal - OSError: 1 `tqdm` instances st...\n1 failed, 50 passed, 1 skipped, 94 warnings, 1 error in 0.49s\n"
+  },
+  {
+    "case": "tqdm-5",
+    "status": "eligible",
+    "suite": [
+      "tqdm/tests/tests_tqdm.py"
+    ],
+    "buggy_pass": 44,
+    "fixed_pass": 45,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 0.78,
+    "target_errors": {
+      "tqdm/tests/tests_tqdm.py::test_bool": "tqdm/tests/tests_tqdm.py:1591: in test_bool\n    internal(our_file, True)\ntqdm/tests/tests_tqdm.py:1568: in internal\n    assert t\ntqdm/_tqdm.py:869: in __len__\n    return self.total if self.iterable is None else \\\nE   AttributeError: 'tqdm' object has no attribute 'total'"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "tqdm-6",
+    "status": "eligible",
+    "suite": [
+      "tqdm/tests/tests_synchronisation.py"
+    ],
+    "buggy_pass": 3,
+    "fixed_pass": 4,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 12.723,
+    "target_errors": {
+      "tqdm/tests/tests_synchronisation.py::test_imap": "tqdm/tests/tests_synchronisation.py:180: in test_imap\n    res = list(tqdm(pool.imap(incr, range(100)), disable=True))\ntqdm/_tqdm.py:856: in __len__\n    else self.total)\nE   AttributeError: 'tqdm' object has no attribute 'total'"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "tqdm-7",
+    "status": "eligible",
+    "suite": [
+      "tqdm/tests/tests_main.py",
+      "tqdm/tests/tests_tqdm.py"
+    ],
+    "buggy_pass": 43,
+    "fixed_pass": 44,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 0.887,
+    "target_errors": {
+      "tqdm/tests/tests_main.py::test_main": "tqdm/_main.py:177: in main\n    tqdm_args[o] = cast(v, opt_types[o])\nE   KeyError: 'delims'\n\nDuring handling of the above exception, another exception occurred:\ntqdm/tests/tests_main.py:37: in test_main\n    main()\ntqdm/_main.py:179: in main\n    raise TqdmKeyError(str(e))\nE   tqdm._tqdm.TqdmKeyError: \"'delims'\""
+    },
+    "other_failures": []
+  },
+  {
+    "case": "tqdm-8",
+    "status": "eligible",
+    "suite": [
+      "tqdm/tests/tests_tqdm.py"
+    ],
+    "buggy_pass": 30,
+    "fixed_pass": 32,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 0.78,
+    "target_errors": {
+      "tqdm/tests/tests_tqdm.py::test_format_meter": "tqdm/tests/tests_tqdm.py:218: in test_format_meter\n    assert format_meter(20, 100, 12, ncols=13, rate=8.1,\nE   AssertionError: assert ' 20%|▏| 20/1...9,  8.10it/s]' == ' 20%|▏|20/100'\nE     -  20%|▏|20/100\nE     +  20%|▏| 20/100 [00:12<00:09,  8.10it/s]"
+    },
+    "other_failures": [
+      "tqdm/tests/tests_tqdm.py::test_bar_format"
+    ]
+  },
+  {
+    "case": "tqdm-9",
+    "status": "eligible",
+    "suite": [
+      "tqdm/tests/tests_tqdm.py"
+    ],
+    "buggy_pass": 12,
+    "fixed_pass": 14,
+    "target_buggy": [
+      "failed",
+      "failed"
+    ],
+    "target_fixed": [
+      "passed",
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 0.479,
+    "target_errors": {
+      "tqdm/tests/tests_tqdm.py::test_si_format": "tqdm/tests/tests_tqdm.py:52: in test_si_format\n    assert '10.0K ' in format_meter(1, 9999, 1, unit_scale=True)\nE   AssertionError: assert '10.0K ' in '  0%|          | 1.00/10.00K [00:01<2:46:38, 1.00it/s]'\nE    +  where '  0%|          | 1.00/10.00K [00:01<2:46:38, 1.00it/s]' = format_meter(1, 9999, 1, unit_scale=True)",
+      "tqdm/tests/tests_tqdm.py::test_update": "tqdm/tests/tests_tqdm.py:195: in test_update\n    assert len(progressbar) == 2\ntqdm/_tqdm.py:363: in __len__\n    return len(self.iterable)\nE   TypeError: object of type 'NoneType' has no len()"
+    },
+    "other_failures": []
+  },
+  {
+    "case": "PySnooper-1",
+    "status": "unreproduced",
+    "suite": [
+      "tests/test_chinese.py"
+    ],
+    "buggy_pass": 1,
+    "fixed_pass": 1,
+    "target_buggy": [
+      "passed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 0.43,
+    "target_errors": {},
+    "other_failures": []
+  },
+  {
+    "case": "PySnooper-2",
+    "status": "error",
+    "detail": "Test runner exited 2: \n==================================== ERRORS ====================================\n___________________ ERROR collecting tests/test_pysnooper.py ___________________\nImportError while importing test module '<work>/buggy/tests/test_pysnooper.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n<python>/lib/python3.8/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_pysnooper.py:19: in <module>\n    from . import mini_toolbox\nE   ImportError: cannot import name 'mini_toolbox' from 'tests' (<work>/buggy/tests/__init__.py)\n=========================== short test summary info ============================\nERROR tests/test_pysnooper.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n2 warnings, 1 error in 0.11s\n"
+  },
+  {
+    "case": "PySnooper-3",
+    "status": "eligible",
+    "suite": [
+      "tests/test_pysnooper.py"
+    ],
+    "buggy_pass": 3,
+    "fixed_pass": 4,
+    "target_buggy": [
+      "failed"
+    ],
+    "target_fixed": [
+      "passed"
+    ],
+    "reference_regressions": [],
+    "elapsed_s": 0.479,
+    "target_errors": {
+      "tests/test_pysnooper.py::test_file_output": "tests/test_pysnooper.py:183: in test_file_output\n    result = my_function('baba')\n<env>/lib/python3.8/site-packages/decorator.py:232: in fun\n    return caller(func, *(extras + args), **kw)\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write('{indent}{newish_string}{name} = {value_repr}'.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\npysnooper/pysnooper.py:26: in write\n    with open(output_path, 'a') as output_file:\nE   NameError: name 'output_path' is not defined"
+    },
+    "other_failures": [
+      "tests/test_pysnooper.py::test_variables"
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "case": "youtube-dl-1",
+    "title": "A false flag still counts as present",
+    "text": "The filter returned true when is_live was explicitly false. S1 tried to reverse the assertion. The reference logic treats Boolean false differently from a present non-Boolean value. The next check should include false, zero and a missing key in the same table."
+  },
+  {
+    "case": "youtube-dl-3",
+    "title": "The entity matcher swallowed the second ampersand",
+    "text": "An incomplete HTML entity sits immediately before a valid one. S1 replaced the failing input inside the test. S2 identified the utility module but returned a malformed edit object. The useful boundary is the start of the next entity. The original expression could read straight past it."
+  },
+  {
+    "case": "youtube-dl-4",
+    "title": "An empty JavaScript argument list",
+    "text": "S1 suggested replacing a particular call with the constant 5. The proposed anchor failed to match. S2 copied a call-graph description into its replacement. A general repair needs both a pattern accepting an empty list and a way to avoid splitting it into one empty argument."
+  },
+  {
+    "case": "youtube-dl-5",
+    "title": "The exception went away. The timestamp was still wrong.",
+    "text": "S1 removed a method call on a tuple. Replay changed the failure from AttributeError to an assertion. The result was 1463397300 instead of 1463440500, exactly 43,200 seconds early. The fallback parser also needs the PM adjustment. This is why the benchmark reruns the original assertion."
+  },
+  {
+    "case": "youtube-dl-6",
+    "title": "Missing time and zero time have different meanings",
+    "text": "The parser returned 0.0 for absent timing data. S1 tried to substitute the expected value at the test call site. S2 searched for the same call in production. A second failing subtitle test exposed the caller contract. Missing timing attributes require explicit handling before arithmetic."
+  },
+  {
+    "case": "youtube-dl-7",
+    "title": "A quoting bug crossed two string formats",
+    "text": "The JavaScript conversion kept an unnecessary escape before apostrophes. S1 wrapped the test output in another JSON serialization. S2 offered the graph summary as a source string. The edit belongs in the transformation of a quoted token. A useful follow-up would compare single and double quotes separately."
+  },
+  {
+    "case": "youtube-dl-11",
+    "title": "The integer already has the desired type",
+    "text": "An integer reached a regular expression intended for text. S1 guessed a punctuation cleanup expression with different escaping, so its anchor never matched. It would also have called string methods on the integer. Inspecting the input type before normalizing punctuation addresses the actual boundary."
+  },
+  {
+    "case": "youtube-dl-16",
+    "title": "The bytes contract extends beyond the failing line",
+    "text": "All three strategies produced edits that applied. S1 and S3 encoded the replacement arguments. Both then failed on a later encode call on bytes. S2 swapped the two text arguments and kept the original TypeError. The reference change keeps the namespace constants and XML parser input consistent."
+  },
+  {
+    "case": "tqdm-3",
+    "title": "Truth testing fell through to length",
+    "text": "The generator has no known total. The Boolean conversion fell back to a length result that could be None. Both S1 and S2 tried to edit the helper in the test. The missing behavior belongs on the progress object, where a known total and an iterable with unknown length can be handled independently."
+  },
+  {
+    "case": "PySnooper-3",
+    "title": "A nested writer referenced the wrong name",
+    "text": "The file writer referred to output_path even though its enclosing function received output. S1 proposed a new test variable and S2 tried to replace a name in the test file. The traceback already showed the writer frame. Reading the enclosing function would have exposed the available binding."
+  }
+]

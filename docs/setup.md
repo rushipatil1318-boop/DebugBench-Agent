@@ -1,0 +1,87 @@
+# Running DebugBench-Agent
+
+## Start with one bug
+
+Use Linux, macOS or Ubuntu under WSL2. For Windows, enable Docker Desktop's WSL integration for your Ubuntu distribution and place this repository under your Linux home directory. Use Python 3.12 for the controller. Python 3.8.20 lives inside the test container because several snapshots rely on older standard library behavior. Only use that legacy interpreter in a disposable environment.
+
+From the project directory, with Docker running, execute the following.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pytest -q -m "not docker"
+python -m debugbench list --limit 3
+python -m debugbench controls --cases youtube-dl-1 --out runs/first
+python -m pytest -q -m docker
+```
+
+Open `runs/first/report.html`. The control should be eligible. The first run downloads GitHub archives, verifies their content digests and builds an image. An error is recorded separately if the baseline cannot run. A failing assertion on the buggy revision is expected.
+
+## Run locally with Ollama
+
+Install [Ollama](https://ollama.com/download) and start it. A Linux alternative on a Docker host is shown below. Skip the container if the native service is already listening on port 11434.
+
+```bash
+docker run -d --name debugbench-ollama --restart unless-stopped \
+  -v debugbench-models:/root/.ollama -p 127.0.0.1:11434:11434 ollama/ollama
+docker exec debugbench-ollama ollama pull qwen2.5-coder:1.5b
+```
+
+For a native installation use `ollama pull qwen2.5-coder:1.5b`. Keep the controller and Ollama on the same host. Model files persist in the named volume. Record the model digest from `curl http://127.0.0.1:11434/api/tags` alongside your results when comparing runs.
+
+```bash
+python -m debugbench run --cases youtube-dl-5 --out runs/one
+python -m debugbench run --cases sample --steps 3 --out runs/sample
+python -m debugbench run --strategies S3 --require-tool --ablations --out runs/tools
+```
+
+The first command compares three strategies on one case. The second runs the same ten IDs as the included pilot, this time with Docker verification. The third uses the whole panel and requires an initial investigation step. Change OLLAMA_MODEL to try a stronger coding model after pulling it. Run to a new directory when changing conditions.
+
+## Hosted API and local comparison
+
+The API adapter expects OpenAI-compatible Chat Completions, JSON object output and reported token counts. Use a model that supports these features. For Azure OpenAI v1, use the resource's HTTPS base ending in `/openai/v1`, set API_MODEL to the deployment name and choose the authentication header your endpoint accepts. Set API_AUTH to `api-key` for that header or leave it at `bearer`. The optional forced first tool also needs JSON schema support. The normal S3 loop uses plain JSON.
+
+```bash
+export API_BASE=https://api.openai.com/v1
+read -rp 'Model or deployment name: ' API_MODEL
+read -rsp 'API key: ' API_KEY
+echo
+export API_MODEL API_KEY
+read -rp 'Input USD per million tokens, blank if unknown: ' API_INPUT_USD_PER_MILLION
+read -rp 'Output USD per million tokens, blank if unknown: ' API_OUTPUT_USD_PER_MILLION
+export API_INPUT_USD_PER_MILLION API_OUTPUT_USD_PER_MILLION
+python -m debugbench run --models api --allow-api --cases youtube-dl-5 --strategies S1 --out runs/api-check
+```
+
+The API receives public project snippets, test logs and tool observations. Use an account with a spending limit. Check endpoint pricing first. Once the one-case check succeeds, the full experiment is one command.
+
+```bash
+python -m debugbench run --models ollama api --allow-api --ablations --steps 6 --out runs/full
+```
+
+For each eligible case and model, this requests S1, S2, full S3 and four tool removals. Up to 32 model calls per eligible case per provider are possible at six steps. Cost columns use the input and output rates you specify. Discounts, cache pricing, VM time and electricity are excluded. Missing prices or usage produce missing costs. Unset the key after use with `unset API_KEY`. No keys are needed for CI.
+
+## Repeat the proposal pilot
+
+The `pilot` command checks whether a proposed edit can be applied and parsed. It does not evaluate the resulting candidate. With Docker, omit the trusted interpreter option. To reproduce the environment of the included observations, prepare a separate disposable Python 3.8.20 environment with the sandbox requirements. Only use the following on an isolated machine where you trust the upstream code. A virtual environment provides dependency separation only.
+
+```bash
+python3.8 -m venv .venv38
+.venv38/bin/python -m pip install -r sandbox/requirements.txt
+python -m debugbench controls --trusted-python .venv38/bin/python --out runs/screen
+python -m debugbench pilot --strategies S1 S2 S3 --steps 3 --trusted-python .venv38/bin/python --out runs/primary
+python -m debugbench pilot --strategies S3 --require-tool --steps 3 --trusted-python .venv38/bin/python --out runs/guided
+python -m debugbench pilot --strategies S3 --require-tool --steps 3 --ablations --cases youtube-dl-1 youtube-dl-5 tqdm-3 --trusted-python .venv38/bin/python --out runs/ablation
+```
+
+The trusted interpreter is rejected by `run`. It only runs the downloaded originals during controls and proposal pilots. The original pilot used two batches for S1/S2 and S3. Differences in model builds, caching, clocks and path strings may change outcomes. The four follow-up manual replays have their own results inside the public proposal records. Use Docker for all new candidate verification.
+
+## Resume and inspect
+
+Repeat the same command with the same output directory after an interruption. Completed attempts are retained. The next invocation retries a provider failure and keeps its last error record. That retry may itself be billable. A changed model, source code, environment identifier or selection needs a new directory. Never use two writers on one run.
+
+- Run `python -m debugbench report --out runs/full` to rebuild the report from saved records.
+- Look under each case for the original and fixed control logs. Each model and condition has a separate attempt, possible diff and candidate test report.
+- Inspect `review_queue.csv` in a text editor. Notes in the review_notes column survive regeneration. Treat raw model output and CSV cells as untrusted text.
+- A digest mismatch means the archive differs from the checked source tree. Verify the pinned commit before clearing its cache. Never disable verification just to get a passing run.
