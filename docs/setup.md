@@ -87,6 +87,18 @@ python -m debugbench run --models ollama api --allow-api --ablations --steps 6 -
 
 For each eligible case and model, this requests S1, S2, full S3 and four tool removals. Cost columns use the input and output rates you specify. Discounts, cache pricing, VM time and electricity are excluded. Missing prices or usage produce missing costs. Unset the key after use with `unset API_KEY`. No keys are needed for CI.
 
+### Compare a hosted run with the recorded baseline
+
+If you want to reuse the published Ollama results, run only the API side after configuring the endpoint and checking billing. The following command uses the same catalog, unforced agent and six-turn limit as the Docker baseline. For Azure, confirm that the resource and deployment belong to the intended subscription before using them.
+
+```bash
+python -m debugbench run --models api --allow-api --ablations --steps 6 --out runs/hosted
+python -m tools.compare runs/hosted
+unset API_KEY
+```
+
+The [comparison](../tools/compare.py) writes `runs/hosted/paired_models.csv` with wins unique to each model, shared wins, rejection counts, timing and available usage. It stops on different code hashes, changed control outcomes, missing pairs, test errors or provider failures. Timing across different hardware and networks is descriptive. No hosted results have been published yet.
+
 ## Repeat the proposal pilot
 
 The `pilot` command checks whether a proposed edit can be applied and parsed. It does not evaluate the resulting candidate. With Docker, omit the trusted interpreter option. To reproduce the environment of the included observations, prepare a separate disposable Python 3.8.20 environment with the sandbox requirements. Only use the following on an isolated machine where you trust the upstream code. A virtual environment provides dependency separation only.

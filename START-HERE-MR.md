@@ -54,8 +54,10 @@ python -m debugbench run --strategies S3 --require-tool --ablations --out runs/t
 
 ## ५. GitHub वर काय तपासायचं?
 
-[Actions](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions) मध्ये `checks` आणि `docker-smoke` या दोन्ही jobs चे निकाल बघ. त्या पास झाल्या म्हणजे आपली चाचणी करणारी यंत्रणा चालते. AI ने किती bugs दुरुस्त केले ते [प्रयोगाच्या निकालात](evidence/README.md) वेगळं दिसेल.
+[Actions](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions) मध्ये `checks` आणि `docker-smoke` या दोन्ही jobs चे निकाल बघ. त्या पास झाल्या म्हणजे आपली चाचणी करणारी यंत्रणा चालते. AI ने किती bugs दुरुस्त केले ते [Docker प्रयोगाच्या निकालात](evidence/docker/README.md) वेगळं दिसेल.
 
 ## ६. Azure
+
+[Live report](https://debugbench-rushikesh.azurewebsites.net/) मध्ये `youtube-dl-37` शोध. S2 ने केलेला बदल आधी fail होणारी test पास करतो आणि आधीच्या २३ passing tests टिकवतो. ४२ पात्र bugs वर प्रत्येकी सात प्रयोग झाले. त्यांचे २९४ निकाल इथे पाहता येतात. प्रयोग GitHub Actions वर चालले आणि Azure वर त्यांचा report आहे.
 
 [Azure guide](docs/azure.md) मध्ये VM, SSH, Ollama, report download आणि संसाधनं बंद करण्याची पद्धत आहे. `bash azure/deploy.sh --plan` ने फक्त नियोजन दिसतं. `--apply` ने खर्च सुरू होऊ शकतो. सुरुवात local प्रयोगाने कर. VM वरील reports डाउनलोड करून घेतल्यावर resource group मधल्या वस्तू तपासून cleanup कर.

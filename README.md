@@ -6,7 +6,7 @@
 
 I built DebugBench to find out. It’s a Python test harness that replays real failures from [BugsInPy](THIRD_PARTY.md), checks the model’s patch and tracks what happens to every test that used to pass.
 
-[Read the ten case notes](evidence/README.md) · [Run one bug](docs/setup.md) · [How scoring works](docs/method.md) · [मराठीत सुरुवात](START-HERE-MR.md)
+**[Explore the live Azure report](https://debugbench-rushikesh.azurewebsites.net/)** · [Read the ten case notes](evidence/README.md) · [Run one bug](docs/setup.md) · [How scoring works](docs/method.md) · [मराठीत सुरुवात](START-HERE-MR.md)
 
 ## Results on 42 reproducible bugs
 
@@ -79,8 +79,8 @@ Open `runs/first/report.html`. **Eligible** means the test caught the bug and pa
 | How does each attempt get the same failing test? | [Source snapshots](debugbench/data.py) and [experiment loop](debugbench/experiment.py) |
 | How does the agent decide what to inspect? | [Model turns](debugbench/agent.py), [AST search](debugbench/context.py) and [MCP tools](debugbench/tools.py) |
 | What prevents the model from rewriting the test? | [Edit validation](debugbench/edits.py) and [policy tests](tests/test_harness.py) |
-| How do I compare time, tokens, cost and tool use? | [Report generator](debugbench/report.py) and [attempt history](evidence/pilot.csv) |
+| How do I compare time, tokens, cost and tool use? | [Report generator](debugbench/report.py), [attempt history](site/ollama.csv) and [paired comparison](tools/compare.py) |
 
-[GitHub Actions](.github/workflows/ci.yml) runs unit tests and a Docker integration test, then checks three real bugs. The [first run](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50303907483) passed all 41 tests and reproduced all three cases. These checks verify the harness. The table above measures the model.
+[GitHub Actions](.github/workflows/ci.yml) runs unit tests and a Docker integration test, then checks three real bugs. The [Docker report build](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50680388334) passed 43 tests and reproduced all three cases. CI checks the harness and the published evidence. Model performance is measured separately.
 
-For a separate debugging exercise, see [ten C programs with GDB](extensions/c/README.md). The [Azure guide](docs/azure.md) covers running experiments on a VM. Only the offline deployment plan has been checked.
+For a separate debugging exercise, see [ten C programs with GDB](extensions/c/README.md). The [Azure guide](docs/azure.md) covers the public results site and the optional VM setup. The benchmark ran in GitHub Actions. Azure App Service hosts the report.

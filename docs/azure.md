@@ -1,8 +1,42 @@
-# Run the benchmark on an Azure VM
+# DebugBench on Azure
 
-Use this option if you want to leave a batch of experiments running away from your laptop. The VM runs the same Docker tests as the [local setup](setup.md). You connect over SSH, start the experiment and copy the report back. There is no public dashboard.
+## Public results
 
-**Deployment status** — GitHub Actions checks the offline plan. A live Azure deployment is still unverified. The `--apply` step creates billable resources.
+The [interactive report](https://debugbench-rushikesh.azurewebsites.net/) runs on an F1 Linux App Service plan in Sweden Central. The app serves five static files from [site](../site). Visitors can filter attempts and download the CSV. The app has no model credentials or test runner. The [Docker jobs](../evidence/docker/sources.json) ran in GitHub Actions. The site may take a little time to wake up after inactivity.
+
+To preview it locally, run `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open [localhost](http://127.0.0.1:8080/).
+
+### Publish a reviewed revision
+
+The deployment uses a dedicated resource group, an F1 Linux plan and HTTPS. Check regional availability and quota before creating resources. The commands below target a new application. Skip the creation steps for an existing report app.
+
+```bash
+az login
+az account list -o table
+read -rp 'Subscription ID: ' AZURE_SUBSCRIPTION
+read -rp 'New resource group: ' AZURE_GROUP
+read -rp 'Globally unique web app name: ' AZURE_APP
+export AZURE_SUBSCRIPTION AZURE_GROUP AZURE_APP
+az group create -n "$AZURE_GROUP" -l swedencentral --subscription "$AZURE_SUBSCRIPTION"
+az appservice plan create -n debugbench-free -g "$AZURE_GROUP" -l swedencentral \
+  --sku F1 --is-linux --subscription "$AZURE_SUBSCRIPTION"
+az webapp create -n "$AZURE_APP" -g "$AZURE_GROUP" --plan debugbench-free \
+  --runtime 'PHP:8.4' --https-only true --subscription "$AZURE_SUBSCRIPTION" -o none
+```
+
+For an existing app set the three variables above to its subscription, group and name. The [publish script](../azure/publish-report.sh) replaces the website content. Use a dedicated F1 app. It packages only the five tracked assets from the selected commit and compares the live responses with the Git blobs. The first publication used Azure CLI ZIP deployment and all five files were verified.
+
+```bash
+bash azure/publish-report.sh HEAD
+```
+
+See [App Service ZIP deployment](https://learn.microsoft.com/azure/app-service/deploy-zip) and [Linux plan limits](https://azure.microsoft.com/pricing/details/app-service/linux/).
+
+## Optional experiment VM
+
+Use this option if you want to leave a batch of experiments running away from your laptop. The VM runs the same Docker tests as the [local setup](setup.md). You connect over SSH, start the experiment and copy the report back. The VM does not publish private run directories.
+
+**Deployment status** — GitHub Actions checks the offline plan. The separate VM deployment has not been verified on Azure. The `--apply` step creates billable resources.
 
 ## 1. Check your subscription and planned VM
 
