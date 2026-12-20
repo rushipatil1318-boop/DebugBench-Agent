@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        batch: [0, 1, 2, 3, 4, 5, 6, 7]
+        batch: ${{ fromJSON(github.event_name == 'push' && '[0,3,4,5,6]' || '[0,1,2,3,4,5,6,7]') }}
     env:
       BATCH: ${{ matrix.batch }}
       OLLAMA_MODEL: qwen2.5-coder:1.5b
@@ -35,8 +35,8 @@ jobs:
         run: |
           docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.11.10
           server=http://127.0.0.1:11434/api
-          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 "$server/version"
-          curl -fsS --retry 2 -H 'Content-Type: application/json' \
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 2 "$server/version"
+          curl -fsS --retry 2 --retry-all-errors -H 'Content-Type: application/json' \
             -d "{\"model\":\"$OLLAMA_MODEL\",\"stream\":false}" "$server/pull"
           mkdir -p runs
           curl -fsS "$server/tags" | tee runs/model.json
