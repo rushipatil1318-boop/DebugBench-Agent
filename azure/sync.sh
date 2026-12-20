@@ -6,7 +6,7 @@ bash azure/connect.sh 'cloud-init status --wait && mkdir -p ~/DebugBench-Agent'
 tar --exclude='__pycache__' --exclude='*.pyc' -czf - \
     debugbench data sandbox extensions/c tools tests pyproject.toml Makefile \
     requirements.txt requirements-dev.txt requirements-lock.txt README.md docs \
-    THIRD_PARTY.md START-HERE-MR.md evidence/README.md evidence/*.json \
+    THIRD_PARTY.md START-HERE-MR.md evidence/README.md evidence/*.json evidence/docker site \
     | bash azure/connect.sh 'tar -xzf - -C ~/DebugBench-Agent'
 bash azure/connect.sh 'set -eu
 cd ~/DebugBench-Agent

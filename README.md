@@ -8,6 +8,20 @@ I built DebugBench to find out. It’s a Python test harness that replays real f
 
 [Read the ten case notes](evidence/README.md) · [Run one bug](docs/setup.md) · [How scoring works](docs/method.md) · [मराठीत सुरुवात](START-HERE-MR.md)
 
+## Results on 42 reproducible bugs
+
+I screened 48 BugsInPy cases and ran seven conditions per eligible bug in Docker. With Qwen2.5-Coder 1.5B on CPU, **one patch passed the original assertion without losing an existing pass**. It came from S2 on [youtube-dl-37](evidence/docker/README.md#why-the-unicode-fix-worked). The model encoded a regex match as bytes before decoding a Unicode escape.
+
+| Strategy | Patches tested | Verified fixes | Median time |
+|---|---:|---:|---:|
+| S1 · Log only | 5 | 0/42 | 5.44 s |
+| S2 · Code context | 10 | 1/42 | 11.77 s |
+| S3 · Agent | 5 | 0/42 | 11.42 s |
+
+The agent never called a tool with all four available. Removing one tool at a time produced no additional fixes. With a single model and one success, there is too little evidence to recommend a strategy.
+
+[Read the full Docker results](evidence/docker/README.md) · [Explore 294 attempts](site/ollama.csv) · [Check the test outcomes](evidence/docker/outcomes.json)
+
 ## A patch that lost 12 hours
 
 In [youtube-dl-5](evidence/README.md#youtube-dl-5), a date parser crashed on `May 16, 2016 11:15 PM`. It called a method that doesn't exist on a tuple. Given just the traceback, the model suggested this one-line change.
@@ -27,7 +41,7 @@ The parser now returned a timestamp, but it treated **11:15 PM as 11:15 AM**. Al
 
 That’s why the [scoring function](debugbench/runner.py) checks the original assertion as well as regressions. A skipped or missing test that used to pass also counts as a regression.
 
-## What happened across ten bugs?
+## Earlier pilot on ten bugs
 
 I checked 48 bugs from youtube-dl, tqdm and PySnooper. **42 reproduced** in the test environment. I picked ten of those and gave the same ten to Qwen2.5-Coder 1.5B through Ollama on a CPU, once per strategy.
 
@@ -43,7 +57,7 @@ Of 30 proposals, **14 tried to change tests** and 12 were invalid. I reviewed an
 
 The agent chose to answer immediately on all ten bugs. In a [follow-up run](evidence/README.md#did-the-agent-use-its-tools), I required it to investigate first. The harness blocked nine of ten reads because eight targeted tests and one targeted a dependency. I’d next check whether showing the production file paths helps the model find the right code.
 
-This pilot covers one small model. It can't tell us which strategy works best across models. The hosted API comparison and a full Docker rerun of model edits are still open.
+This earlier pilot measured patch proposals. The full Docker evaluation above used fresh model responses. A hosted model comparison is still pending.
 
 ## Reproduce one failure
 

@@ -1,0 +1,63 @@
+{
+  "ollama": "0.11.10",
+  "model": "qwen2.5-coder:1.5b",
+  "model_digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+  "batches": [
+    {
+      "batch": 0,
+      "job": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50665498845/job/156337630160",
+      "commit": "a183865408b083c9707dfa2cfd84b84dc56129f6",
+      "artifact": "ollama-0",
+      "archive_sha256": "e7693dc08343ccbb0252aa718f0991755efd77fa6a13ce8517ac7e254ddefc5a"
+    },
+    {
+      "batch": 1,
+      "job": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50665291420/job/156336976541",
+      "commit": "4a1b78c632d2fe46ed8c9838f2d65a0cb320ce31",
+      "artifact": "ollama-1",
+      "archive_sha256": "e444c073286d9c4eaee454b87dcf819247d32354431e33973b400bcaa4bf4396"
+    },
+    {
+      "batch": 2,
+      "job": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50665291420/job/156336976585",
+      "commit": "4a1b78c632d2fe46ed8c9838f2d65a0cb320ce31",
+      "artifact": "ollama-2",
+      "archive_sha256": "baba27cead78db4317ad120ba184ebb1abb8d1ca8a2c4f99f1974fe49c8b63d9"
+    },
+    {
+      "batch": 3,
+      "job": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50665498845/job/156337630264",
+      "commit": "a183865408b083c9707dfa2cfd84b84dc56129f6",
+      "artifact": "ollama-3",
+      "archive_sha256": "9e0fe51513f51d35ee51cac18f412bd40363d9a44a1cef22c10bdbfb60493fcc"
+    },
+    {
+      "batch": 4,
+      "job": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50665498845/job/156337630158",
+      "commit": "a183865408b083c9707dfa2cfd84b84dc56129f6",
+      "artifact": "ollama-4",
+      "archive_sha256": "c7c5c98c0394d0f01d7aa688a60c61c35791516071e6dda0ac4164b77508aa06"
+    },
+    {
+      "batch": 5,
+      "job": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50665498845/job/156337630226",
+      "commit": "a183865408b083c9707dfa2cfd84b84dc56129f6",
+      "artifact": "ollama-5",
+      "archive_sha256": "166494249334f9160b5bc91542a8607307bb0b5f7cc17a428a8dff6f45f6885f"
+    },
+    {
+      "batch": 6,
+      "job": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50665498845/job/156337630034",
+      "commit": "a183865408b083c9707dfa2cfd84b84dc56129f6",
+      "artifact": "ollama-6",
+      "archive_sha256": "1e9b7fa9683c597019e1348f9a093dc9ffe87135d73092e01370982e2d2a5ebb"
+    },
+    {
+      "batch": 7,
+      "job": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50665291420/job/156336976595",
+      "commit": "4a1b78c632d2fe46ed8c9838f2d65a0cb320ce31",
+      "artifact": "ollama-7",
+      "archive_sha256": "fef6d88cb932131b372a2b7cae1eb67795b1de718acc6d8d5090ba3c0375fba8"
+    }
+  ]
+}

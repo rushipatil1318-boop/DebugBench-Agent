@@ -1,0 +1,30 @@
+{
+  "case": "youtube-dl-37",
+  "backend": "ollama",
+  "model": "qwen2.5-coder:1.5b",
+  "strategy": "S2",
+  "omitted": null,
+  "blocked_previews": 0,
+  "policy_rejected": false,
+  "off_context": false,
+  "mode": "evaluation",
+  "steps": 1,
+  "input_tokens": 319,
+  "output_tokens": 54,
+  "model_s": 3.6251,
+  "turns": [
+    {
+      "reply": "{\"edits\":[{\"path\":\"youtube_dl/utils.py\",\"old\":\"lambda m: m.group(0).decode('unicode-escape')\", \"new\":\"lambda m: m.group(0).encode('utf-8').decode('unicode-escape')\"}]}",
+      "elapsed_s": 3.6251
+    }
+  ],
+  "cost_usd": 0.0,
+  "changed_files": [
+    "youtube_dl/utils.py"
+  ],
+  "status": "fixed",
+  "lost_tests": [],
+  "new_failures": [],
+  "target_pass": true,
+  "elapsed_s": 5.497
+}
