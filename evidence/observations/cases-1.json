@@ -1,0 +1,44 @@
+{
+  "youtube-dl-16": {
+    "failure": "test/test_utils.py::TestUtil::test_dfxp2srt\ntest/test_utils.py:1083: in test_dfxp2srt\n    self.assertEqual(dfxp2srt(dfxp_data), srt_data)\nyoutube_dl/utils.py:2675: in dfxp2srt\n    dfxp_data = dfxp_data.replace(ns, k)\nE   TypeError: a bytes-like object is required, not 'str'"
+  },
+  "youtube-dl-17": {
+    "failure": "test/test_utils.py::TestUtil::test_cli_bool_option\ntest/test_utils.py:1186: in test_cli_bool_option\n    cli_bool_option(\nyoutube_dl/utils.py:2736: in cli_bool_option\n    assert isinstance(param, bool)\nE   AssertionError"
+  },
+  "youtube-dl-18": {
+    "failure": "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent\ntest/test_YoutubeDL.py:792: in test_do_not_override_ie_key_in_url_transparent\n    self.assertEqual(downloaded['id'], 'testid')\nE   AssertionError: 'foo1_id' != 'testid'\nE   - foo1_id\nE   + testid"
+  },
+  "youtube-dl-19": {
+    "failure": "test/test_YoutubeDL.py::TestYoutubeDL::test_prepare_filename\ntest/test_YoutubeDL.py:556: in test_prepare_filename\n    self.assertEqual(fname('Hello %(title1)s'), 'Hello $PATH')\nE   AssertionError: 'Hello /usr/local/bin:/usr/local/sbin:/usr/local[30 chars]/bin' != 'Hello $PATH'\nE   - Hello /usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nE   + Hello $PATH"
+  },
+  "youtube-dl-20": {
+    "failure": "test/test_utils.py::TestUtil::test_get_element_by_attribute\ntest/test_utils.py:1235: in test_get_element_by_attribute\n    self.assertEqual(get_element_by_attribute('itemprop', 'author', html), 'foo')\nE   AssertionError: None != 'foo'"
+  },
+  "youtube-dl-21": {
+    "failure": "test/test_utils.py::TestUtil::test_urljoin\ntest/test_utils.py:458: in test_urljoin\n    self.assertEqual(urljoin(b'http://foo.de/', '/a/b/c.txt'), 'http://foo.de/a/b/c.txt')\nE   AssertionError: None != 'http://foo.de/a/b/c.txt'"
+  },
+  "youtube-dl-22": {
+    "failure": "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter\ntest/test_YoutubeDL.py:664: in test_match_filter\n    res = get_videos(f)\ntest/test_YoutubeDL.py:629: in get_videos\n    ydl.process_ie_result(v, download=True)\nyoutube_dl/YoutubeDL.py:753: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1440: in process_video_result\n    self.process_info(new_info)\ntest/test_YoutubeDL.py:594: in process_info\n    super(YDL, self).process_info(info_dict)\nyoutube_dl/YoutubeDL.py:1511: in process_info\n    reason = self._match_entry(info_dict, incomplete=False)\ntest/test_YoutubeDL.py:597: in _match_entry\n    res = super(FilterYDL, self)._match_entry(info_dict, incomplete)\nyoutube_dl/YoutubeDL.py:658: in _match_entry\n    ret = match_filter(info_dict)\nyoutube_dl/utils.py:2446: in _match_func\n    if match_str(filter_str, info_dict):\nyoutube_dl/utils.py:2440: in match_str\n    return all(\nyoutube_dl/utils.py:2441: in <genexpr>\n    _match_one(filter_part, dct) for filter_part in filter_str.split('&'))\nyoutube_dl/utils.py:2434: in _match_one\n    raise ValueError('Invalid filter part %r' % filter_part)\nE   ValueError: Invalid filter part 'uploader = \"變態妍字幕版 太妍 тест\"'"
+  },
+  "youtube-dl-23": {
+    "failure": "test/test_utils.py::TestUtil::test_js_to_json_edgecases\ntest/test_utils.py:795: in test_js_to_json_edgecases\n    self.assertEqual(json.loads(on), {'0': 1})\n/usr/local/lib/python3.8/json/__init__.py:357: in loads\n    return _default_decoder.decode(s)\n/usr/local/lib/python3.8/json/decoder.py:337: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n/usr/local/lib/python3.8/json/decoder.py:355: in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\nE   json.decoder.JSONDecodeError: Expecting value: line 1 column 8 (char 7)"
+  },
+  "youtube-dl-24": {
+    "failure": "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter\ntest/test_YoutubeDL.py:657: in test_match_filter\n    self.assertEqual(res, ['1'])\nE   AssertionError: Lists differ: [] != ['1']\nE   \nE   Second list contains 1 additional elements.\nE   First extra element 0:\nE   '1'\nE   \nE   - []\nE   + ['1']"
+  },
+  "youtube-dl-25": {
+    "failure": "test/test_utils.py::TestUtil::test_js_to_json_realworld\ntest/test_utils.py:716: in test_js_to_json_realworld\n    self.assertEqual(js_to_json(inp), '''{\"duration\": \"00:01:07\"}''')\nE   AssertionError: '{\"duration\": 0}' != '{\"duration\": \"00:01:07\"}'\nE   - {\"duration\": 0}\nE   + {\"duration\": \"00:01:07\"}\nE   ?              + ++++++++"
+  },
+  "youtube-dl-26": {
+    "failure": "test/test_utils.py::TestUtil::test_js_to_json_realworld\ntest/test_utils.py:644: in test_js_to_json_realworld\n    self.assertEqual(js_to_json(inp), '''{\"foo\":101}''')\nE   AssertionError: '{\"foo\":11}' != '{\"foo\":101}'\nE   - {\"foo\":11}\nE   + {\"foo\":101}\nE   ?         +"
+  },
+  "youtube-dl-27": {
+    "failure": "test/test_utils.py::TestUtil::test_parse_dfxp_time_expr\ntest/test_utils.py:670: in test_parse_dfxp_time_expr\n    self.assertEqual(parse_dfxp_time_expr('00:00:01:100'), 1.1)\nE   AssertionError: None != 1.1"
+  },
+  "youtube-dl-28": {
+    "failure": "test/test_utils.py::TestUtil::test_unescape_html\ntest/test_utils.py:214: in test_unescape_html\n    self.assertEqual(unescapeHTML('&#2013266066;'), '&#2013266066;')\nyoutube_dl/utils.py:410: in unescapeHTML\n    return re.sub(\n/usr/local/lib/python3.8/re.py:210: in sub\n    return _compile(pattern, flags).sub(repl, string, count)\nyoutube_dl/utils.py:411: in <lambda>\n    r'&([^;]+);', lambda m: _htmlentity_transform(m.group(1)), s)\nyoutube_dl/utils.py:399: in _htmlentity_transform\n    return compat_chr(int(numstr, base))\nE   ValueError: chr() arg not in range(0x110000)"
+  },
+  "youtube-dl-29": {
+    "failure": "test/test_utils.py::TestUtil::test_unified_dates\ntest/test_utils.py:239: in test_unified_dates\n    self.assertEqual(unified_strdate('UNKNOWN DATE FORMAT'), None)\nE   AssertionError: 'None' != None"
+  }
+}

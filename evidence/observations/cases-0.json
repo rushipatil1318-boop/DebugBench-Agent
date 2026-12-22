@@ -1,0 +1,44 @@
+{
+  "youtube-dl-1": {
+    "failure": "test/test_utils.py::TestUtil::test_match_str\ntest/test_utils.py:1076: in test_match_str\n    self.assertFalse(match_str('is_live', {'is_live': False}))\nE   AssertionError: True is not false"
+  },
+  "youtube-dl-2": {
+    "failure": "test/test_InfoExtractor.py::TestInfoExtractor::test_parse_mpd_formats\ntest/test_InfoExtractor.py:668: in test_parse_mpd_formats\n    expect_value(self, formats, expected_formats, None)\ntest/helper.py:137: in expect_value\n    self.assertEqual(\nE   AssertionError: 7 != 6 : Expect a list of length 7, but got a list of length 6 for field None"
+  },
+  "youtube-dl-3": {
+    "failure": "test/test_utils.py::TestUtil::test_unescape_html\ntest/test_utils.py:282: in test_unescape_html\n    self.assertEqual(unescapeHTML('&a&quot;'), '&a\"')\nE   AssertionError: '&a&quot;' != '&a\"'\nE   - &a&quot;\nE   + &a\""
+  },
+  "youtube-dl-4": {
+    "failure": "test/test_jsinterp.py::TestJSInterpreter::test_call\ntest/test_jsinterp.py:113: in test_call\n    self.assertEqual(jsi.call_function('z'), 5)\nyoutube_dl/jsinterp.py:248: in call_function\n    return f(args)\nyoutube_dl/jsinterp.py:254: in resf\n    res, abort = self.interpret_statement(stmt, local_vars)\nyoutube_dl/jsinterp.py:55: in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\nyoutube_dl/jsinterp.py:209: in interpret_expression\n    return self._functions[fname](argvals)\nyoutube_dl/jsinterp.py:254: in resf\n    res, abort = self.interpret_statement(stmt, local_vars)\nyoutube_dl/jsinterp.py:55: in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\nyoutube_dl/jsinterp.py:188: in interpret_expression\n    x, abort = self.interpret_statement(\nyoutube_dl/jsinterp.py:55: in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\nyoutube_dl/jsinterp.py:211: in interpret_expression\n    raise ExtractorError('Unsupported JS expression %r' % expr)\nE   youtube_dl.utils.ExtractorError: Unsupported JS expression 'x()'; please report this issue on https://yt-dl.org/bug . Make sure you are using the latest version; see  https://yt-dl.org/update  on how to update. Be sure to call youtube-dl with the --verbose flag and include its complete output."
+  },
+  "youtube-dl-5": {
+    "failure": "test/test_utils.py::TestUtil::test_unified_timestamps\ntest/test_utils.py:311: in test_unified_timestamps\n    self.assertEqual(unified_timestamp('May 16, 2016 11:15 PM'), 1463440500)\nyoutube_dl/utils.py:1118: in unified_timestamp\n    return calendar.timegm(timetuple.timetuple())\nE   AttributeError: 'tuple' object has no attribute 'timetuple'"
+  },
+  "youtube-dl-6": {
+    "failure": "test/test_utils.py::TestUtil::test_parse_dfxp_time_expr\ntest/test_utils.py:664: in test_parse_dfxp_time_expr\n    self.assertEqual(parse_dfxp_time_expr(None), None)\nE   AssertionError: 0.0 != None"
+  },
+  "youtube-dl-7": {
+    "failure": "test/test_utils.py::TestUtil::test_js_to_json_realworld\ntest/test_utils.py:499: in test_js_to_json_realworld\n    self.assertEqual(js_to_json(inp), '''\"The CW's 'Crazy Ex-Girlfriend'\"''')\nE   AssertionError: '\"The CW\\\\\\'s \\\\\\'Crazy Ex-Girlfriend\\\\\\'\"' != '\"The CW\\'s \\'Crazy Ex-Girlfriend\\'\"'\nE   - \"The CW\\'s \\'Crazy Ex-Girlfriend\\'\"\nE   ?        -   -                    -\nE   + \"The CW's 'Crazy Ex-Girlfriend'\""
+  },
+  "youtube-dl-8": {
+    "failure": "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection\ntest/test_YoutubeDL.py:260: in test_youtube_format_selection\n    ydl.process_ie_result(info_dict)\nyoutube_dl/YoutubeDL.py:713: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1272: in process_video_result\n    format_selector = self.build_format_selector(req_format)\nyoutube_dl/YoutubeDL.py:1129: in build_format_selector\n    return _build_selector_function(parsed_selector)\nyoutube_dl/YoutubeDL.py:987: in _build_selector_function\n    fs = [_build_selector_function(s) for s in selector]\nyoutube_dl/YoutubeDL.py:987: in <listcomp>\n    fs = [_build_selector_function(s) for s in selector]\nyoutube_dl/YoutubeDL.py:994: in _build_selector_function\n    elif selector.type == GROUP:\nE   AttributeError: 'NoneType' object has no attribute 'type'"
+  },
+  "youtube-dl-9": {
+    "failure": "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection\ntest/test_YoutubeDL.py:252: in test_youtube_format_selection\n    ydl.process_ie_result(info_dict)\nyoutube_dl/YoutubeDL.py:713: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1270: in process_video_result\n    raise ExtractorError('requested format not available',\nE   youtube_dl.utils.ExtractorError: requested format not available"
+  },
+  "youtube-dl-10": {
+    "failure": "test/test_utils.py::TestUtil::test_js_to_json_realworld\ntest/test_utils.py:375: in test_js_to_json_realworld\n    self.assertEqual(json.loads(json_code), json.loads(inp))\n/usr/local/lib/python3.8/json/__init__.py:357: in loads\n    return _default_decoder.decode(s)\n/usr/local/lib/python3.8/json/decoder.py:340: in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\nE   json.decoder.JSONDecodeError: Extra data: line 1 column 3 (char 2)"
+  },
+  "youtube-dl-11": {
+    "failure": "test/test_utils.py::TestUtil::test_str_to_int\ntest/test_utils.py:502: in test_str_to_int\n    self.assertEqual(str_to_int(523), 523)\nyoutube_dl/utils.py:3524: in str_to_int\n    int_str = re.sub(r'[,\\.\\+]', '', int_str)\n/usr/local/lib/python3.8/re.py:210: in sub\n    return _compile(pattern, flags).sub(repl, string, count)\nE   TypeError: expected string or bytes-like object"
+  },
+  "youtube-dl-12": {
+    "failure": "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops\ntest/test_YoutubeDL.py:257: in test_format_selection_string_ops\n    ydl.process_ie_result(info_dict.copy())\nyoutube_dl/YoutubeDL.py:858: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1630: in process_video_result\n    raise ExtractorError('requested format not available',\nE   youtube_dl.utils.ExtractorError: requested format not available"
+  },
+  "youtube-dl-13": {
+    "failure": "test/test_utils.py::TestUtil::test_urljoin\ntest/test_utils.py:511: in test_urljoin\n    self.assertEqual(urljoin(None, 'rtmp://foo.de'), 'rtmp://foo.de')\nE   AssertionError: None != 'rtmp://foo.de'"
+  },
+  "youtube-dl-15": {
+    "failure": "test/test_utils.py::TestUtil::test_js_to_json_edgecases\ntest/test_utils.py:892: in test_js_to_json_edgecases\n    self.assertEqual(json.loads(on), {'42': 42.0})\n/usr/local/lib/python3.8/json/__init__.py:357: in loads\n    return _default_decoder.decode(s)\n/usr/local/lib/python3.8/json/decoder.py:337: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n/usr/local/lib/python3.8/json/decoder.py:353: in raw_decode\n    obj, end = self.scan_once(s, idx)\nE   json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 10 (char 9)\ntest/test_utils.py::TestUtil::test_js_to_json_realworld\ntest/test_utils.py:818: in test_js_to_json_realworld\n    self.assertEqual(js_to_json(inp), '''{\"segments\": [{\"offset\":-3.885780586188048e-16,\"duration\":39.75000000000001}]}''')\nE   AssertionError: '{\"se[14 chars]fset\":-3.885780586188048\"e\"-16,\"duration\":39.75000000000001}]}' != '{\"se[14 chars]fset\":-3.885780586188048e-16,\"duration\":39.75000000000001}]}'\nE   - {\"segments\": [{\"offset\":-3.885780586188048\"e\"-16,\"duration\":39.75000000000001}]}\nE   ?                                           - -\nE   + {\"segments\": [{\"offset\":-3.885780586188048e-16,\"duration\":39.75000000000001}]}"
+  }
+}

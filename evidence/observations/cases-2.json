@@ -1,0 +1,44 @@
+{
+  "youtube-dl-30": {
+    "failure": "test/test_YoutubeDL.py::TestFormatSelection::test_format_filtering\ntest/test_YoutubeDL.py:367: in test_format_filtering\n    ydl.process_ie_result(info_dict)\nyoutube_dl/YoutubeDL.py:713: in process_ie_result\n    return self.process_video_result(ie_result, download=download)\nyoutube_dl/YoutubeDL.py:1272: in process_video_result\n    formats_to_download = list(format_selector(formats))\nyoutube_dl/YoutubeDL.py:990: in selector_function\n    for format in f(formats):\nyoutube_dl/YoutubeDL.py:1021: in selector_function\n    yield formats[format_idx]\nE   IndexError: list index out of range"
+  },
+  "youtube-dl-31": {
+    "failure": "test/test_utils.py::TestUtil::test_parse_duration\ntest/test_utils.py:224: in test_parse_duration\n    self.assertEqual(parse_duration('3 min'), 180)\nE   AssertionError: None != 180"
+  },
+  "youtube-dl-32": {
+    "failure": "test/test_utils.py::TestUtil::test_strip_jsonp\ntest/test_utils.py:288: in test_strip_jsonp\n    d = json.loads(stripped)\n/usr/local/lib/python3.8/json/__init__.py:357: in loads\n    return _default_decoder.decode(s)\n/usr/local/lib/python3.8/json/decoder.py:337: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n/usr/local/lib/python3.8/json/decoder.py:355: in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\nE   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  "youtube-dl-33": {
+    "failure": "test/test_utils.py::TestUtil::test_parse_iso8601\ntest/test_utils.py:292: in test_parse_iso8601\n    self.assertEqual(parse_iso8601('2014-03-23T22:04:26.1234Z'), 1395612266)\nyoutube_dl/utils.py:942: in parse_iso8601\n    dt = datetime.datetime.strptime(date_str, date_format) - timezone\n/usr/local/lib/python3.8/_strptime.py:568: in _strptime_datetime\n    tt, fraction, gmtoff_fraction = _strptime(data_string, format)\n/usr/local/lib/python3.8/_strptime.py:352: in _strptime\n    raise ValueError(\"unconverted data remains: %s\" %\nE   ValueError: unconverted data remains: .1234"
+  },
+  "youtube-dl-34": {
+    "failure": "test/test_utils.py::TestUtil::test_js_to_json\ntest/test_utils.py:339: in test_js_to_json\n    self.assertEqual(js_to_json(inp), '''{\nE   AssertionError: '{\\n                \"clip\":{\\'provider\\':\\'pseudo\\'}\\n        }' != '{\\n                \"clip\":{\"provider\":\"pseudo\"}\\n        }'\nE     {\nE   -                 \"clip\":{'provider':'pseudo'}\nE   ?                         ^        ^ ^      ^\nE   +                 \"clip\":{\"provider\":\"pseudo\"}\nE   ?                         ^        ^ ^      ^\nE             }"
+  },
+  "youtube-dl-35": {
+    "failure": "test/test_utils.py::TestUtil::test_unified_dates\ntest/test_utils.py:141: in test_unified_dates\n    self.assertEqual(unified_strdate('28/01/2014 21:00:00 +0100'), '20140128')\nE   AssertionError: None != '20140128'"
+  },
+  "youtube-dl-37": {
+    "failure": "test/test_utils.py::TestUtil::test_uppercase_escpae\ntest/test_utils.py:285: in test_uppercase_escpae\n    self.assertEqual(uppercase_escape(u'\\\\U0001d550'), u'𝕐')\nyoutube_dl/utils.py:1266: in uppercase_escape\n    return re.sub(\n/usr/local/lib/python3.8/re.py:210: in sub\n    return _compile(pattern, flags).sub(repl, string, count)\nyoutube_dl/utils.py:1268: in <lambda>\n    lambda m: m.group(0).decode('unicode-escape'), s)\nE   AttributeError: 'str' object has no attribute 'decode'"
+  },
+  "tqdm-3": {
+    "failure": "tqdm/tests/tests_tqdm.py::test_bool\ntqdm/tests/tests_tqdm.py:1742: in test_bool\n    internal(our_file, False)\ntqdm/tests/tests_tqdm.py:1730: in internal\n    assert get_bool_for_tqdm((x for x in []))\ntqdm/tests/tests_tqdm.py:1724: in get_bool_for_tqdm\n    return bool(t)\nE   TypeError: 'NoneType' object cannot be interpreted as an integer"
+  },
+  "tqdm-5": {
+    "failure": "tqdm/tests/tests_tqdm.py::test_bool\ntqdm/tests/tests_tqdm.py:1591: in test_bool\n    internal(our_file, True)\ntqdm/tests/tests_tqdm.py:1568: in internal\n    assert t\ntqdm/_tqdm.py:869: in __len__\n    return self.total if self.iterable is None else \\\nE   AttributeError: 'tqdm' object has no attribute 'total'"
+  },
+  "tqdm-6": {
+    "failure": "tqdm/tests/tests_synchronisation.py::test_imap\ntqdm/tests/tests_synchronisation.py:180: in test_imap\n    res = list(tqdm(pool.imap(incr, range(100)), disable=True))\ntqdm/_tqdm.py:856: in __len__\n    else self.total)\nE   AttributeError: 'tqdm' object has no attribute 'total'"
+  },
+  "tqdm-7": {
+    "failure": "tqdm/tests/tests_main.py::test_main\ntqdm/_main.py:177: in main\n    tqdm_args[o] = cast(v, opt_types[o])\nE   KeyError: 'delims'\n\nDuring handling of the above exception, another exception occurred:\ntqdm/tests/tests_main.py:37: in test_main\n    main()\ntqdm/_main.py:179: in main\n    raise TqdmKeyError(str(e))\nE   tqdm._tqdm.TqdmKeyError: \"'delims'\""
+  },
+  "tqdm-8": {
+    "failure": "tqdm/tests/tests_tqdm.py::test_format_meter\ntqdm/tests/tests_tqdm.py:218: in test_format_meter\n    assert format_meter(20, 100, 12, ncols=13, rate=8.1,\nE   AssertionError: assert ' 20%|▏| 20/1...9,  8.10it/s]' == ' 20%|▏|20/100'\nE     -  20%|▏|20/100\nE     +  20%|▏| 20/100 [00:12<00:09,  8.10it/s]"
+  },
+  "tqdm-9": {
+    "failure": "tqdm/tests/tests_tqdm.py::test_si_format\ntqdm/tests/tests_tqdm.py:52: in test_si_format\n    assert '10.0K ' in format_meter(1, 9999, 1, unit_scale=True)\nE   AssertionError: assert '10.0K ' in '  0%|          | 1.00/10.00K [00:01<2:46:38, 1.00it/s]'\nE    +  where '  0%|          | 1.00/10.00K [00:01<2:46:38, 1.00it/s]' = format_meter(1, 9999, 1, unit_scale=True)\ntqdm/tests/tests_tqdm.py::test_update\ntqdm/tests/tests_tqdm.py:195: in test_update\n    assert len(progressbar) == 2\ntqdm/_tqdm.py:363: in __len__\n    return len(self.iterable)\nE   TypeError: object of type 'NoneType' has no len()"
+  },
+  "PySnooper-3": {
+    "failure": "tests/test_pysnooper.py::test_file_output\ntests/test_pysnooper.py:183: in test_file_output\n    result = my_function('baba')\n/usr/local/lib/python3.8/site-packages/decorator.py:232: in fun\n    return caller(func, *(extras + args), **kw)\npysnooper/pysnooper.py:72: in decorate\n    return function(*args, **kwargs)\ntests/test_pysnooper.py:178: in my_function\n    @pysnooper.snoop(str(path))\npysnooper/tracer.py:173: in trace\n    self.write('{indent}{newish_string}{name} = {value_repr}'.format(\npysnooper/tracer.py:114: in write\n    self._write(s)\npysnooper/pysnooper.py:26: in write\n    with open(output_path, 'a') as output_file:\nE   NameError: name 'output_path' is not defined"
+  }
+}

@@ -1,0 +1,37 @@
+name: Check staged candidate patches in Docker
+on:
+  push:
+    branches: [benchmarks/docker-replay]
+    paths: [evidence/batch.sha256]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt
+      - name: Fetch the public proposals and verify their digest
+        run: |
+          digest="$(cat evidence/batch.sha256)"
+          [[ $digest =~ ^[0-9a-f]{64}$ ]]
+          curl -fsS --max-time 120 --max-filesize 3000000 \
+            "https://debugbench-rushikesh.azurewebsites.net/proposals.json?v=$digest" -o batch.json
+          python -u -m tools.score_batch batch.json "$digest"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docker-evaluation
+          path: |
+            runs/azure/
+            batch.json
+          retention-days: 7
