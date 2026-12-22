@@ -1,0 +1,28 @@
+name: Record the original Docker failures and debugger frames
+on:
+  push:
+    branches: [benchmarks/docker-replay]
+    paths: [.github/workflows/observations.yml]
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -u -m tools.observations
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docker-observations
+          path: runs/observations/
+          retention-days: 7
