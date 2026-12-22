@@ -1,6 +1,7 @@
 """Cross-check the published rows against the case list and the saved Docker outcomes."""
 
 import csv
+import hashlib
 import json
 from collections import Counter
 
@@ -61,3 +62,11 @@ def test_review_reasons_cover_each_ollama_attempt_once():
         "other invalid response": 46,
         "tested": 39,
     }
+
+
+def test_report_references_the_current_script_and_styles():
+    site = ROOT / "site"
+    page = (site / "index.html").read_text()
+    for asset in ("style.css", "results.js"):
+        digest = hashlib.sha256((site / asset).read_bytes()).hexdigest()[:8]
+        assert f'"{asset}?v={digest}"' in page
