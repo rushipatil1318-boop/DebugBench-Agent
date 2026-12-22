@@ -78,6 +78,8 @@ def evaluate(case, batch, baseline):
 
 
 def main():
+    if OUT.exists():
+        raise FileExistsError("Keep the previous run by moving runs/azure before replaying")
     source = Path(sys.argv[1]).read_bytes()
     if hashlib.sha256(source).hexdigest() != sys.argv[2]:
         raise ValueError("Unexpected proposal file")

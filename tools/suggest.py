@@ -29,7 +29,6 @@ from tools.collect import read
 
 WORK = ROOT / "runs/suggestions"
 ACTIVE = ContextVar("active")
-CHECK = dict(input_tokens=13, output_tokens=1)
 
 
 class PreviewNeeded(RuntimeError):
@@ -158,9 +157,6 @@ def meter_for_run():
         meter.sent = old["input_tokens"]
         meter.received = old["output_tokens"]
     else:
-        meter.requests = 1
-        meter.sent, meter.received = CHECK["input_tokens"], CHECK["output_tokens"]
-        meter.spent = meter.cost(meter.sent, meter.received)
         meter.save()
     return meter
 
@@ -177,6 +173,10 @@ def main():
     expected = read(ROOT / "site/ollama.json")["controls"]
     if set(controls) != {k for k, v in expected.items() if v["status"] == "eligible"}:
         raise ValueError("Incomplete observation set")
+    if not args.no_tools and not all(
+        {"outcomes", "errors", "debug"} <= set(row) for row in controls.values()
+    ):
+        raise ValueError("Missing original test or debugger output")
     results = {}
     for path in sorted((ROOT / "evidence/previews").glob("*.json")):
         results.update(read(path))
