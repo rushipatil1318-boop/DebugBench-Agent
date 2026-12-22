@@ -10,6 +10,28 @@ const outcomes = {
   fixed: 'Fixed', target_failed: 'Test still failed', invalid: 'Invalid edit', rejected: 'Blocked by policy'
 }
 
+function summarize(rows) {
+  const box = byId('summary')
+  box.replaceChildren()
+  if (!rows.length) {
+    box.textContent = 'No attempts match. Try a shorter bug ID or reset the filters.'
+    return
+  }
+  const metrics = [
+    ['Fixes', rows.filter(r => r.status === 'fixed').length],
+    ['Reached Docker', rows.filter(r => r.passing != null).length],
+    ['Blocked edits', rows.filter(r => r.status === 'rejected').length],
+    ['Tool calls', rows.reduce((total, row) => total + row.tool_calls, 0)]
+  ]
+  for (const [label, value] of metrics) {
+    const item = document.createElement('span')
+    const count = document.createElement('strong')
+    count.textContent = value
+    item.append(count, ' ' + label)
+    box.append(item)
+  }
+}
+
 function drawBar(key, rows) {
   const values = rows.map(r => r.seconds).sort((a,b) => a-b)
   const median = (values[Math.floor((values.length-1)/2)] + values[Math.floor(values.length/2)]) / 2
@@ -52,6 +74,7 @@ function start({attempts}) {
     const status = byId('outcome').value
     const matches = attempts.filter(r => r.case.toLowerCase().includes(query)
       && (!strategy || r.condition === strategy) && (!status || r.status === status))
+    summarize(matches)
     const body = byId('results')
     body.replaceChildren()
     for (const row of matches) {
@@ -59,7 +82,7 @@ function start({attempts}) {
       if (row.status === 'fixed') tr.className = 'success'
       const tokens = row.input_tokens == null || row.output_tokens == null
         ? '—' : row.input_tokens + row.output_tokens
-      for (const value of [row.case,strategies[row.condition],outcomes[row.status],row.seconds.toFixed(2),tokens,row.tool_calls]) {
+      for (const value of [row.case,strategies[row.condition],outcomes[row.status],row.seconds.toFixed(2),tokens,row.steps,row.tool_calls,row.passing ?? '—']) {
         tr.insertCell().textContent = value
       }
     }

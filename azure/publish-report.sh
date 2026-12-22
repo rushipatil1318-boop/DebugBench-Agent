@@ -13,14 +13,25 @@ trap 'rm -rf "$tmp"' EXIT
 files=(index.html ollama.csv ollama.json results.js style.css)
 git archive --format=zip -o "$tmp/public.zip" "$ref:site" "${files[@]}"
 unzip -l "$tmp/public.zip"
-plan=$(azure_cli webapp show "${app[@]}" --query serverFarmId -o tsv)
-[[ $(azure_cli appservice plan show --ids "$plan" --query sku.name -o tsv) == F1 ]]
+plan=$(azure_cli webapp show "${app[@]}" --query 'appServicePlanId || serverFarmId' -o tsv)
+[[ -n "$plan" && $(az appservice plan show --ids "$plan" --query sku.name -o tsv) == F1 ]]
 host=$(azure_cli webapp show "${app[@]}" --query defaultHostName -o tsv)
 [[ "$host" == *.azurewebsites.net ]]
 echo "Deploying $ref to https://$host/"
-azure_cli webapp deploy "${app[@]}" --src-path "$tmp/public.zip" --type zip -o none
+azure_cli webapp deploy "${app[@]}" --src-path "$tmp/public.zip" --type zip --track-status false -o none
 for file in "${files[@]}"; do
     git show "$ref:site/$file" > "$tmp/$file"
-    curl -fsS --retry 4 --retry-all-errors --max-time 120 "https://$host/$file" | cmp - "$tmp/$file"
+    # A successful upload can precede the new worker serving the updated file.
+    for attempt in {1..20}; do
+        if curl -fsS --max-time 120 "https://$host/$file" -o "$tmp/live" &&
+            cmp -s "$tmp/live" "$tmp/$file"; then
+            break
+        fi
+        if [[ $attempt == 20 ]]; then
+            echo "Could not verify $file on the live site" >&2
+            exit 1
+        fi
+        sleep 5
+    done
     echo "Verified $file"
 done

@@ -1,9 +1,6 @@
 name: Reproduce all 48 controls without a model
 on:
   workflow_dispatch:
-  push:
-    branches: [benchmarks/azure-openai-dec22]
-    paths: [.github/workflows/replay.yml]
 permissions:
   contents: read
 

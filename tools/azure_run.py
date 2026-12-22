@@ -180,8 +180,7 @@ def main():
         raise ValueError("Harness differs from the published baseline")
     with TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=4) as pool:
         controls = [
-            pool.submit(reproduce, c, Path(temp), baseline["controls"][c.id], output)
-            for c in cases
+            pool.submit(reproduce, c, Path(temp), baseline["controls"][c.id], output) for c in cases
         ]
         eligible = [item for job in controls if (item := job.result()) is not None]
         print(f"Matched all {len(cases)} controls, {len(eligible)} eligible")

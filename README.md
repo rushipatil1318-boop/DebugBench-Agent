@@ -18,9 +18,11 @@ I screened 48 BugsInPy cases and ran seven conditions per eligible bug in Docker
 | S2 · Code context | 10 | 1/42 | 11.77 s |
 | S3 · Agent | 5 | 0/42 | 11.42 s |
 
-The agent never called a tool with all four available. Removing one tool at a time produced no additional fixes. With a single model and one success, there is too little evidence to recommend a strategy.
+The agent never called a tool with all four available. Removing one tool at a time produced no additional fixes. This leaves little evidence for ranking the tools. The table covers the local model only.
 
 [Read the full Docker results](evidence/docker/README.md) · [Explore 294 attempts](site/ollama.csv) · [Check the test outcomes](evidence/docker/outcomes.json)
+
+On 22 December, a [fresh Docker run](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51064115106) matched all 48 original control statuses and the pass counts for each of the 42 eligible bugs. This check needed no model. [Run the same check](docs/setup.md#check-the-baseline-before-using-azure).
 
 ## What the model tried to change
 

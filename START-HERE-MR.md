@@ -50,6 +50,8 @@ python -m debugbench run --cases sample --steps 3 --out runs/sample
 python -m debugbench run --strategies S3 --require-tool --ablations --out runs/tools
 ```
 
+पैसे न खर्च करता संपूर्ण चाचणी पुन्हा करायची असेल तर `python -m tools.azure_run` चालव. यात Docker वर ४८ bugs तपासले जातात. [२२ डिसेंबरच्या चाचणीत](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51064115106) आधीचे ४२ bugs पुन्हा दिसले. Azure ला एकही prompt पाठवला नाही.
+
 दोन models ची तुलना करण्यापूर्वी [API setup](docs/setup.md) वाच. Model चे input आणि output rates भर. खर्चाची मर्यादा सेट कर. `make benchmark` या command ने paid API वर अनेक requests जाऊ शकतात.
 
 ## ५. GitHub वर काय तपासायचं?
@@ -58,6 +60,6 @@ python -m debugbench run --strategies S3 --require-tool --ablations --out runs/t
 
 ## ६. Azure
 
-[Live report](https://debugbench-rushikesh.azurewebsites.net/) मध्ये `youtube-dl-37` शोध. S2 ने केलेला बदल आधी fail होणारी test पास करतो आणि आधीच्या २३ passing tests टिकवतो. ४२ पात्र bugs वर प्रत्येकी सात प्रयोग झाले. त्यांचे २९४ निकाल इथे पाहता येतात. प्रयोग GitHub Actions वर चालले आणि Azure वर त्यांचा report आहे.
+[Live report](https://debugbench-rushikesh.azurewebsites.net/) मध्ये `youtube-dl-37` शोध. S2 ने केलेला बदल आधी fail होणारी test पास करतो आणि आधीच्या २३ passing tests टिकवतो. ४२ पात्र bugs वर प्रत्येकी सात प्रयोग झाले. Qwen चे २९४ निकाल इथे पाहता येतात. त्यात `youtube-dl-6` शोध. मॉडेलने function दुरुस्त करण्याऐवजी test मध्ये दोन्ही बाजूंना `None` लिहायचं सुचवलं होतं. आपला code तो बदल का थांबवतो हे [इथे पाहता येईल](evidence/docker/README.md#where-the-edits-went-wrong). प्रयोग GitHub Actions वर चालले आणि Azure वर त्यांचा report आहे.
 
 [Azure guide](docs/azure.md) मध्ये VM, SSH, Ollama, report download आणि संसाधनं बंद करण्याची पद्धत आहे. `bash azure/deploy.sh --plan` ने फक्त नियोजन दिसतं. `--apply` ने खर्च सुरू होऊ शकतो. सुरुवात local प्रयोगाने कर. VM वरील reports डाउनलोड करून घेतल्यावर resource group मधल्या वस्तू तपासून cleanup कर.

@@ -46,3 +46,8 @@ td:nth-child(n+4),th:nth-child(n+4){text-align:right}
 tr:hover, .success{background:#e5f6ef}
 footer{padding:26px 0 42px}
 @media(max-width:600px){section{padding:32px 0}nav{margin-bottom:28px}.row-title{gap:4px}form{display:grid;grid-template-columns:1fr}pre{font-size:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}}
+
+.second{margin-top:42px}
+.summary{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--text);font-size:14px;padding-top:10px}
+.summary strong{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 8px}label{min-width:0}}

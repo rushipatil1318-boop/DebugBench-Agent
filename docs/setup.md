@@ -87,6 +87,25 @@ python -m debugbench run --models ollama api --allow-api --ablations --steps 6 -
 
 For each eligible case and model, this requests S1, S2, full S3 and four tool removals. Cost columns use the input and output rates you specify. Discounts, cache pricing, VM time and electricity are excluded. Missing prices or usage produce missing costs. Unset the key after use with `unset API_KEY`. No keys are needed for CI.
 
+### Check the baseline before using Azure
+
+Run `python -m tools.azure_run` with Docker. It downloads the pinned source snapshots and matches all 48 controls to [the recorded run](../site/ollama.json). Four workers share one test image. It stops before Azure login and never sends a prompt. The [manual replay workflow](../.github/workflows/replay.yml) does the same on GitHub.
+
+To compare GPT-4.1 mini on Azure, first check access, deployment name, billing and current rates for your own resource. The optional runner expects a Global Standard deployment named `gpt-4.1-mini` and an Azure CLI session with permission to call it. Credentials stay on the controller. Use a fresh output directory for each experiment. Review [the budget logic](../tools/azure_run.py) before enabling requests.
+
+```bash
+az login
+read -rp 'Azure OpenAI resource name: ' resource
+export API_BASE="https://$resource.openai.azure.com/openai/v1"
+python -m tools.azure_run --allow-api
+python -m tools.collect runs/azure --out runs/export/azure
+python -m tools.compare runs/azure
+```
+
+This last run is billable. It sends one short JSON check, then finishes S1, S2 and S3 before starting the four tool removals. Each request reserves the prompt byte count plus 512 tokens for formatting and up to 1,200 reply tokens. Reported usage replaces that reservation. The script stops on missing usage or if another reservation would exceed the $1 estimate. The estimate assumes $0.40 per million input tokens and $1.60 per million output tokens. It is local to this run. It cannot enforce a billing limit at Azure or account for a change in rates. Check [Azure pricing](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/) before use.
+
+`runs/azure/usage.json` includes the smoke test. The paired CSV excludes it. The control-only run writes to `runs/azure-check`. Both modes refuse to overwrite existing output. Keep the raw results private until you review the model replies, source and logs.
+
 ### Compare a hosted run with the recorded baseline
 
 If you want to reuse the published Ollama results, run only the API side after configuring the endpoint and checking billing. The following command uses the same catalog, unforced agent and six-turn limit as the Docker baseline. For Azure, confirm that the resource and deployment belong to the intended subscription before using them.

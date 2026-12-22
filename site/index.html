@@ -14,14 +14,14 @@
     <nav><strong><span>⌘</span> DebugBench-Agent</strong><a href="https://github.com/rushipatil1318-boop/DebugBench-Agent">GitHub ↗</a></nav>
     <p class="label">Python repair benchmark &nbsp; / &nbsp; December 2026</p>
     <h1>Did the patch fix the bug?</h1>
-    <p>Qwen2.5-Coder 1.5B fixed one of 42 reproducible bugs when it could see related code. With the traceback alone, it fixed none.</p>
+    <p>Qwen2.5-Coder 1.5B fixed one of 42 bugs with related code in the prompt. With the traceback alone it fixed none, and on 24 bugs it tried to change a test.</p>
     <div class="meta">BugsInPy &nbsp; · &nbsp; Ollama on CPU &nbsp; · &nbsp; Docker &amp; pytest</div>
   </div></header>
   <main class="wrap">
     <section>
       <p class="label">01 &nbsp; / &nbsp; Results</p>
       <h2>Same bugs, three ways to debug</h2>
-      <p>We screened 48 bugs. Five controls returned unusable test reports and one failure did not reproduce. Each of the 42 remaining bugs got seven attempts, including four variations of the agent.</p>
+      <p>I started with 48 real bugs. Five had unusable test reports and one already passed. For the other 42, I gave the model either the traceback, the traceback with related code, or a set of debugging tools.</p>
       <div class="legend"><span>Fixed</span><span>Test still failed</span><span>Invalid edit</span><span>Blocked by policy</span></div>
       <div id="chart" aria-live="polite">Loading the recorded attempts…</div>
       <details><summary>What changed when we removed one tool?</summary>
@@ -32,8 +32,14 @@
     </section>
     <section>
       <p class="label">02 &nbsp; / &nbsp; Patch review</p>
-      <h2>The one fix that passed</h2>
-      <p>In <strong>youtube-dl-37</strong>, a regular expression matched a Unicode escape as a Python string. Calling <code>decode</code> on that string raised an AttributeError. S2 converted the match to bytes first.</p>
+      <h2>One edit bypassed the parser</h2>
+      <p>In <strong>youtube-dl-6</strong>, a subtitle parser returned zero for a missing timestamp. Qwen suggested changing the test itself. The new assertion would pass even if the parser were completely broken.</p>
+      <pre><code><span class="minus">− self.assertEqual(parse_dfxp_time_expr(None), None)</span>
+<span class="plus">+ self.assertEqual(None, None)</span></code></pre>
+      <p>The harness blocked this change. Across all seven conditions, 157 of the 167 blocked Qwen responses named a test path. This includes guessed file names.</p>
+      <a href="https://github.com/rushipatil1318-boop/DebugBench-Agent/blob/main/evidence/docker/blocked.json">Read the original response ↗</a>
+      <h2 class="second">A Unicode fix that passed</h2>
+      <p>In <strong>youtube-dl-37</strong>, a regular expression matched a Unicode escape as a Python string. Calling <code>decode</code> on that string raised an AttributeError. With related code in the prompt, Qwen converted the match to bytes first.</p>
       <pre><code><span class="minus">− m.group(0).decode('unicode-escape')</span>
 <span class="plus">+ m.group(0).encode('utf-8').decode('unicode-escape')</span></code></pre>
       <p>The failing assertion passed, as did all 23 tests that had already passed. Three unrelated failures remained. A verified fix here means success on the selected suite, with no new failures or lost passes.</p>
@@ -41,18 +47,19 @@
     </section>
     <section>
       <p class="label">03 &nbsp; / &nbsp; Evidence</p>
-      <h2>Explore all attempts</h2>
+      <h2>Explore the attempts</h2>
       <form id="filters">
-        <label>Bug ID<input type="search" id="query" placeholder="e.g. youtube-dl-37"></label>
+        <label>Bug ID<input type="search" id="query" placeholder="e.g. youtube-dl-37" autocomplete="off"></label>
         <label>Strategy<select id="strategy"><option value="">All strategies</option></select></label>
         <label>Outcome<select id="outcome"><option value="">All outcomes</option></select></label>
         <button type="reset">Reset</button>
       </form>
       <div class="toolbar"><output id="count" aria-live="polite"></output><a href="ollama.csv" download>Download CSV ↓</a></div>
+      <div id="summary" class="summary" aria-live="polite"></div>
       <div class="table" tabindex="0" role="region" aria-label="Scrollable attempt records">
-        <table><thead><tr><th>Bug</th><th>Strategy</th><th>Outcome</th><th>Seconds</th><th>Tokens</th><th>Tool calls</th></tr></thead><tbody id="results"></tbody></table>
+        <table><thead><tr><th>Bug</th><th>Strategy</th><th>Outcome</th><th>Seconds</th><th>Tokens</th><th>Steps</th><th>Tool calls</th><th>Tests passed</th></tr></thead><tbody id="results"></tbody></table>
       </div>
-      <p class="note">A dash means Ollama did not return token counts. A blocked edit broke a file or tool rule. An invalid edit could not be parsed or applied. Neither reached the final test run.</p>
+      <p class="note">A dash means a count is unavailable. Each step is one model request. A blocked edit broke a file or tool rule. An invalid edit could not be parsed or applied. Neither reached the final test run.</p>
     </section>
     <footer>Rushikesh Patil &nbsp; · &nbsp; <a href="https://github.com/rushipatil1318-boop/DebugBench-Agent/blob/main/docs/method.md">Scoring method</a> &nbsp; · &nbsp; <a href="https://github.com/rushipatil1318-boop/DebugBench-Agent/blob/main/data/cases.json">Source commits</a></footer>
   </main>
