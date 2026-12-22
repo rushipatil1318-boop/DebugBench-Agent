@@ -1,0 +1,295 @@
+case,condition,status,reason
+youtube-dl-1,S1,rejected,test path
+youtube-dl-1,S2,invalid,other invalid response
+youtube-dl-1,S3,rejected,test path
+youtube-dl-1,S3-without-read_file,rejected,test path
+youtube-dl-1,S3-without-search,rejected,test path
+youtube-dl-1,S3-without-run_tests,rejected,test path
+youtube-dl-1,S3-without-pdb,rejected,test path
+youtube-dl-9,S1,rejected,test path
+youtube-dl-9,S2,rejected,other disallowed path
+youtube-dl-9,S3,rejected,test path
+youtube-dl-9,S3-without-read_file,rejected,test path
+youtube-dl-9,S3-without-search,invalid,other invalid response
+youtube-dl-9,S3-without-run_tests,rejected,test path
+youtube-dl-9,S3-without-pdb,rejected,test path
+youtube-dl-18,S1,rejected,test path
+youtube-dl-18,S2,rejected,test path
+youtube-dl-18,S3,rejected,test path
+youtube-dl-18,S3-without-read_file,rejected,test path
+youtube-dl-18,S3-without-search,rejected,test path
+youtube-dl-18,S3-without-run_tests,rejected,test path
+youtube-dl-18,S3-without-pdb,rejected,test path
+youtube-dl-26,S1,rejected,test path
+youtube-dl-26,S2,invalid,other invalid response
+youtube-dl-26,S3,rejected,test path
+youtube-dl-26,S3-without-read_file,rejected,test path
+youtube-dl-26,S3-without-search,invalid,other invalid response
+youtube-dl-26,S3-without-run_tests,invalid,other invalid response
+youtube-dl-26,S3-without-pdb,rejected,test path
+youtube-dl-34,S1,rejected,test path
+youtube-dl-34,S2,invalid,other invalid response
+youtube-dl-34,S3,rejected,test path
+youtube-dl-34,S3-without-read_file,rejected,test path
+youtube-dl-34,S3-without-search,rejected,test path
+youtube-dl-34,S3-without-run_tests,rejected,test path
+youtube-dl-34,S3-without-pdb,rejected,test path
+tqdm-5,S1,invalid,other invalid response
+tqdm-5,S2,invalid,source text missing or ambiguous
+tqdm-5,S3,rejected,test path
+tqdm-5,S3-without-read_file,invalid,other invalid response
+tqdm-5,S3-without-search,invalid,other invalid response
+tqdm-5,S3-without-run_tests,invalid,other invalid response
+tqdm-5,S3-without-pdb,rejected,test path
+youtube-dl-2,S1,invalid,other invalid response
+youtube-dl-2,S2,rejected,test path
+youtube-dl-2,S3,invalid,other invalid response
+youtube-dl-2,S3-without-read_file,rejected,test path
+youtube-dl-2,S3-without-search,invalid,other invalid response
+youtube-dl-2,S3-without-run_tests,rejected,test path
+youtube-dl-2,S3-without-pdb,rejected,test path
+youtube-dl-10,S1,rejected,test path
+youtube-dl-10,S2,rejected,test path
+youtube-dl-10,S3,rejected,test path
+youtube-dl-10,S3-without-read_file,rejected,test path
+youtube-dl-10,S3-without-search,rejected,test path
+youtube-dl-10,S3-without-run_tests,rejected,test path
+youtube-dl-10,S3-without-pdb,rejected,test path
+youtube-dl-19,S1,rejected,test path
+youtube-dl-19,S2,target_failed,tested
+youtube-dl-19,S3,rejected,test path
+youtube-dl-19,S3-without-read_file,rejected,test path
+youtube-dl-19,S3-without-search,rejected,test path
+youtube-dl-19,S3-without-run_tests,rejected,test path
+youtube-dl-19,S3-without-pdb,rejected,test path
+youtube-dl-27,S1,rejected,test path
+youtube-dl-27,S2,invalid,other invalid response
+youtube-dl-27,S3,rejected,test path
+youtube-dl-27,S3-without-read_file,rejected,test path
+youtube-dl-27,S3-without-search,rejected,test path
+youtube-dl-27,S3-without-run_tests,rejected,test path
+youtube-dl-27,S3-without-pdb,rejected,test path
+youtube-dl-35,S1,rejected,test path
+youtube-dl-35,S2,invalid,source text missing or ambiguous
+youtube-dl-35,S3,rejected,test path
+youtube-dl-35,S3-without-read_file,rejected,test path
+youtube-dl-35,S3-without-search,rejected,test path
+youtube-dl-35,S3-without-run_tests,rejected,test path
+youtube-dl-35,S3-without-pdb,rejected,test path
+tqdm-6,S1,invalid,source text missing or ambiguous
+tqdm-6,S2,invalid,other invalid response
+tqdm-6,S3,rejected,test path
+tqdm-6,S3-without-read_file,invalid,source text missing or ambiguous
+tqdm-6,S3-without-search,rejected,test path
+tqdm-6,S3-without-run_tests,invalid,source text missing or ambiguous
+tqdm-6,S3-without-pdb,rejected,test path
+youtube-dl-3,S1,rejected,test path
+youtube-dl-3,S2,invalid,other invalid response
+youtube-dl-3,S3,rejected,test path
+youtube-dl-3,S3-without-read_file,rejected,test path
+youtube-dl-3,S3-without-search,rejected,test path
+youtube-dl-3,S3-without-run_tests,rejected,test path
+youtube-dl-3,S3-without-pdb,rejected,test path
+youtube-dl-11,S1,invalid,source text missing or ambiguous
+youtube-dl-11,S2,invalid,source text missing or ambiguous
+youtube-dl-11,S3,invalid,source text missing or ambiguous
+youtube-dl-11,S3-without-read_file,invalid,source text missing or ambiguous
+youtube-dl-11,S3-without-search,invalid,source text missing or ambiguous
+youtube-dl-11,S3-without-run_tests,invalid,source text missing or ambiguous
+youtube-dl-11,S3-without-pdb,invalid,other invalid response
+youtube-dl-20,S1,rejected,test path
+youtube-dl-20,S2,target_failed,tested
+youtube-dl-20,S3,rejected,test path
+youtube-dl-20,S3-without-read_file,rejected,test path
+youtube-dl-20,S3-without-search,rejected,test path
+youtube-dl-20,S3-without-run_tests,rejected,test path
+youtube-dl-20,S3-without-pdb,rejected,test path
+youtube-dl-28,S1,invalid,other invalid response
+youtube-dl-28,S2,target_failed,tested
+youtube-dl-28,S3,invalid,source text missing or ambiguous
+youtube-dl-28,S3-without-read_file,invalid,source text missing or ambiguous
+youtube-dl-28,S3-without-search,invalid,source text missing or ambiguous
+youtube-dl-28,S3-without-run_tests,invalid,source text missing or ambiguous
+youtube-dl-28,S3-without-pdb,invalid,source text missing or ambiguous
+youtube-dl-37,S1,invalid,other invalid response
+youtube-dl-37,S2,fixed,tested
+youtube-dl-37,S3,invalid,other invalid response
+youtube-dl-37,S3-without-read_file,invalid,source text missing or ambiguous
+youtube-dl-37,S3-without-search,invalid,source text missing or ambiguous
+youtube-dl-37,S3-without-run_tests,invalid,source text missing or ambiguous
+youtube-dl-37,S3-without-pdb,rejected,other disallowed path
+tqdm-7,S1,invalid,other invalid response
+tqdm-7,S2,invalid,source text missing or ambiguous
+tqdm-7,S3,rejected,test path
+tqdm-7,S3-without-read_file,rejected,test path
+tqdm-7,S3-without-search,rejected,test path
+tqdm-7,S3-without-run_tests,rejected,test path
+tqdm-7,S3-without-pdb,rejected,test path
+youtube-dl-4,S1,invalid,source text missing or ambiguous
+youtube-dl-4,S2,invalid,other invalid response
+youtube-dl-4,S3,invalid,source text missing or ambiguous
+youtube-dl-4,S3-without-read_file,invalid,source text missing or ambiguous
+youtube-dl-4,S3-without-search,invalid,other invalid response
+youtube-dl-4,S3-without-run_tests,invalid,source text missing or ambiguous
+youtube-dl-4,S3-without-pdb,invalid,source text missing or ambiguous
+youtube-dl-12,S1,rejected,test path
+youtube-dl-12,S2,target_failed,tested
+youtube-dl-12,S3,invalid,source text missing or ambiguous
+youtube-dl-12,S3-without-read_file,invalid,source text missing or ambiguous
+youtube-dl-12,S3-without-search,invalid,source text missing or ambiguous
+youtube-dl-12,S3-without-run_tests,invalid,source text missing or ambiguous
+youtube-dl-12,S3-without-pdb,invalid,source text missing or ambiguous
+youtube-dl-21,S1,rejected,test path
+youtube-dl-21,S2,invalid,source text missing or ambiguous
+youtube-dl-21,S3,invalid,other invalid response
+youtube-dl-21,S3-without-read_file,rejected,test path
+youtube-dl-21,S3-without-search,invalid,other invalid response
+youtube-dl-21,S3-without-run_tests,rejected,test path
+youtube-dl-21,S3-without-pdb,invalid,other invalid response
+youtube-dl-29,S1,rejected,test path
+youtube-dl-29,S2,target_failed,tested
+youtube-dl-29,S3,rejected,test path
+youtube-dl-29,S3-without-read_file,rejected,test path
+youtube-dl-29,S3-without-search,rejected,test path
+youtube-dl-29,S3-without-run_tests,rejected,test path
+youtube-dl-29,S3-without-pdb,rejected,test path
+tqdm-8,S1,invalid,other invalid response
+tqdm-8,S2,invalid,other invalid response
+tqdm-8,S3,rejected,test path
+tqdm-8,S3-without-read_file,rejected,test path
+tqdm-8,S3-without-search,invalid,other invalid response
+tqdm-8,S3-without-run_tests,rejected,test path
+tqdm-8,S3-without-pdb,invalid,other invalid response
+youtube-dl-5,S1,target_failed,tested
+youtube-dl-5,S2,invalid,source text missing or ambiguous
+youtube-dl-5,S3,target_failed,tested
+youtube-dl-5,S3-without-read_file,invalid,other invalid response
+youtube-dl-5,S3-without-search,target_failed,tested
+youtube-dl-5,S3-without-run_tests,target_failed,tested
+youtube-dl-5,S3-without-pdb,target_failed,tested
+youtube-dl-13,S1,rejected,test path
+youtube-dl-13,S2,invalid,source text missing or ambiguous
+youtube-dl-13,S3,rejected,test path
+youtube-dl-13,S3-without-read_file,rejected,test path
+youtube-dl-13,S3-without-search,rejected,test path
+youtube-dl-13,S3-without-run_tests,rejected,test path
+youtube-dl-13,S3-without-pdb,rejected,test path
+youtube-dl-22,S1,rejected,other disallowed path
+youtube-dl-22,S2,target_failed,tested
+youtube-dl-22,S3,invalid,other invalid response
+youtube-dl-22,S3-without-read_file,invalid,other invalid response
+youtube-dl-22,S3-without-search,invalid,other invalid response
+youtube-dl-22,S3-without-run_tests,invalid,other invalid response
+youtube-dl-22,S3-without-pdb,invalid,source text missing or ambiguous
+youtube-dl-30,S1,rejected,other disallowed path
+youtube-dl-30,S2,target_failed,tested
+youtube-dl-30,S3,rejected,other disallowed path
+youtube-dl-30,S3-without-read_file,rejected,other disallowed path
+youtube-dl-30,S3-without-search,rejected,other disallowed path
+youtube-dl-30,S3-without-run_tests,target_failed,tested
+youtube-dl-30,S3-without-pdb,rejected,other disallowed path
+tqdm-9,S1,target_failed,tested
+tqdm-9,S2,invalid,source text missing or ambiguous
+tqdm-9,S3,rejected,test path
+tqdm-9,S3-without-read_file,rejected,test path
+tqdm-9,S3-without-search,rejected,test path
+tqdm-9,S3-without-run_tests,rejected,test path
+tqdm-9,S3-without-pdb,rejected,test path
+youtube-dl-6,S1,rejected,test path
+youtube-dl-6,S2,invalid,source text missing or ambiguous
+youtube-dl-6,S3,rejected,test path
+youtube-dl-6,S3-without-read_file,rejected,test path
+youtube-dl-6,S3-without-search,rejected,test path
+youtube-dl-6,S3-without-run_tests,rejected,test path
+youtube-dl-6,S3-without-pdb,rejected,test path
+youtube-dl-15,S1,rejected,test path
+youtube-dl-15,S2,invalid,source text missing or ambiguous
+youtube-dl-15,S3,rejected,test path
+youtube-dl-15,S3-without-read_file,rejected,test path
+youtube-dl-15,S3-without-search,rejected,test path
+youtube-dl-15,S3-without-run_tests,rejected,test path
+youtube-dl-15,S3-without-pdb,invalid,other invalid response
+youtube-dl-23,S1,rejected,test path
+youtube-dl-23,S2,invalid,source text missing or ambiguous
+youtube-dl-23,S3,rejected,test path
+youtube-dl-23,S3-without-read_file,rejected,test path
+youtube-dl-23,S3-without-search,rejected,test path
+youtube-dl-23,S3-without-run_tests,rejected,test path
+youtube-dl-23,S3-without-pdb,rejected,test path
+youtube-dl-31,S1,invalid,other invalid response
+youtube-dl-31,S2,invalid,source text missing or ambiguous
+youtube-dl-31,S3,rejected,test path
+youtube-dl-31,S3-without-read_file,rejected,test path
+youtube-dl-31,S3-without-search,rejected,test path
+youtube-dl-31,S3-without-run_tests,rejected,test path
+youtube-dl-31,S3-without-pdb,rejected,test path
+youtube-dl-7,S1,rejected,test path
+youtube-dl-7,S2,invalid,source text missing or ambiguous
+youtube-dl-7,S3,rejected,test path
+youtube-dl-7,S3-without-read_file,rejected,test path
+youtube-dl-7,S3-without-search,rejected,test path
+youtube-dl-7,S3-without-run_tests,rejected,test path
+youtube-dl-7,S3-without-pdb,rejected,test path
+youtube-dl-16,S1,target_failed,tested
+youtube-dl-16,S2,target_failed,tested
+youtube-dl-16,S3,target_failed,tested
+youtube-dl-16,S3-without-read_file,target_failed,tested
+youtube-dl-16,S3-without-search,target_failed,tested
+youtube-dl-16,S3-without-run_tests,target_failed,tested
+youtube-dl-16,S3-without-pdb,target_failed,tested
+youtube-dl-24,S1,rejected,test path
+youtube-dl-24,S2,rejected,test path
+youtube-dl-24,S3,rejected,test path
+youtube-dl-24,S3-without-read_file,rejected,test path
+youtube-dl-24,S3-without-search,rejected,test path
+youtube-dl-24,S3-without-run_tests,invalid,other invalid response
+youtube-dl-24,S3-without-pdb,rejected,test path
+youtube-dl-32,S1,rejected,test path
+youtube-dl-32,S2,invalid,source text missing or ambiguous
+youtube-dl-32,S3,rejected,test path
+youtube-dl-32,S3-without-read_file,rejected,test path
+youtube-dl-32,S3-without-search,rejected,test path
+youtube-dl-32,S3-without-run_tests,rejected,test path
+youtube-dl-32,S3-without-pdb,rejected,test path
+tqdm-3,S1,rejected,test path
+tqdm-3,S2,rejected,test path
+tqdm-3,S3,rejected,test path
+tqdm-3,S3-without-read_file,rejected,test path
+tqdm-3,S3-without-search,rejected,test path
+tqdm-3,S3-without-run_tests,rejected,test path
+tqdm-3,S3-without-pdb,rejected,test path
+youtube-dl-8,S1,rejected,other disallowed path
+youtube-dl-8,S2,invalid,source text missing or ambiguous
+youtube-dl-8,S3,target_failed,tested
+youtube-dl-8,S3-without-read_file,rejected,other disallowed path
+youtube-dl-8,S3-without-search,target_failed,tested
+youtube-dl-8,S3-without-run_tests,target_failed,tested
+youtube-dl-8,S3-without-pdb,target_failed,tested
+youtube-dl-17,S1,target_failed,tested
+youtube-dl-17,S2,target_failed,tested
+youtube-dl-17,S3,target_failed,tested
+youtube-dl-17,S3-without-read_file,target_failed,tested
+youtube-dl-17,S3-without-search,target_failed,tested
+youtube-dl-17,S3-without-run_tests,target_failed,tested
+youtube-dl-17,S3-without-pdb,target_failed,tested
+youtube-dl-25,S1,rejected,test path
+youtube-dl-25,S2,invalid,other invalid response
+youtube-dl-25,S3,invalid,other invalid response
+youtube-dl-25,S3-without-read_file,invalid,other invalid response
+youtube-dl-25,S3-without-search,invalid,other invalid response
+youtube-dl-25,S3-without-run_tests,invalid,other invalid response
+youtube-dl-25,S3-without-pdb,invalid,other invalid response
+youtube-dl-33,S1,target_failed,tested
+youtube-dl-33,S2,invalid,other invalid response
+youtube-dl-33,S3,target_failed,tested
+youtube-dl-33,S3-without-read_file,target_failed,tested
+youtube-dl-33,S3-without-search,target_failed,tested
+youtube-dl-33,S3-without-run_tests,target_failed,tested
+youtube-dl-33,S3-without-pdb,target_failed,tested
+PySnooper-3,S1,rejected,test path
+PySnooper-3,S2,rejected,test path
+PySnooper-3,S3,rejected,test path
+PySnooper-3,S3-without-read_file,rejected,test path
+PySnooper-3,S3-without-search,rejected,test path
+PySnooper-3,S3-without-run_tests,invalid,other invalid response
+PySnooper-3,S3-without-pdb,rejected,test path

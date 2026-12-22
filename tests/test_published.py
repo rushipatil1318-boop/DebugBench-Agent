@@ -45,3 +45,19 @@ def test_only_verified_fix_preserves_existing_passes():
     assert before.outcomes[case.tests[0]] == "failed"
     assert verdict(case, before, after)["status"] == "fixed"
     assert outcomes["candidate"] == outcomes["reference"]
+
+
+def test_review_reasons_cover_each_ollama_attempt_once():
+    with (ROOT / "evidence/docker/review.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    data = json.loads((ROOT / "site/ollama.json").read_text())
+    assert [(r["case"], r["condition"], r["status"]) for r in rows] == [
+        (r["case"], r["condition"], r["status"]) for r in data["attempts"]
+    ]
+    assert Counter(row["reason"] for row in rows) == {
+        "test path": 157,
+        "other disallowed path": 10,
+        "source text missing or ambiguous": 42,
+        "other invalid response": 46,
+        "tested": 39,
+    }

@@ -1,5 +1,6 @@
 """Run the paired Azure experiment with a shared estimate of token spend."""
 
+import argparse
 import json
 import os
 import re
@@ -134,8 +135,8 @@ def connect():
     return chat
 
 
-def reproduce(case, temp, expected):
-    folder = OUT / case.id
+def reproduce(case, temp, expected, output):
+    folder = output / case.id
     try:
         buggy, fixed = prepare(case, temp / case.id)
         before, after, row = runner.controls(case, buggy, fixed)
@@ -165,7 +166,11 @@ def evaluate(chat, item, strategy, omit):
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=False)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-api", action="store_true", help="Send billable requests to Azure")
+    options = parser.parse_args()
+    output = OUT if options.allow_api else ROOT / "runs/azure-check"
+    output.mkdir(parents=True, exist_ok=False)
     cases = catalog()
     baseline = read(ROOT / "site/ollama.json")
     args = SimpleNamespace(command="run", steps=6, strategies=STRATEGIES, ablations=True)
@@ -175,10 +180,14 @@ def main():
         raise ValueError("Harness differs from the published baseline")
     with TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=4) as pool:
         controls = [
-            pool.submit(reproduce, c, Path(temp), baseline["controls"][c.id]) for c in cases
+            pool.submit(reproduce, c, Path(temp), baseline["controls"][c.id], output)
+            for c in cases
         ]
         eligible = [item for job in controls if (item := job.result()) is not None]
         print(f"Matched all {len(cases)} controls, {len(eligible)} eligible")
+        if not options.allow_api:
+            print("Stopping before authentication. No prompts sent.")
+            return
         chat = connect()
         config = describe_run(args, cases, [chat], image)
         config["models"][0].pop("base")

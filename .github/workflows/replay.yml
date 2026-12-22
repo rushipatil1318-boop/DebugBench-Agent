@@ -1,0 +1,30 @@
+name: Reproduce all 48 controls without a model
+on:
+  workflow_dispatch:
+  push:
+    branches: [benchmarks/azure-openai-dec22]
+    paths: [.github/workflows/replay.yml]
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -u -m tools.azure_run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docker-controls
+          path: runs/azure-check/*/control.json
+          retention-days: 7

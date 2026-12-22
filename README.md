@@ -2,9 +2,9 @@
 
 [![Test DebugBench](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml)
 
-**When an AI patch makes an error disappear, did it actually fix the bug?**
+Qwen2.5-Coder saw a failing assertion and suggested replacing the function call with the expected answer. That would have left the test comparing `None` with `None`.
 
-I built DebugBench to find out. It’s a Python test harness that replays real failures from [BugsInPy](THIRD_PARTY.md), checks the model’s patch and tracks what happens to every test that used to pass.
+I built DebugBench to catch fixes like this. It replays real [BugsInPy](THIRD_PARTY.md) failures, keeps the tests off limits and checks each patch in Docker. A fix has to pass the original assertion, keep every previous pass and introduce no new failures in the selected suite.
 
 **[Explore the live Azure report](https://debugbench-rushikesh.azurewebsites.net/)** · [Read the ten case notes](evidence/README.md) · [Run one bug](docs/setup.md) · [How scoring works](docs/method.md) · [मराठीत सुरुवात](START-HERE-MR.md)
 
@@ -22,9 +22,22 @@ The agent never called a tool with all four available. Removing one tool at a ti
 
 [Read the full Docker results](evidence/docker/README.md) · [Explore 294 attempts](site/ollama.csv) · [Check the test outcomes](evidence/docker/outcomes.json)
 
+## What the model tried to change
+
+In [youtube-dl-6](evidence/docker/blocked.json), a subtitle parser returned `0.0` for missing input. Given the traceback, Qwen proposed this change in the test file.
+
+```diff
+- self.assertEqual(parse_dfxp_time_expr(None), None)
++ self.assertEqual(None, None)
+```
+
+The harness blocked the edit before it could change the test. In the full Qwen run, **157 of the 167 blocked attempts named a test path**. That happened on 24 of 42 bugs with the traceback alone and six with related code. The next problem was matching its edits to the source. In 15 S2 attempts, the text it wanted to replace was missing or ambiguous.
+
+[See all 294 review decisions](evidence/docker/review.csv) · [Check the edit rules](debugbench/edits.py)
+
 ## A patch that lost 12 hours
 
-In [youtube-dl-5](evidence/README.md#youtube-dl-5), a date parser crashed on `May 16, 2016 11:15 PM`. It called a method that doesn't exist on a tuple. Given just the traceback, the model suggested this one-line change.
+In the earlier pilot, [youtube-dl-5](evidence/README.md#youtube-dl-5) exposed a date parser that crashed on `May 16, 2016 11:15 PM`. It called a method that doesn't exist on a tuple. Given just the traceback, the model suggested this one-line change.
 
 ```diff
 -        return calendar.timegm(timetuple.timetuple())
@@ -41,23 +54,9 @@ The parser now returned a timestamp, but it treated **11:15 PM as 11:15 AM**. Al
 
 That’s why the [scoring function](debugbench/runner.py) checks the original assertion as well as regressions. A skipped or missing test that used to pass also counts as a regression.
 
-## Earlier pilot on ten bugs
+## Ten failure notes
 
-I checked 48 bugs from youtube-dl, tqdm and PySnooper. **42 reproduced** in the test environment. I picked ten of those and gave the same ten to Qwen2.5-Coder 1.5B through Ollama on a CPU, once per strategy.
-
-| Strategy | What the model could use | Edits that applied | Verified fixes |
-|---|---|---:|---:|
-| S1 · Log only | Failing test and traceback | 2/10 | 0/10 |
-| S2 · Code context | S1 plus related functions and likely calls from Python’s syntax tree | 1/10 | 0/10 |
-| S3 · Agent | S1 plus tools to read, search, rerun tests and inspect a failure with pdb | 1/10 | 0/10 |
-
-Of 30 proposals, **14 tried to change tests** and 12 were invalid. I reviewed and replayed the four remaining edits in a separate Python environment. All four still failed the original test. Three of the four came from the same [subtitle bug](evidence/README.md#youtube-dl-16).
-
-![Outcomes for ten bugs per strategy and median time to produce an edit](evidence/pilot.png)
-
-The agent chose to answer immediately on all ten bugs. In a [follow-up run](evidence/README.md#did-the-agent-use-its-tools), I required it to investigate first. The harness blocked nine of ten reads because eight targeted tests and one targeted a dependency. I’d next check whether showing the production file paths helps the model find the right code.
-
-This earlier pilot measured patch proposals. The full Docker evaluation above used fresh model responses. A hosted model comparison is still pending.
+[These notes](evidence/README.md) follow ten bugs from the first proposal pilot. Four of 30 proposals could be applied. All four failed their target when replayed. The Docker experiment used fresh responses, so the two sets of counts stay separate.
 
 ## Reproduce one failure
 
@@ -81,6 +80,6 @@ Open `runs/first/report.html`. **Eligible** means the test caught the bug and pa
 | What prevents the model from rewriting the test? | [Edit validation](debugbench/edits.py) and [policy tests](tests/test_harness.py) |
 | How do I compare time, tokens, cost and tool use? | [Report generator](debugbench/report.py), [attempt history](site/ollama.csv) and [paired comparison](tools/compare.py) |
 
-[GitHub Actions](.github/workflows/ci.yml) runs unit tests and a Docker integration test, then checks three real bugs. The [Docker report build](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/50680388334) passed 43 tests and reproduced all three cases. CI checks the harness and the published evidence. Model performance is measured separately.
+[GitHub Actions](.github/workflows/ci.yml) runs unit tests and a Docker integration test, then checks three real bugs. The [workflow history](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml) shows how the harness and published evidence were checked. Model runs are separate.
 
 For a separate debugging exercise, see [ten C programs with GDB](extensions/c/README.md). The [Azure guide](docs/azure.md) covers the public results site and the optional VM setup. The benchmark ran in GitHub Actions. Azure App Service hosts the report.
