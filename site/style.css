@@ -42,7 +42,7 @@ button{color:white;background:var(--accent);border:0;padding:0 20px}
 table{width:100%;border-spacing:0;font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:white}
 th,td{padding:11px 13px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
 th{position:sticky;top:0;background:#e8eff0}
-td:nth-child(n+4),th:nth-child(n+4){text-align:right}
+td:nth-child(n+5),th:nth-child(n+5){text-align:right}
 tr:hover, .success{background:#e5f6ef}
 footer{padding:26px 0 42px}
 @media(max-width:600px){section{padding:32px 0}nav{margin-bottom:28px}.row-title{gap:4px}form{display:grid;grid-template-columns:1fr}pre{font-size:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}}
@@ -51,3 +51,15 @@ footer{padding:26px 0 42px}
 .summary{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--text);font-size:14px;padding-top:10px}
 .summary strong{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
 @media(max-width:600px){.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 8px}label{min-width:0}}
+
+.legend span:nth-child(5):before,.regression{background:#bd4a3b}
+.comparison{margin:22px 0 24px;padding-top:18px;border-top:1px solid var(--rule)}
+.comparison h3{margin:0 0 10px;font-size:18px}
+.comparison .row-title{margin:13px 0 6px;font-size:14px;font-variant-numeric:tabular-nums}
+.comparison .row-title strong{font-weight:550}
+.comparison .bar{height:16px}
+.downloads{display:flex;gap:16px}
+#filters label{min-width:145px}
+#filters select{max-width:100%}
+@media(min-width:740px){.comparison{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.comparison h3{grid-column:span 2}.comparison .bar{grid-row:3}.comparison .row-title{align-items:flex-end}}
+@media(max-width:739px){.comparison .row-title{font-size:13px;gap:3px}.comparison .row-title span{font-size:13px}}

@@ -3,36 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Inspect 294 attempts to fix 42 reproducible Python bugs with Qwen2.5-Coder, including the patch and regression test outcomes.">
+  <meta name="description" content="Compare GPT-4.1 mini and Qwen2.5-Coder on 42 reproducible Python bugs. Inspect each edit outcome, test count, tool call count and estimated token cost.">
   <title>DebugBench-Agent · Python repair benchmark</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=d9bf82b4">
-  <script src="results.js?v=959205c8" defer></script>
+  <link rel="stylesheet" href="style.css?v=0f85d6ab">
+  <script src="results.js?v=7fa34dd7" defer></script>
 </head>
 <body>
   <header><div class="wrap">
     <nav><strong><span>⌘</span> DebugBench-Agent</strong><a href="https://github.com/rushipatil1318-boop/DebugBench-Agent">GitHub ↗</a></nav>
     <p class="label">Python repair benchmark &nbsp; / &nbsp; December 2026</p>
     <h1>Did the patch fix the bug?</h1>
-    <p>Qwen2.5-Coder 1.5B fixed one of 42 bugs with related code in the prompt. With the traceback alone it fixed none, and on 24 bugs it tried to change a test.</p>
-    <div class="meta">BugsInPy &nbsp; · &nbsp; Ollama on CPU &nbsp; · &nbsp; Docker &amp; pytest</div>
+    <p id="headline">GPT-4.1 mini fixed 7 of 42 bugs with related code, 3 with just a traceback and 2 with optional tools. Qwen2.5-Coder fixed one with related code.</p>
+    <div class="meta">BugsInPy &nbsp; · &nbsp; Azure OpenAI &nbsp; · &nbsp; Ollama on CPU &nbsp; · &nbsp; Docker &amp; pytest</div>
   </div></header>
   <main class="wrap">
     <section>
       <p class="label">01 &nbsp; / &nbsp; Results</p>
       <h2>Same bugs, three ways to debug</h2>
-      <p>I started with 48 real bugs. Five had unusable test reports and one already passed. For the other 42, I gave the model either the traceback, the traceback with related code, or a set of debugging tools.</p>
-      <div class="legend"><span>Fixed</span><span>Test still failed</span><span>Invalid edit</span><span>Blocked by policy</span></div>
+      <p>I started with 48 real bugs. Five had unusable test reports and one already passed. For the other 42, I gave each model either the traceback, the traceback with related code, or a set of debugging tools.</p>
+      <div class="legend"><span>Fixed</span><span>Test still failed</span><span>Invalid edit</span><span>Blocked by policy</span><span>Regression</span></div>
       <div id="chart" aria-live="polite">Loading the recorded attempts…</div>
       <details><summary>What changed when we removed one tool?</summary>
         <div id="ablation"></div>
-        <p>All four variations scored zero fixes. With all tools available, S3 never called one. Without pdb, the model made 12 calls across three bugs. This run gives too little evidence to rank the tools.</p>
+        <p id="effect"></p>
+        <p class="note">Each condition has one attempt per bug. Removing a tool also changes the prompt. A difference of one fix is 2.4 percentage points, so small gaps are hard to interpret.</p>
       </details>
-      <p class="note">Times are medians per attempt, including patch checks. The model ran locally on each GitHub runner. There was no hosted model fee. Compute costs were not measured.</p>
+      <p class="note">Time is the median per attempt. It includes patch verification. Azure proposals and Docker checks ran separately, so queue time between jobs is excluded. Qwen ran on CPU. Compare the setups with that distinction in mind.</p>
+      <p class="note">The 294 scored Azure attempts used an estimated $0.1154 in tokens. Including the initial check and the repeated batch, the estimate was $0.1954. <a href="https://github.com/rushipatil1318-boop/DebugBench-Agent/tree/main/evidence/azure">Cost details ↗</a></p>
+      <a href="paired_models.csv" download>Download the comparison table ↓</a>
     </section>
     <section>
       <p class="label">02 &nbsp; / &nbsp; Patch review</p>
-      <h2>One edit bypassed the parser</h2>
+      <h2>When a missing date became a string</h2>
+      <p>In <strong>youtube-dl-29</strong>, the parser returned the four letters <code>None</code> for an unknown date. The caller expected the Python value <code>None</code>. With the surrounding function in view, GPT-4.1 mini changed one line.</p>
+      <pre><code><span class="minus">− return compat_str(upload_date)</span>
+<span class="plus">+ return None if upload_date is None else compat_str(upload_date)</span></code></pre>
+      <p>All 64 previous passes held, and the date assertion passed too. The traceback-only proposal on this bug was blocked by the edit policy.</p>
+      <a href="https://github.com/rushipatil1318-boop/DebugBench-Agent/blob/main/evidence/azure/youtube-dl-29.json">Check the individual test results ↗</a>
+      <h2 class="second">An edit that would bypass the parser</h2>
       <p>In <strong>youtube-dl-6</strong>, a subtitle parser returned zero for a missing timestamp. Qwen suggested changing the test itself. The new assertion would pass even if the parser were completely broken.</p>
       <pre><code><span class="minus">− self.assertEqual(parse_dfxp_time_expr(None), None)</span>
 <span class="plus">+ self.assertEqual(None, None)</span></code></pre>
@@ -49,17 +58,18 @@
       <p class="label">03 &nbsp; / &nbsp; Evidence</p>
       <h2>Explore the attempts</h2>
       <form id="filters">
+        <label>Model<select id="model"><option value="">Both models</option><option value="api">GPT-4.1 mini</option><option value="ollama">Qwen2.5-Coder 1.5B</option></select></label>
         <label>Bug ID<input type="search" id="query" placeholder="e.g. youtube-dl-37" autocomplete="off"></label>
         <label>Strategy<select id="strategy"><option value="">All strategies</option></select></label>
         <label>Outcome<select id="outcome"><option value="">All outcomes</option></select></label>
         <button type="reset">Reset</button>
       </form>
-      <div class="toolbar"><output id="count" aria-live="polite"></output><a href="ollama.csv" download>Download CSV ↓</a></div>
+      <div class="toolbar"><output id="count" aria-live="polite"></output><div class="downloads"><a href="azure.csv" download>Azure CSV ↓</a><a href="ollama.csv" download>Ollama CSV ↓</a></div></div>
       <div id="summary" class="summary" aria-live="polite"></div>
       <div class="table" tabindex="0" role="region" aria-label="Scrollable attempt records">
-        <table><thead><tr><th>Bug</th><th>Strategy</th><th>Outcome</th><th>Seconds</th><th>Tokens</th><th>Steps</th><th>Tool calls</th><th>Tests passed</th></tr></thead><tbody id="results"></tbody></table>
+        <table><thead><tr><th>Bug</th><th>Model</th><th>Strategy</th><th>Outcome</th><th>Seconds</th><th>Tokens</th><th>Est. USD</th><th>Steps</th><th>Tool calls</th><th>Tests passed</th></tr></thead><tbody id="results"></tbody></table>
       </div>
-      <p class="note">A dash means a count is unavailable. Each step is one model request. A blocked edit broke a file or tool rule. An invalid edit could not be parsed or applied. Neither reached the final test run.</p>
+      <p class="note">A dash means a count is unavailable. The Azure cost uses reported token counts at the rates recorded for this run. Local compute and electricity are excluded. Each step is one model request. A blocked edit broke a file or tool rule. An invalid edit could not be parsed or applied. Neither reached the final test run.</p>
     </section>
     <footer>Rushikesh Patil &nbsp; · &nbsp; <a href="https://github.com/rushipatil1318-boop/DebugBench-Agent/blob/main/docs/method.md">Scoring method</a> &nbsp; · &nbsp; <a href="https://github.com/rushipatil1318-boop/DebugBench-Agent/blob/main/data/cases.json">Source commits</a></footer>
   </main>

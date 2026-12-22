@@ -18,6 +18,6 @@ c:
 
 # Verify the archived proposals in Docker without sending anything to a model.
 replay:
-	$(PYTHON) -m tools.score_batch evidence/azure/proposals.json "$$(cat evidence/batch.sha256)"
+	$(PYTHON) -m tools.score_batch site/proposals.json "$$(cat evidence/batch.sha256)"
 	$(PYTHON) -m tools.collect runs/azure --out runs/export/azure
 	$(PYTHON) -m tools.compare runs/azure

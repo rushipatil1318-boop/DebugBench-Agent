@@ -1,0 +1,34 @@
+{
+  "date_utc": "2026-12-22",
+  "provider": "Azure OpenAI",
+  "model": "gpt-4.1-mini",
+  "version": "2025-04-14",
+  "deployment_type": "GlobalStandard",
+  "host": "Azure Cloud Shell",
+  "verification": "GitHub Actions with Docker",
+  "max_tokens": 1200,
+  "max_turns": 6,
+  "observations": {
+    "run": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51080785135",
+    "artifact_id": 17557470631,
+    "sha256": "7cc4c2098340848a4eb3f785ffa134a5f170fae4bd8d01d7e93910161965ac12"
+  },
+  "s1_s2": {
+    "run": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51082301770",
+    "artifact_id": 17556233885,
+    "sha256": "12c3525d8235e6264ba4d330a67b304f5b12a8887b347b868688246084955fe3"
+  },
+  "full": {
+    "run": "https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51174028612",
+    "artifact_id": 17595777346,
+    "sha256": "84955af168d9f25e81a8e24080e48fbc494758a56a5d7d1420702691e74878cb",
+    "commit": "3938eee49d8e6833ceb5915d25c417480425ee6b"
+  },
+  "azure_monitor": {
+    "start_utc": "2026-12-22T13:45:00Z",
+    "end_utc": "2026-12-22T21:26:00Z",
+    "ProcessedPromptTokens": 261189,
+    "GeneratedTokens": 56852,
+    "AzureOpenAIRequests": 505
+  }
+}

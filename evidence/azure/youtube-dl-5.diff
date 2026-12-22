@@ -1,0 +1,11 @@
+--- a/youtube_dl/utils.py
++++ b/youtube_dl/utils.py
+@@ -1115,7 +1115,7 @@
+             pass
+     timetuple = email.utils.parsedate_tz(date_str)
+     if timetuple:
+-        return calendar.timegm(timetuple.timetuple())
++        return calendar.timegm(timetuple[:9])
+ 
+ 
+ def determine_ext(url, default_ext='unknown_video'):

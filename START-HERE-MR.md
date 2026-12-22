@@ -1,6 +1,12 @@
 # DebugBench-Agent कसा वापरायचा
 
-या प्रोजेक्टमध्ये AI ने सुचवलेला बदल खरोखर चालतो का हे आपण जुन्या bugs वर तपासतो. एका उदाहरणात error गेला, पण संध्याकाळचे ११:१५ सकाळचे ११:१५ झाले. [त्या bug चा निकाल](evidence/README.md#youtube-dl-5) GitHub वरच वाचता येईल. त्यासाठी काहीही install करावं लागत नाही.
+या प्रोजेक्टमध्ये AI ने सुचवलेला बदल खरोखर चालतो का हे आपण जुन्या bugs वर तपासतो. एका उदाहरणात error गेला, पण रात्रीचे ११:१५ सकाळचे ११:१५ झाले. [त्या bug चा निकाल](evidence/README.md#youtube-dl-5) GitHub वरच वाचता येईल. त्यासाठी काहीही install करावं लागत नाही.
+
+## मुख्य निकाल
+
+एकाच ४२ bugs वर GPT-4.1 mini ने फक्त traceback दिल्यावर ३ bugs दुरुस्त केले. संबंधित code दिल्यावर ७ आणि tools उपलब्ध असताना २ bugs दुरुस्त केले. Qwen2.5-Coder 1.5B ने संबंधित code दिल्यावर एक bug दुरुस्त केला. मुख्य S3 प्रयोगात दोन्ही models नी tools वापरले नाहीत. त्यामुळे कोणतं tool चांगलं हे या निकालांवरून ठरवता येत नाही.
+
+[दोन्ही models ची तुलना](site/paired_models.csv) आणि [खर्चाचा हिशोब](evidence/azure/README.md) GitHub वर आहेत. Azure च्या २९४ प्रयत्नांसाठी अंदाजे $0.1154 खर्च आला. सुरुवातीची चाचणी आणि पुन्हा चालवलेले प्रयोग धरून अंदाजे $0.1954 झाले. हा token वापरावरून काढलेला अंदाज आहे.
 
 ## १. Windows वर सुरुवात
 
@@ -60,6 +66,6 @@ python -m debugbench run --strategies S3 --require-tool --ablations --out runs/t
 
 ## ६. Azure
 
-[Live report](https://debugbench-rushikesh.azurewebsites.net/) मध्ये `youtube-dl-37` शोध. S2 ने केलेला बदल आधी fail होणारी test पास करतो आणि आधीच्या २३ passing tests टिकवतो. ४२ पात्र bugs वर प्रत्येकी सात प्रयोग झाले. Qwen चे २९४ निकाल इथे पाहता येतात. त्यात `youtube-dl-6` शोध. मॉडेलने function दुरुस्त करण्याऐवजी test मध्ये दोन्ही बाजूंना `None` लिहायचं सुचवलं होतं. आपला code तो बदल का थांबवतो हे [इथे पाहता येईल](evidence/docker/README.md#where-the-edits-went-wrong). प्रयोग GitHub Actions वर चालले आणि Azure वर त्यांचा report आहे.
+[Live report](https://debugbench-rushikesh.azurewebsites.net/) मध्ये `youtube-dl-37` शोध. S2 ने केलेला बदल आधी fail होणारी test पास करतो आणि आधीच्या २३ passing tests टिकवतो. ४२ पात्र bugs वर प्रत्येकी सात प्रयोग झाले. Qwen चे २९४ निकाल इथे पाहता येतात. त्यात `youtube-dl-6` शोध. मॉडेलने function दुरुस्त करण्याऐवजी test मध्ये दोन्ही बाजूंना `None` लिहायचं सुचवलं होतं. आपला code तो बदल का थांबवतो हे [इथे पाहता येईल](evidence/docker/README.md#where-the-edits-went-wrong). Azure OpenAI ने दुसऱ्या model ची उत्तरं दिली आणि GitHub Actions वर Docker मध्ये patches तपासले. दोन्ही models चे मिळून ५८८ प्रयत्न आहेत. नवीन API खर्च न करता जतन केलेले Azure patches पुन्हा तपासण्यासाठी नवीन checkout मध्ये `make replay` चालव.
 
 [Azure guide](docs/azure.md) मध्ये VM, SSH, Ollama, report download आणि संसाधनं बंद करण्याची पद्धत आहे. `bash azure/deploy.sh --plan` ने फक्त नियोजन दिसतं. `--apply` ने खर्च सुरू होऊ शकतो. सुरुवात local प्रयोगाने कर. VM वरील reports डाउनलोड करून घेतल्यावर resource group मधल्या वस्तू तपासून cleanup कर.

@@ -10,7 +10,7 @@ app=(-g "$AZURE_GROUP" -n "$AZURE_APP")
 ref=$(git rev-parse --verify "${1:-HEAD}^{commit}")
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-files=(index.html ollama.csv ollama.json results.js style.css)
+files=(index.html ollama.csv ollama.json azure.csv azure.json proposals.json paired_models.csv results.js style.css)
 git archive --format=zip -o "$tmp/public.zip" "$ref:site" "${files[@]}"
 unzip -l "$tmp/public.zip"
 plan=$(azure_cli webapp show "${app[@]}" --query 'appServicePlanId || serverFarmId' -o tsv)

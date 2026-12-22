@@ -1,0 +1,15 @@
+condition,backend,model,cases,fixed,only_this_model,both_models,rejected,invalid,median_seconds,attempts_with_usage,median_tokens,api_cost_usd
+S1,ollama,qwen2.5-coder:1.5b,42,0,0,0,27,10,5.436,37,255,
+S1,api,gpt-4.1-mini,42,3,3,0,18,14,4.207,42,316.0,0.010818
+S2,ollama,qwen2.5-coder:1.5b,42,1,0,1,7,25,11.77,40,691.0,
+S2,api,gpt-4.1-mini,42,7,6,1,1,15,6.901,42,727.0,0.024178
+S3,ollama,qwen2.5-coder:1.5b,42,0,0,0,28,9,11.423,39,592,
+S3,api,gpt-4.1-mini,42,2,2,0,18,14,4.294,42,628.5,0.016621
+S3-without-read_file,ollama,qwen2.5-coder:1.5b,42,0,0,0,29,10,8.765,39,482,
+S3-without-read_file,api,gpt-4.1-mini,42,3,3,0,18,13,4.594,42,521.0,0.014091
+S3-without-search,ollama,qwen2.5-coder:1.5b,42,0,0,0,24,13,9.808,37,530,
+S3-without-search,api,gpt-4.1-mini,42,4,4,0,18,13,4.441,42,571.0,0.016299
+S3-without-run_tests,ollama,qwen2.5-coder:1.5b,42,0,0,0,24,12,7.837,38,500.5,
+S3-without-run_tests,api,gpt-4.1-mini,42,3,3,0,20,12,4.374,42,530.0,0.014229
+S3-without-pdb,ollama,qwen2.5-coder:1.5b,42,0,0,0,28,9,6.673,39,547,
+S3-without-pdb,api,gpt-4.1-mini,42,0,0,0,19,17,4.045,42,630.0,0.019199

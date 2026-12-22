@@ -1,0 +1,11 @@
+--- a/youtube_dl/utils.py
++++ b/youtube_dl/utils.py
+@@ -911,7 +911,7 @@
+         timetuple = email.utils.parsedate_tz(date_str)
+         if timetuple:
+             upload_date = datetime.datetime(*timetuple[:6]).strftime('%Y%m%d')
+-    return compat_str(upload_date)
++    return None if upload_date is None else compat_str(upload_date)
+ 
+ 
+ def determine_ext(url, default_ext='unknown_video'):

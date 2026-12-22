@@ -2,7 +2,7 @@
 
 ## Public results
 
-The [interactive report](https://debugbench-rushikesh.azurewebsites.net/) runs on an F1 Linux App Service plan in Sweden Central. The app serves five static files from [site](../site). Visitors can filter attempts and download the CSV. The app has no model credentials or test runner. The [Docker jobs](../evidence/docker/sources.json) ran in GitHub Actions. The site may take a little time to wake up after inactivity.
+The [interactive report](https://debugbench-rushikesh.azurewebsites.net/) runs on an F1 Linux App Service plan in Sweden Central. The app serves nine static files from [site](../site). Visitors can compare models, filter attempts and download the CSVs. The app has no model credentials or test runner. The [Docker jobs](../evidence/docker/sources.json) ran in GitHub Actions. Azure OpenAI generated the hosted proposals. The public page only reads saved results. The site may take a little time to wake up after inactivity.
 
 To preview it locally, run `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open [localhost](http://127.0.0.1:8080/).
 
@@ -24,7 +24,7 @@ az webapp create -n "$AZURE_APP" -g "$AZURE_GROUP" --plan debugbench-free \
   --runtime 'PHP:8.4' --https-only true --subscription "$AZURE_SUBSCRIPTION" -o none
 ```
 
-For an existing app set the three variables above to its subscription, group and name. The [publish script](../azure/publish-report.sh) replaces the website content. Use a dedicated F1 app. It packages only the five tracked assets from the selected commit and compares the live responses with the Git blobs. The first publication used Azure CLI ZIP deployment and all five files were verified.
+For an existing app set the three variables above to its subscription, group and name. The [publish script](../azure/publish-report.sh) replaces the website content. Use a dedicated F1 app. It packages the listed files from the selected commit. It also checks the live responses against the Git files, with retries while the site restarts.
 
 ```bash
 bash azure/publish-report.sh HEAD

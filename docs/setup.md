@@ -87,6 +87,12 @@ python -m debugbench run --models ollama api --allow-api --ablations --steps 6 -
 
 For each eligible case and model, this requests S1, S2, full S3 and four tool removals. Cost columns use the input and output rates you specify. Discounts, cache pricing, VM time and electricity are excluded. Missing prices or usage produce missing costs. Unset the key after use with `unset API_KEY`. No keys are needed for CI.
 
+### Replay the published Azure patches without an API key
+
+With the dependencies and Docker ready, run `make replay` from the repository root. Start with no `runs/azure` directory. The command checks the archived proposals against the recorded digest, rebuilds both revisions, validates each applicable edit again and runs the selected tests offline. It then exports the attempt table and the paired results. Downloads and Docker builds require a network connection. The test containers have networking disabled.
+
+The archive keeps validated edit strings and the recorded invalid or rejected decisions. Replay does not regenerate model answers or reconstruct discarded model text. The measured test time will vary by machine.
+
 ### Check the baseline before using Azure
 
 Run `python -m tools.azure_run` with Docker. It downloads the pinned source snapshots and matches all 48 controls to [the recorded run](../site/ollama.json). Four workers share one test image. It stops before Azure login and never sends a prompt. The [manual replay workflow](../.github/workflows/replay.yml) does the same on GitHub.
@@ -116,7 +122,7 @@ python -m tools.compare runs/hosted
 unset API_KEY
 ```
 
-The [comparison](../tools/compare.py) writes `runs/hosted/paired_models.csv` with wins unique to each model, shared wins, rejection counts, timing and available usage. It stops on different code hashes, changed control outcomes, missing pairs, test errors or provider failures. Timing across different hardware and networks is descriptive. No hosted results have been published yet.
+The [comparison](../tools/compare.py) writes `runs/hosted/paired_models.csv` with wins unique to each model, shared wins, rejection counts, timing and available usage. It stops on different code hashes, changed control outcomes, missing pairs, test errors or provider failures. Timing across different hardware and networks is descriptive. The [recorded comparison](../evidence/azure/README.md) includes the staged evaluation and the token ledger.
 
 ## Repeat the proposal pilot
 

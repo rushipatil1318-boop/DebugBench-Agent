@@ -1,8 +1,6 @@
 name: Record the original Docker failures and debugger frames
 on:
-  push:
-    branches: [benchmarks/docker-replay]
-    paths: [.github/workflows/observations.yml]
+  workflow_dispatch:
 permissions:
   contents: read
 

@@ -1,15 +1,13 @@
-name: Check staged candidate patches in Docker
+name: Replay saved Azure patches in Docker
 on:
-  push:
-    branches: [benchmarks/docker-replay]
-    paths: [evidence/batch.sha256]
+  workflow_dispatch:
 permissions:
   contents: read
 
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,18 +18,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-lock.txt
       - run: python -m pip install -r requirements-lock.txt
-      - name: Fetch the public proposals and verify their digest
-        run: |
-          digest="$(cat evidence/batch.sha256)"
-          [[ $digest =~ ^[0-9a-f]{64}$ ]]
-          curl -fsS --max-time 120 --max-filesize 3000000 \
-            "https://debugbench-rushikesh.azurewebsites.net/proposals.json?v=$digest" -o batch.json
-          python -u -m tools.score_batch batch.json "$digest"
+      - name: Verify the recorded patches without contacting a model
+        run: make replay
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: docker-evaluation
           path: |
             runs/azure/
-            batch.json
+            runs/export/
           retention-days: 7

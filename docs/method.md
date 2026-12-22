@@ -71,6 +71,14 @@ One step means one model request. The report counts tool calls separately. Elaps
 
 Incomplete usage leaves token counts blank. Estimated API fees use the input and output prices supplied per million tokens. The pilot used local inference only.
 
+## Paired model comparison
+
+The two runs use the same controller, source manifest, sandbox definitions and scoring rules. The [pairing code](../tools/compare.py) checks their hashes, control status, pass counts, and each combination of case and condition. Repeated attempts for the same bug are related. Seven attempts on one bug still represent one bug.
+
+The hosted run used GPT-4.1 mini on Azure, JSON object output and a maximum of 1,200 completion tokens per call. The local run used Qwen2.5-Coder 1.5B on a CPU through Ollama with an 800-token generation limit. Both agents could use six turns. They differ in model size, provider defaults, hardware and output limits. Each condition ran once per bug. Treat the results as observations about these two setups.
+
+The Azure controller used [recorded original test reports and debugger frames](../evidence/observations) from Docker. The controller reads the same source snapshots for search and file reads. A preview request pauses until a Docker result matches that exact case and edit. Final candidate tests run on a separate machine with no inference credentials. The [run notes](../evidence/azure/README.md) describe what the models actually requested.
+
 ## Repeating the pilot
 
 The controller ran on Linux with Python 3.12.16 and the legacy tests on Python 3.8.20. Ollama 0.6.8 served `qwen2.5-coder:1.5b` in Q4_K_M format, digest `d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668`. Settings were seed 42, temperature 0, 8,192 context tokens, up to 800 generated tokens and four CPU threads. Different builds can return different responses.

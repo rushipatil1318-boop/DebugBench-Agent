@@ -1,0 +1,36 @@
+{
+  "rates_per_million": {
+    "input": 0.4,
+    "output": 1.6
+  },
+  "scored": {
+    "requests": 294,
+    "input_tokens": 155866,
+    "output_tokens": 33180,
+    "estimated_usd": 0.1154344
+  },
+  "smoke": {
+    "requests": 1,
+    "input_tokens": 13,
+    "output_tokens": 1,
+    "estimated_usd": 6.8e-06
+  },
+  "expired": {
+    "requests": 210,
+    "input_tokens": 105310,
+    "output_tokens": 23671,
+    "estimated_usd": 0.0799976
+  },
+  "total": {
+    "requests": 505,
+    "input_tokens": 261189,
+    "output_tokens": 56852,
+    "estimated_usd": 0.1954388,
+    "reserved_usd": 0.0,
+    "limit_usd": 1.0,
+    "rates_per_million": [
+      0.4,
+      1.6
+    ]
+  }
+}

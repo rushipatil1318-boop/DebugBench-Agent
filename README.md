@@ -2,27 +2,36 @@
 
 [![Test DebugBench](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml)
 
-Qwen2.5-Coder saw a failing assertion and suggested replacing the function call with the expected answer. That would have left the test comparing `None` with `None`.
+**What helps a model fix a real bug?** On the same 42 failures, GPT-4.1 mini fixed **3 with the traceback alone, 7 with related code and 2 with optional tools**. Qwen2.5-Coder 1.5B fixed one with related code. Neither model called a tool in the main agent run.
 
-I built DebugBench to catch fixes like this. It replays real [BugsInPy](THIRD_PARTY.md) failures, keeps the tests off limits and checks each patch in Docker. A fix has to pass the original assertion, keep every previous pass and introduce no new failures in the selected suite.
+[Explore the live Azure report](https://debugbench-rushikesh.azurewebsites.net/) · [Compare the models](site/paired_models.csv) · [Read ten failure notes](evidence/README.md) · [मराठीत सुरुवात](START-HERE-MR.md)
 
-**[Explore the live Azure report](https://debugbench-rushikesh.azurewebsites.net/)** · [Read the ten case notes](evidence/README.md) · [Run one bug](docs/setup.md) · [How scoring works](docs/method.md) · [मराठीत सुरुवात](START-HERE-MR.md)
+I built DebugBench to check AI-generated patches against real [BugsInPy](THIRD_PARTY.md) tests. It runs both the buggy revision and the developer’s fix before asking a model for an edit. A patch earns a fix only when the target tests pass, every previous pass survives and no new test fails in the selected suite.
 
 ## Results on 42 reproducible bugs
 
-I screened 48 BugsInPy cases and ran seven conditions per eligible bug in Docker. With Qwen2.5-Coder 1.5B on CPU, **one patch passed the original assertion without losing an existing pass**. It came from S2 on [youtube-dl-37](evidence/docker/README.md#why-the-unicode-fix-worked). The model encoded a regex match as bytes before decoding a Unicode escape.
+I started with 48 cases. Five produced unusable reports and one already passed. Each remaining bug got three strategies and four variations of the agent, once per model. The [Docker controls](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51064115106) matched across runs.
 
-| Strategy | Patches tested | Verified fixes | Median time |
-|---|---:|---:|---:|
-| S1 · Log only | 5 | 0/42 | 5.44 s |
-| S2 · Code context | 10 | 1/42 | 11.77 s |
-| S3 · Agent | 5 | 0/42 | 11.42 s |
+| What the model saw | GPT-4.1 mini | Qwen 1.5B | Azure median | Local median | Azure cost |
+|---|---:|---:|---:|---:|---:|
+| S1 · Traceback | 3/42 | 0/42 | 4.21 s | 5.44 s | $0.0108 |
+| S2 · Related code | 7/42 | 1/42 | 6.90 s | 11.77 s | $0.0242 |
+| S3 · Optional tools | 2/42 | 0/42 | 4.29 s | 11.42 s | $0.0166 |
 
-The agent never called a tool with all four available. Removing one tool at a time produced no additional fixes. This leaves little evidence for ranking the tools. The table covers the local model only.
+Each cost covers 42 attempts. The **588 attempts** include four more conditions that remove one tool at a time. Estimated Azure token cost was **$0.1154 for the 294 scored attempts** and **$0.1954 overall**, including an initial check and a batch that had to be repeated. Timings include verification but exclude time between jobs. Local compute and electricity were outside the cost comparison.
 
-[Read the full Docker results](evidence/docker/README.md) · [Explore 294 attempts](site/ollama.csv) · [Check the test outcomes](evidence/docker/outcomes.json)
+[Azure results and accounting](evidence/azure/README.md) · [Ollama results](evidence/docker/README.md) · [Scoring method](docs/method.md) · [Azure CSV](site/azure.csv) · [Ollama CSV](site/ollama.csv)
 
-On 22 December, a [fresh Docker run](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51064115106) matched all 48 original control statuses and the pass counts for each of the 42 eligible bugs. This check needed no model. [Run the same check](docs/setup.md#check-the-baseline-before-using-azure).
+## Why the surrounding code helped
+
+In [youtube-dl-29](evidence/azure/youtube-dl-29.diff), an unrecognized date produced the string `"None"`. The test expected the Python value `None`. With the function in view, GPT-4.1 mini spotted the conversion at the very end.
+
+```diff
+-    return compat_str(upload_date)
++    return None if upload_date is None else compat_str(upload_date)
+```
+
+[All 64 previous passes held](evidence/azure/youtube-dl-29.json), and the failing date test passed too. More context didn't always help. On `youtube-dl-33` the traceback-only patch passed, while the context-based edit was invalid. These are single runs, and 35 of the 42 bugs come from youtube-dl.
 
 ## What the model tried to change
 
@@ -54,7 +63,7 @@ The parser now returned a timestamp, but it treated **11:15 PM as 11:15 AM**. Al
 | Model patch | `1463397300` · 12 hours early | 80 |
 | Upstream fix | `1463440500` · correct | 81 |
 
-That’s why the [scoring function](debugbench/runner.py) checks the original assertion as well as regressions. A skipped or missing test that used to pass also counts as a regression.
+In the hosted run GPT-4.1 mini [took the first nine fields of the tuple](evidence/azure/youtube-dl-5.diff). That change produced the same 12-hour error. That’s why the [scoring function](debugbench/runner.py) checks the original assertion as well as regressions. A skipped or missing test that used to pass also counts as a regression.
 
 ## Ten failure notes
 
@@ -71,6 +80,8 @@ python -m pip install -r requirements-lock.txt
 python -m debugbench controls --cases youtube-dl-5 --out runs/first
 ```
 
+To recheck the archived GPT-4.1 mini patches without a model key, run `make replay` from a fresh checkout. [Replay instructions](docs/setup.md#replay-the-published-azure-patches-without-an-api-key).
+
 Open `runs/first/report.html`. **Eligible** means the test caught the bug and passed on the upstream fix. To try the model yourself, follow the [Ollama setup](docs/setup.md#run-locally-with-ollama).
 
 ## Where to look in the code
@@ -84,4 +95,4 @@ Open `runs/first/report.html`. **Eligible** means the test caught the bug and pa
 
 [GitHub Actions](.github/workflows/ci.yml) runs unit tests and a Docker integration test, then checks three real bugs. The [workflow history](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml) shows how the harness and published evidence were checked. Model runs are separate.
 
-For a separate debugging exercise, see [ten C programs with GDB](extensions/c/README.md). The [Azure guide](docs/azure.md) covers the public results site and the optional VM setup. The benchmark ran in GitHub Actions. Azure App Service hosts the report.
+For a separate debugging exercise, see [ten C programs with GDB](extensions/c/README.md). The [Azure guide](docs/azure.md) covers the public results site and the optional VM setup. Azure OpenAI generated the hosted responses. GitHub Actions ran the Docker checks and local model. Azure App Service hosts the static report.

@@ -1,0 +1,4432 @@
+{
+  "rows": [
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 147,
+      "output_tokens": 65,
+      "cost_usd": 0.0001628,
+      "status": "rejected",
+      "elapsed_s": 2.217,
+      "case": "youtube-dl-1",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 185,
+      "output_tokens": 157,
+      "cost_usd": 0.0003252,
+      "status": "invalid",
+      "elapsed_s": 2.057,
+      "case": "youtube-dl-2",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 166,
+      "output_tokens": 90,
+      "cost_usd": 0.0002104,
+      "status": "rejected",
+      "elapsed_s": 4.121,
+      "case": "youtube-dl-3",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 433,
+      "output_tokens": 71,
+      "cost_usd": 0.0002868,
+      "status": "invalid",
+      "elapsed_s": 4.95,
+      "case": "youtube-dl-4",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 193,
+      "output_tokens": 38,
+      "cost_usd": 0.000138,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return calendar.timegm(timetuple.timetuple())",
+          "new": "return calendar.timegm(timetuple)"
+        }
+      ],
+      "elapsed_s": 4.814,
+      "case": "youtube-dl-5",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 154,
+      "output_tokens": 74,
+      "cost_usd": 0.00018,
+      "status": "rejected",
+      "elapsed_s": 4.753,
+      "case": "youtube-dl-6",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 226,
+      "output_tokens": 70,
+      "cost_usd": 0.0002024,
+      "status": "rejected",
+      "elapsed_s": 3.733,
+      "case": "youtube-dl-7",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 312,
+      "output_tokens": 132,
+      "cost_usd": 0.000336,
+      "status": "invalid",
+      "elapsed_s": 4.386,
+      "case": "youtube-dl-8",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 206,
+      "output_tokens": 49,
+      "cost_usd": 0.0001608,
+      "status": "invalid",
+      "elapsed_s": 2.616,
+      "case": "youtube-dl-9",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 219,
+      "output_tokens": 119,
+      "cost_usd": 0.000278,
+      "status": "rejected",
+      "elapsed_s": 4.034,
+      "case": "youtube-dl-10",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 207,
+      "output_tokens": 54,
+      "cost_usd": 0.0001692,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    int_str = re.sub(r'[,\\.\\+]', '', int_str)",
+          "new": "    int_str = re.sub(r'[,\\.\\+]', '', str(int_str))"
+        }
+      ],
+      "elapsed_s": 7.507,
+      "case": "youtube-dl-11",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 207,
+      "output_tokens": 48,
+      "cost_usd": 0.0001596,
+      "status": "invalid",
+      "elapsed_s": 3.421,
+      "case": "youtube-dl-12",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 157,
+      "output_tokens": 69,
+      "cost_usd": 0.0001732,
+      "status": "rejected",
+      "elapsed_s": 4.396,
+      "case": "youtube-dl-13",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 476,
+      "output_tokens": 84,
+      "cost_usd": 0.0003248,
+      "status": "rejected",
+      "elapsed_s": 4.852,
+      "case": "youtube-dl-15",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 196,
+      "output_tokens": 46,
+      "cost_usd": 0.000152,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "dfxp_data = dfxp_data.replace(ns, k)",
+          "new": "dfxp_data = dfxp_data.replace(ns.encode(), k)"
+        }
+      ],
+      "elapsed_s": 5.112,
+      "case": "youtube-dl-16",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 153,
+      "output_tokens": 35,
+      "cost_usd": 0.0001172,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "assert isinstance(param, bool)",
+          "new": "assert isinstance(param, (bool, type(None)))"
+        }
+      ],
+      "elapsed_s": 5.848,
+      "case": "youtube-dl-17",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 180,
+      "output_tokens": 359,
+      "cost_usd": 0.0006464,
+      "status": "invalid",
+      "elapsed_s": 4.619,
+      "case": "youtube-dl-18",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 210,
+      "output_tokens": 117,
+      "cost_usd": 0.0002712,
+      "status": "invalid",
+      "elapsed_s": 3.521,
+      "case": "youtube-dl-19",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 156,
+      "output_tokens": 134,
+      "cost_usd": 0.0002768,
+      "status": "rejected",
+      "elapsed_s": 2.711,
+      "case": "youtube-dl-20",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 167,
+      "output_tokens": 292,
+      "cost_usd": 0.000534,
+      "status": "rejected",
+      "elapsed_s": 3.156,
+      "case": "youtube-dl-21",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": true,
+      "steps": 1,
+      "input_tokens": 437,
+      "output_tokens": 133,
+      "cost_usd": 0.0003876,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    raise ValueError('Invalid filter part %r' % filter_part)",
+          "new": "    # Allow spaces around '=' sign in filter part\n    if '=' in filter_part:\n        parts = filter_part.split('=', 1)\n        if len(parts) == 2:\n            key, val = parts\n            key = key.strip()\n            val = val.strip()\n            # still validate key and val further if necessary\n            if key and val:\n                return True\n    raise ValueError('Invalid filter part %r' % filter_part)"
+        }
+      ],
+      "elapsed_s": 5.284,
+      "case": "youtube-dl-22",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 265,
+      "output_tokens": 40,
+      "cost_usd": 0.00017,
+      "status": "rejected",
+      "elapsed_s": 3.843,
+      "case": "youtube-dl-23",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 185,
+      "output_tokens": 107,
+      "cost_usd": 0.0002452,
+      "status": "invalid",
+      "elapsed_s": 4.184,
+      "case": "youtube-dl-24",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 202,
+      "output_tokens": 40,
+      "cost_usd": 0.0001448,
+      "status": "rejected",
+      "elapsed_s": 2.766,
+      "case": "youtube-dl-25",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 181,
+      "output_tokens": 34,
+      "cost_usd": 0.0001268,
+      "status": "rejected",
+      "elapsed_s": 2.466,
+      "case": "youtube-dl-26",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 164,
+      "output_tokens": 291,
+      "cost_usd": 0.0005312,
+      "status": "rejected",
+      "elapsed_s": 3.999,
+      "case": "youtube-dl-27",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 268,
+      "output_tokens": 157,
+      "cost_usd": 0.0003584,
+      "status": "invalid",
+      "elapsed_s": 4.25,
+      "case": "youtube-dl-28",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 148,
+      "output_tokens": 47,
+      "cost_usd": 0.0001344,
+      "status": "rejected",
+      "elapsed_s": 4.692,
+      "case": "youtube-dl-29",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 243,
+      "output_tokens": 84,
+      "cost_usd": 0.0002316,
+      "status": "invalid",
+      "elapsed_s": 4.447,
+      "case": "youtube-dl-30",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 143,
+      "output_tokens": 243,
+      "cost_usd": 0.000446,
+      "status": "rejected",
+      "elapsed_s": 4.099,
+      "case": "youtube-dl-31",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 254,
+      "output_tokens": 129,
+      "cost_usd": 0.000308,
+      "status": "rejected",
+      "elapsed_s": 3.979,
+      "case": "youtube-dl-32",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 269,
+      "output_tokens": 64,
+      "cost_usd": 0.00021,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    dt = datetime.datetime.strptime(date_str, date_format) - timezone",
+          "new": "    if '.' in date_str:\n        date_format += '.%f'\n    dt = datetime.datetime.strptime(date_str, date_format) - timezone"
+        }
+      ],
+      "elapsed_s": 4.706,
+      "case": "youtube-dl-33",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 226,
+      "output_tokens": 143,
+      "cost_usd": 0.0003192,
+      "status": "rejected",
+      "elapsed_s": 4.559,
+      "case": "youtube-dl-34",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 165,
+      "output_tokens": 135,
+      "cost_usd": 0.000282,
+      "status": "rejected",
+      "elapsed_s": 3.413,
+      "case": "youtube-dl-35",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 244,
+      "output_tokens": 105,
+      "cost_usd": 0.0002656,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return re.sub(\n        r'\\\\U[0-9a-fA-F]{8}',\n        lambda m: m.group(0).decode('unicode-escape'), s)",
+          "new": "return re.sub(\n        r'\\\\U[0-9a-fA-F]{8}',\n        lambda m: bytes(m.group(0), 'utf-8').decode('unicode-escape'), s)"
+        }
+      ],
+      "elapsed_s": 4.208,
+      "case": "youtube-dl-37",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 208,
+      "output_tokens": 144,
+      "cost_usd": 0.0003136,
+      "status": "invalid",
+      "elapsed_s": 3.932,
+      "case": "tqdm-3",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 199,
+      "output_tokens": 46,
+      "cost_usd": 0.0001532,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_tqdm.py",
+          "old": "return self.total if self.iterable is None else \\",
+          "new": "return self.n if self.iterable is None else \\"
+        }
+      ],
+      "elapsed_s": 3.645,
+      "case": "tqdm-5",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 185,
+      "output_tokens": 91,
+      "cost_usd": 0.0002196,
+      "status": "invalid",
+      "elapsed_s": 4.499,
+      "case": "tqdm-6",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 209,
+      "output_tokens": 55,
+      "cost_usd": 0.0001716,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_main.py",
+          "old": "tqdm_args[o] = cast(v, opt_types[o])",
+          "new": "tqdm_args[o] = cast(v, opt_types.get(o, lambda x: x))"
+        }
+      ],
+      "elapsed_s": 3.391,
+      "case": "tqdm-7",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 241,
+      "output_tokens": 111,
+      "cost_usd": 0.000274,
+      "status": "invalid",
+      "elapsed_s": 3.823,
+      "case": "tqdm-8",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 335,
+      "output_tokens": 51,
+      "cost_usd": 0.0002156,
+      "status": "invalid",
+      "elapsed_s": 4.229,
+      "case": "tqdm-9",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 307,
+      "output_tokens": 51,
+      "cost_usd": 0.0002044,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "pysnooper/pysnooper.py",
+          "old": "    with open(output_path, 'a') as output_file:",
+          "new": "    with open(self.output_path, 'a') as output_file:"
+        }
+      ],
+      "elapsed_s": 3.612,
+      "case": "PySnooper-3",
+      "condition": "S1",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 1176,
+      "output_tokens": 66,
+      "cost_usd": 0.000576,
+      "status": "invalid",
+      "elapsed_s": 11.768,
+      "case": "youtube-dl-1",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 185,
+      "output_tokens": 82,
+      "cost_usd": 0.0002052,
+      "status": "invalid",
+      "elapsed_s": 12.841,
+      "case": "youtube-dl-2",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 992,
+      "output_tokens": 85,
+      "cost_usd": 0.0005328,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    return re.sub(\n        r'&([^;]+;)', lambda m: _htmlentity_transform(m.group(1)), s)",
+          "new": "    return re.sub(\n        r'&([^;]+;)', lambda m: _htmlentity_transform(m.group(1)), s) if \"&\" in s else s"
+        }
+      ],
+      "elapsed_s": 10.537,
+      "case": "youtube-dl-3",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 2059,
+      "output_tokens": 29,
+      "cost_usd": 0.00087,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/jsinterp.py",
+          "old": "return f(args)",
+          "new": "return f(*args)"
+        }
+      ],
+      "elapsed_s": 9.305,
+      "case": "youtube-dl-4",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 648,
+      "output_tokens": 56,
+      "cost_usd": 0.0003488,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    if timetuple:\n        return calendar.timegm(timetuple.timetuple())",
+          "new": "    if timetuple:\n        return calendar.timegm(timetuple[:9])"
+        }
+      ],
+      "elapsed_s": 4.633,
+      "case": "youtube-dl-5",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 788,
+      "output_tokens": 57,
+      "cost_usd": 0.0004064,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    if not time_expr:\n        return 0.0",
+          "new": "    if time_expr is None:\n        return None\n    if not time_expr:\n        return 0.0"
+        }
+      ],
+      "elapsed_s": 3.919,
+      "case": "youtube-dl-6",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 479,
+      "output_tokens": 140,
+      "cost_usd": 0.0004156,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "            v = re.sub(r\"\\\\\\\\|\\\\'|\\\"\", lambda m: {\n                '\\\\\\\\': '\\\\\\\\',\n                \"\\\\'\": \"'\",\n                '\"': '\\\\\"',\n            }[m.group(0)], v)",
+          "new": "            v = re.sub(r\"\\\\\\\\|\\\\'|\\\"\", lambda m: {\n                '\\\\\\\\': '\\\\',\n                \"\\\\'\": \"'\",\n                '\"': '\\\\\"',\n            }[m.group(0)], v)"
+        }
+      ],
+      "elapsed_s": 4.809,
+      "case": "youtube-dl-7",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 2239,
+      "output_tokens": 82,
+      "cost_usd": 0.0010268,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/YoutubeDL.py",
+          "old": "            elif selector.type == GROUP:\n                selector_function = _build_selector_function(selector.selector)\n            elif selector.type == PICKFIRST:",
+          "new": "            elif selector is not None and selector.type == GROUP:\n                selector_function = _build_selector_function(selector.selector)\n            elif selector.type == PICKFIRST:"
+        }
+      ],
+      "elapsed_s": 4.149,
+      "case": "youtube-dl-8",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 2389,
+      "output_tokens": 108,
+      "cost_usd": 0.0011284,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/YoutubeDL.py",
+          "old": "def process_ie_result(self, ie_result, download=True, extra_info={}):",
+          "new": "def process_ie_result(self, ie_result, download=True, extra_info=None):"
+        },
+        {
+          "path": "youtube_dl/YoutubeDL.py",
+          "old": "        result_type = ie_result.get('_type', 'video')",
+          "new": "        if extra_info is None:\n            extra_info = {}\n        result_type = ie_result.get('_type', 'video')"
+        }
+      ],
+      "elapsed_s": 4.546,
+      "case": "youtube-dl-9",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 219,
+      "output_tokens": 30,
+      "cost_usd": 0.0001356,
+      "status": "rejected",
+      "elapsed_s": 4.423,
+      "case": "youtube-dl-10",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 426,
+      "output_tokens": 54,
+      "cost_usd": 0.0002568,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    int_str = re.sub(r'[,\\.\\+]', '', int_str)",
+          "new": "    int_str = re.sub(r'[,\\.\\+]', '', str(int_str))"
+        }
+      ],
+      "elapsed_s": 3.087,
+      "case": "youtube-dl-11",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 2392,
+      "output_tokens": 1200,
+      "cost_usd": 0.0028768,
+      "status": "invalid",
+      "elapsed_s": 14.525,
+      "case": "youtube-dl-12",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 302,
+      "output_tokens": 55,
+      "cost_usd": 0.0002088,
+      "status": "invalid",
+      "elapsed_s": 8.655,
+      "case": "youtube-dl-13",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 1076,
+      "output_tokens": 205,
+      "cost_usd": 0.0007584,
+      "status": "invalid",
+      "elapsed_s": 8.188,
+      "case": "youtube-dl-15",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 1472,
+      "output_tokens": 131,
+      "cost_usd": 0.0007984,
+      "status": "invalid",
+      "elapsed_s": 3.276,
+      "case": "youtube-dl-16",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 250,
+      "output_tokens": 64,
+      "cost_usd": 0.0002024,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    param = params.get(param)\n    assert isinstance(param, bool)",
+          "new": "    param = params.get(param)\n    if not isinstance(param, bool):\n        return []\n    assert isinstance(param, bool)"
+        }
+      ],
+      "elapsed_s": 1.778,
+      "case": "youtube-dl-17",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 180,
+      "output_tokens": 88,
+      "cost_usd": 0.0002128,
+      "status": "invalid",
+      "elapsed_s": 3.732,
+      "case": "youtube-dl-18",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 2337,
+      "output_tokens": 93,
+      "cost_usd": 0.0010836,
+      "status": "invalid",
+      "elapsed_s": 7.231,
+      "case": "youtube-dl-19",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 556,
+      "output_tokens": 47,
+      "cost_usd": 0.0002976,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "        \\s+%s=['\"]?%s['\"]?",
+          "new": "        \\s+%s=['\\\"]%s['\\\"]"
+        }
+      ],
+      "elapsed_s": 8.419,
+      "case": "youtube-dl-20",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 274,
+      "output_tokens": 63,
+      "cost_usd": 0.0002104,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "def urljoin(base, path):\n    if not isinstance(path, compat_str) or not path:\n        return None",
+          "new": "def urljoin(base, path):\n    if not path:\n        return None"
+        }
+      ],
+      "elapsed_s": 8.183,
+      "case": "youtube-dl-21",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": true,
+      "steps": 1,
+      "input_tokens": 2622,
+      "output_tokens": 56,
+      "cost_usd": 0.0011384,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "_match_one(filter_part, dct) for filter_part in filter_str.split('&'))",
+          "new": "_match_one(filter_part.strip(), dct) for filter_part in filter_str.split('&'))"
+        }
+      ],
+      "elapsed_s": 2.032,
+      "case": "youtube-dl-22",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 292,
+      "output_tokens": 46,
+      "cost_usd": 0.0001904,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "        def end(self, tag):\n            pass",
+          "new": "        def end(self, tag):\n            self._output.append('}')"
+        }
+      ],
+      "elapsed_s": 7.184,
+      "case": "youtube-dl-23",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 185,
+      "output_tokens": 49,
+      "cost_usd": 0.0001524,
+      "status": "invalid",
+      "elapsed_s": 6.876,
+      "case": "youtube-dl-24",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 616,
+      "output_tokens": 224,
+      "cost_usd": 0.0006048,
+      "status": "invalid",
+      "elapsed_s": 9.916,
+      "case": "youtube-dl-25",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 593,
+      "output_tokens": 61,
+      "cost_usd": 0.0003348,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "(r'^0+[0-7]+', 8),",
+          "new": "(r'^0+[0-7]+', 8),\n            (r'^0+[0-9]+', 10),"
+        }
+      ],
+      "elapsed_s": 8.752,
+      "case": "youtube-dl-26",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 819,
+      "output_tokens": 88,
+      "cost_usd": 0.0004684,
+      "status": "invalid",
+      "elapsed_s": 6.864,
+      "case": "youtube-dl-27",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 964,
+      "output_tokens": 143,
+      "cost_usd": 0.0006144,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "        if numstr.startswith('x'):\n            base = 16\n            numstr = '0%s' % numstr\n        else:\n            base = 10\n        return compat_chr(int(numstr, base))",
+          "new": "        if numstr.startswith('x'):\n            base = 16\n            numstr = numstr[1:]\n        else:\n            base = 10\n        codepoint = int(numstr, base)\n        if codepoint > 0x10FFFF:\n            return '&%s;' % entity\n        return compat_chr(codepoint)"
+        }
+      ],
+      "elapsed_s": 7.756,
+      "case": "youtube-dl-28",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 854,
+      "output_tokens": 40,
+      "cost_usd": 0.0004056,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    return compat_str(upload_date)",
+          "new": "    return None if upload_date is None else compat_str(upload_date)"
+        }
+      ],
+      "elapsed_s": 5.372,
+      "case": "youtube-dl-29",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 2175,
+      "output_tokens": 80,
+      "cost_usd": 0.000998,
+      "status": "invalid",
+      "elapsed_s": 5.42,
+      "case": "youtube-dl-30",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 379,
+      "output_tokens": 169,
+      "cost_usd": 0.000422,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "            (?P<secs>[0-9]+)(?P<ms>\\.[0-9]+)?\\s*(?:s|secs?|seconds?)?$''', s)",
+          "new": "            (?P<secs>[0-9]+)(?P<ms>\\.[0-9]+)?\\s*(?:s|secs?|seconds?)?$''', s)\n    if not m:\n        m = re.match(r'''(?ix)^\\s*(?P<mins>[0-9]+)\\s*(?:m|mins?|minutes?)\\s*$''', s)\n        if not m:\n            return None\n        res = int(m.group('mins')) * 60\n        return res"
+        }
+      ],
+      "elapsed_s": 4.402,
+      "case": "youtube-dl-31",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 321,
+      "output_tokens": 129,
+      "cost_usd": 0.0003348,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "def strip_jsonp(code):\n    return re.sub(r'(?s)^[a-zA-Z0-9_]+\\s*\\(\\s*(.*)\\);?\\s*?\\s*$', r'\\1', code)",
+          "new": "def strip_jsonp(code):\n    return re.sub(r'(?s)^[a-zA-Z0-9_]+\\s*\\(\\s*(.*)\\)\\s*;?\\s*$', r'\\1', code)"
+        }
+      ],
+      "elapsed_s": 4.352,
+      "case": "youtube-dl-32",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 534,
+      "output_tokens": 109,
+      "cost_usd": 0.000388,
+      "status": "invalid",
+      "elapsed_s": 3.286,
+      "case": "youtube-dl-33",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 491,
+      "output_tokens": 34,
+      "cost_usd": 0.0002508,
+      "status": "invalid",
+      "elapsed_s": 3.727,
+      "case": "youtube-dl-34",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 664,
+      "output_tokens": 86,
+      "cost_usd": 0.0004032,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "        try:\n            upload_date = datetime.datetime.strptime(date_str, expression).strftime('%Y%m%d')\n        except ValueError:\n            pass",
+          "new": "        try:\n            upload_date = datetime.datetime.strptime(date_str, expression).strftime('%Y%m%d')\n            break\n        except ValueError:\n            pass"
+        }
+      ],
+      "elapsed_s": 3.786,
+      "case": "youtube-dl-35",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 311,
+      "output_tokens": 55,
+      "cost_usd": 0.0002124,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "lambda m: m.group(0).decode('unicode-escape'), s)",
+          "new": "lambda m: m.group(0).encode('ascii').decode('unicode-escape'), s)"
+        }
+      ],
+      "elapsed_s": 3.814,
+      "case": "youtube-dl-37",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 208,
+      "output_tokens": 91,
+      "cost_usd": 0.0002288,
+      "status": "invalid",
+      "elapsed_s": 4.093,
+      "case": "tqdm-3",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 291,
+      "output_tokens": 53,
+      "cost_usd": 0.0002012,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_tqdm.py",
+          "old": "return self.total if self.iterable is None else \\",
+          "new": "return getattr(self, \"total\", 0) if self.iterable is None else \\"
+        }
+      ],
+      "elapsed_s": 4.901,
+      "case": "tqdm-5",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 270,
+      "output_tokens": 170,
+      "cost_usd": 0.00038,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_tqdm.py",
+          "old": "def __len__(self):\n        return self.total if self.iterable is None else \\\n            (self.iterable.shape[0] if hasattr(self.iterable, \"shape\")\n             else len(self.iterable) if hasattr(self.iterable, \"__len__\")\n             else self.total)",
+          "new": "def __len__(self):\n        return getattr(self, 'total', 0) if self.iterable is None else \\\n            (self.iterable.shape[0] if hasattr(self.iterable, \"shape\")\n             else len(self.iterable) if hasattr(self.iterable, \"__len__\")\n             else getattr(self, 'total', 0))"
+        }
+      ],
+      "elapsed_s": 5.642,
+      "case": "tqdm-6",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 1635,
+      "output_tokens": 57,
+      "cost_usd": 0.0007452,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_main.py",
+          "old": "    for o in UNSUPPORTED_OPTS:\n        opt_types.pop(o)",
+          "new": "    for o in UNSUPPORTED_OPTS:\n        opt_types.pop(o, None)"
+        }
+      ],
+      "elapsed_s": 4.755,
+      "case": "tqdm-7",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 2653,
+      "output_tokens": 228,
+      "cost_usd": 0.001426,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_tqdm.py",
+          "old": "            l_bar = (prefix if prefix else '') + \\\n                '{0:3.0f}%|'.format(percentage)\n            r_bar = '| {0}/{1} [{2}<{3}, {4}]'.format(\n                    n_fmt, total_fmt, elapsed_str, remaining_str, rate_fmt)\n\n            if ncols == 0:\n                return l_bar[:-1] + r_bar[1:]\n\n            if bar_format:",
+          "new": "            l_bar = (prefix if prefix else '') + \\\n                '{0:3.0f}%|'.format(percentage)\n            r_bar = '| {0:>3}/{1} [{2}<{3}, {4}]'.format(\n                    n_fmt, total_fmt, elapsed_str, remaining_str, rate_fmt)\n\n            if ncols == 0:\n                return l_bar[:-1] + r_bar[1:]\n\n            if bar_format:"
+        }
+      ],
+      "elapsed_s": 6.753,
+      "case": "tqdm-8",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 2898,
+      "output_tokens": 49,
+      "cost_usd": 0.0012376,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_tqdm.py",
+          "old": "    if total and n > total:\n        total = None",
+          "new": "    if total and n >= total:\n        total = None"
+        }
+      ],
+      "elapsed_s": 3.708,
+      "case": "tqdm-9",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 914,
+      "output_tokens": 77,
+      "cost_usd": 0.0004888,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "pysnooper/pysnooper.py",
+          "old": "        def write(s):\n            with open(output_path, 'a') as output_file:\n                output_file.write(s)",
+          "new": "        def write(s):\n            with open(output, 'a') as output_file:\n                output_file.write(s)"
+        }
+      ],
+      "elapsed_s": 3.039,
+      "case": "PySnooper-3",
+      "condition": "S2",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 487,
+      "output_tokens": 83,
+      "cost_usd": 0.0003276,
+      "status": "rejected",
+      "elapsed_s": 1.68,
+      "case": "youtube-dl-1",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 525,
+      "output_tokens": 53,
+      "cost_usd": 0.0002948,
+      "status": "invalid",
+      "elapsed_s": 4.358,
+      "case": "youtube-dl-2",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 506,
+      "output_tokens": 99,
+      "cost_usd": 0.0003608,
+      "status": "rejected",
+      "elapsed_s": 2.404,
+      "case": "youtube-dl-3",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 773,
+      "output_tokens": 61,
+      "cost_usd": 0.0004068,
+      "status": "invalid",
+      "elapsed_s": 3.606,
+      "case": "youtube-dl-4",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 533,
+      "output_tokens": 38,
+      "cost_usd": 0.000274,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return calendar.timegm(timetuple.timetuple())",
+          "new": "return calendar.timegm(timetuple)"
+        }
+      ],
+      "elapsed_s": 5.409,
+      "case": "youtube-dl-5",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 494,
+      "output_tokens": 77,
+      "cost_usd": 0.0003208,
+      "status": "rejected",
+      "elapsed_s": 4.314,
+      "case": "youtube-dl-6",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 566,
+      "output_tokens": 57,
+      "cost_usd": 0.0003176,
+      "status": "rejected",
+      "elapsed_s": 4.27,
+      "case": "youtube-dl-7",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 652,
+      "output_tokens": 35,
+      "cost_usd": 0.0003168,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/YoutubeDL.py",
+          "old": "elif selector.type == GROUP:",
+          "new": "elif selector and selector.type == GROUP:"
+        }
+      ],
+      "elapsed_s": 5.074,
+      "case": "youtube-dl-8",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 546,
+      "output_tokens": 66,
+      "cost_usd": 0.000324,
+      "status": "invalid",
+      "elapsed_s": 2.958,
+      "case": "youtube-dl-9",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 559,
+      "output_tokens": 298,
+      "cost_usd": 0.0007004,
+      "status": "rejected",
+      "elapsed_s": 4.806,
+      "case": "youtube-dl-10",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 547,
+      "output_tokens": 52,
+      "cost_usd": 0.000302,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "int_str = re.sub(r'[,\\.\\+]', '', int_str)",
+          "new": "int_str = re.sub(r'[,\\.\\+]', '', str(int_str))"
+        }
+      ],
+      "elapsed_s": 5.966,
+      "case": "youtube-dl-11",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 547,
+      "output_tokens": 59,
+      "cost_usd": 0.0003132,
+      "status": "invalid",
+      "elapsed_s": 3.334,
+      "case": "youtube-dl-12",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 497,
+      "output_tokens": 96,
+      "cost_usd": 0.0003524,
+      "status": "rejected",
+      "elapsed_s": 4.395,
+      "case": "youtube-dl-13",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 816,
+      "output_tokens": 73,
+      "cost_usd": 0.0004432,
+      "status": "rejected",
+      "elapsed_s": 3.181,
+      "case": "youtube-dl-15",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 536,
+      "output_tokens": 55,
+      "cost_usd": 0.0003024,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "dfxp_data = dfxp_data.replace(ns, k)",
+          "new": "dfxp_data = dfxp_data.replace(ns.encode('utf-8'), k.encode('utf-8'))"
+        }
+      ],
+      "elapsed_s": 5.197,
+      "case": "youtube-dl-16",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 493,
+      "output_tokens": 35,
+      "cost_usd": 0.0002532,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "assert isinstance(param, bool)",
+          "new": "assert isinstance(param, (bool, type(None)))"
+        }
+      ],
+      "elapsed_s": 5.856,
+      "case": "youtube-dl-17",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 520,
+      "output_tokens": 95,
+      "cost_usd": 0.00036,
+      "status": "invalid",
+      "elapsed_s": 4.18,
+      "case": "youtube-dl-18",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 550,
+      "output_tokens": 35,
+      "cost_usd": 0.000276,
+      "status": "invalid",
+      "elapsed_s": 3.912,
+      "case": "youtube-dl-19",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 496,
+      "output_tokens": 162,
+      "cost_usd": 0.0004576,
+      "status": "rejected",
+      "elapsed_s": 2.927,
+      "case": "youtube-dl-20",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 507,
+      "output_tokens": 359,
+      "cost_usd": 0.0007772,
+      "status": "rejected",
+      "elapsed_s": 4.421,
+      "case": "youtube-dl-21",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 777,
+      "output_tokens": 119,
+      "cost_usd": 0.0005012,
+      "status": "invalid",
+      "elapsed_s": 3.461,
+      "case": "youtube-dl-22",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 605,
+      "output_tokens": 227,
+      "cost_usd": 0.0006052,
+      "status": "rejected",
+      "elapsed_s": 4.757,
+      "case": "youtube-dl-23",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 525,
+      "output_tokens": 58,
+      "cost_usd": 0.0003028,
+      "status": "invalid",
+      "elapsed_s": 3.399,
+      "case": "youtube-dl-24",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 542,
+      "output_tokens": 47,
+      "cost_usd": 0.000292,
+      "status": "rejected",
+      "elapsed_s": 2.845,
+      "case": "youtube-dl-25",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 521,
+      "output_tokens": 131,
+      "cost_usd": 0.000418,
+      "status": "rejected",
+      "elapsed_s": 4.02,
+      "case": "youtube-dl-26",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 504,
+      "output_tokens": 188,
+      "cost_usd": 0.0005024,
+      "status": "rejected",
+      "elapsed_s": 3.855,
+      "case": "youtube-dl-27",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 608,
+      "output_tokens": 73,
+      "cost_usd": 0.00036,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    return compat_chr(int(numstr, base))",
+          "new": "    codepoint = int(numstr, base)\n    if codepoint > 0x10FFFF:\n        return '&' + m.group(1) + ';'\n    return compat_chr(codepoint)"
+        }
+      ],
+      "elapsed_s": 5.261,
+      "case": "youtube-dl-28",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 488,
+      "output_tokens": 245,
+      "cost_usd": 0.0005872,
+      "status": "rejected",
+      "elapsed_s": 5.186,
+      "case": "youtube-dl-29",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 583,
+      "output_tokens": 88,
+      "cost_usd": 0.000374,
+      "status": "invalid",
+      "elapsed_s": 4.401,
+      "case": "youtube-dl-30",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 483,
+      "output_tokens": 140,
+      "cost_usd": 0.0004172,
+      "status": "rejected",
+      "elapsed_s": 3.974,
+      "case": "youtube-dl-31",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 594,
+      "output_tokens": 96,
+      "cost_usd": 0.0003912,
+      "status": "rejected",
+      "elapsed_s": 3.203,
+      "case": "youtube-dl-32",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 609,
+      "output_tokens": 45,
+      "cost_usd": 0.0003156,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "datetime.datetime.strptime(date_str, date_format) - timezone",
+          "new": "datetime.datetime.strptime(date_str[:len(date_format)], date_format) - timezone"
+        }
+      ],
+      "elapsed_s": 3.983,
+      "case": "youtube-dl-33",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 566,
+      "output_tokens": 59,
+      "cost_usd": 0.0003208,
+      "status": "rejected",
+      "elapsed_s": 3.689,
+      "case": "youtube-dl-34",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 505,
+      "output_tokens": 305,
+      "cost_usd": 0.00069,
+      "status": "rejected",
+      "elapsed_s": 5.039,
+      "case": "youtube-dl-35",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 584,
+      "output_tokens": 57,
+      "cost_usd": 0.0003248,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "lambda m: m.group(0).decode('unicode-escape'), s)",
+          "new": "lambda m: m.group(0).encode('utf-8').decode('unicode-escape'), s)"
+        }
+      ],
+      "elapsed_s": 4.579,
+      "case": "youtube-dl-37",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 548,
+      "output_tokens": 190,
+      "cost_usd": 0.0005232,
+      "status": "invalid",
+      "elapsed_s": 4.284,
+      "case": "tqdm-3",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 539,
+      "output_tokens": 88,
+      "cost_usd": 0.0003564,
+      "status": "invalid",
+      "elapsed_s": 4.305,
+      "case": "tqdm-5",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 525,
+      "output_tokens": 58,
+      "cost_usd": 0.0003028,
+      "status": "invalid",
+      "elapsed_s": 3.046,
+      "case": "tqdm-6",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 549,
+      "output_tokens": 52,
+      "cost_usd": 0.0003028,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_main.py",
+          "old": "tqdm_args[o] = cast(v, opt_types[o])",
+          "new": "tqdm_args[o] = cast(v, opt_types.get(o, str))"
+        }
+      ],
+      "elapsed_s": 3.872,
+      "case": "tqdm-7",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 581,
+      "output_tokens": 49,
+      "cost_usd": 0.0003108,
+      "status": "invalid",
+      "elapsed_s": 3.794,
+      "case": "tqdm-8",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 675,
+      "output_tokens": 209,
+      "cost_usd": 0.0006044,
+      "status": "invalid",
+      "elapsed_s": 4.958,
+      "case": "tqdm-9",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 647,
+      "output_tokens": 49,
+      "cost_usd": 0.0003372,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "pysnooper/pysnooper.py",
+          "old": "with open(output_path, 'a') as output_file:",
+          "new": "with open(self.output_path, 'a') as output_file:"
+        }
+      ],
+      "elapsed_s": 4.029,
+      "case": "PySnooper-3",
+      "condition": "S3",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 379,
+      "output_tokens": 67,
+      "cost_usd": 0.0002588,
+      "status": "rejected",
+      "elapsed_s": 2.13,
+      "case": "youtube-dl-1",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 417,
+      "output_tokens": 51,
+      "cost_usd": 0.0002484,
+      "status": "invalid",
+      "elapsed_s": 3.604,
+      "case": "youtube-dl-2",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 398,
+      "output_tokens": 56,
+      "cost_usd": 0.0002488,
+      "status": "rejected",
+      "elapsed_s": 5.009,
+      "case": "youtube-dl-3",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 665,
+      "output_tokens": 192,
+      "cost_usd": 0.0005732,
+      "status": "invalid",
+      "elapsed_s": 3.968,
+      "case": "youtube-dl-4",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 425,
+      "output_tokens": 38,
+      "cost_usd": 0.0002308,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return calendar.timegm(timetuple.timetuple())",
+          "new": "return calendar.timegm(timetuple)"
+        }
+      ],
+      "elapsed_s": 3.428,
+      "case": "youtube-dl-5",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 386,
+      "output_tokens": 49,
+      "cost_usd": 0.0002328,
+      "status": "rejected",
+      "elapsed_s": 3.213,
+      "case": "youtube-dl-6",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 458,
+      "output_tokens": 166,
+      "cost_usd": 0.0004488,
+      "status": "rejected",
+      "elapsed_s": 4.621,
+      "case": "youtube-dl-7",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 544,
+      "output_tokens": 38,
+      "cost_usd": 0.0002784,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/YoutubeDL.py",
+          "old": "elif selector.type == GROUP:",
+          "new": "elif selector is not None and selector.type == GROUP:"
+        }
+      ],
+      "elapsed_s": 3.958,
+      "case": "youtube-dl-8",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 438,
+      "output_tokens": 62,
+      "cost_usd": 0.0002744,
+      "status": "invalid",
+      "elapsed_s": 5.063,
+      "case": "youtube-dl-9",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 451,
+      "output_tokens": 132,
+      "cost_usd": 0.0003916,
+      "status": "rejected",
+      "elapsed_s": 4.807,
+      "case": "youtube-dl-10",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 439,
+      "output_tokens": 52,
+      "cost_usd": 0.0002588,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "int_str = re.sub(r'[,\\.\\+]', '', int_str)",
+          "new": "int_str = re.sub(r'[,\\.\\+]', '', str(int_str))"
+        }
+      ],
+      "elapsed_s": 3.488,
+      "case": "youtube-dl-11",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 439,
+      "output_tokens": 66,
+      "cost_usd": 0.0002812,
+      "status": "invalid",
+      "elapsed_s": 4.136,
+      "case": "youtube-dl-12",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 389,
+      "output_tokens": 78,
+      "cost_usd": 0.0002804,
+      "status": "rejected",
+      "elapsed_s": 4.013,
+      "case": "youtube-dl-13",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 708,
+      "output_tokens": 59,
+      "cost_usd": 0.0003776,
+      "status": "rejected",
+      "elapsed_s": 4.081,
+      "case": "youtube-dl-15",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 428,
+      "output_tokens": 47,
+      "cost_usd": 0.0002464,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "dfxp_data = dfxp_data.replace(ns, k)",
+          "new": "dfxp_data = dfxp_data.replace(ns.encode(), k.encode())"
+        }
+      ],
+      "elapsed_s": 4.111,
+      "case": "youtube-dl-16",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 385,
+      "output_tokens": 35,
+      "cost_usd": 0.00021,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "assert isinstance(param, bool)",
+          "new": "assert isinstance(param, (bool, type(None)))"
+        }
+      ],
+      "elapsed_s": 4.235,
+      "case": "youtube-dl-17",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 412,
+      "output_tokens": 96,
+      "cost_usd": 0.0003184,
+      "status": "invalid",
+      "elapsed_s": 4.574,
+      "case": "youtube-dl-18",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 442,
+      "output_tokens": 34,
+      "cost_usd": 0.0002312,
+      "status": "invalid",
+      "elapsed_s": 3.597,
+      "case": "youtube-dl-19",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 388,
+      "output_tokens": 205,
+      "cost_usd": 0.0004832,
+      "status": "rejected",
+      "elapsed_s": 5.493,
+      "case": "youtube-dl-20",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 399,
+      "output_tokens": 116,
+      "cost_usd": 0.0003452,
+      "status": "rejected",
+      "elapsed_s": 4.621,
+      "case": "youtube-dl-21",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 669,
+      "output_tokens": 73,
+      "cost_usd": 0.0003844,
+      "status": "invalid",
+      "elapsed_s": 4.132,
+      "case": "youtube-dl-22",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 497,
+      "output_tokens": 35,
+      "cost_usd": 0.0002548,
+      "status": "rejected",
+      "elapsed_s": 4.121,
+      "case": "youtube-dl-23",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 417,
+      "output_tokens": 97,
+      "cost_usd": 0.000322,
+      "status": "invalid",
+      "elapsed_s": 3.77,
+      "case": "youtube-dl-24",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 434,
+      "output_tokens": 226,
+      "cost_usd": 0.0005352,
+      "status": "rejected",
+      "elapsed_s": 5.306,
+      "case": "youtube-dl-25",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 413,
+      "output_tokens": 98,
+      "cost_usd": 0.000322,
+      "status": "rejected",
+      "elapsed_s": 3.729,
+      "case": "youtube-dl-26",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 396,
+      "output_tokens": 131,
+      "cost_usd": 0.000368,
+      "status": "rejected",
+      "elapsed_s": 5.143,
+      "case": "youtube-dl-27",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 500,
+      "output_tokens": 65,
+      "cost_usd": 0.000304,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return compat_chr(int(numstr, base))",
+          "new": "num = int(numstr, base)\n    if num > 0x10FFFF:\n        return '&' + numstr + ';'\n    return compat_chr(num)"
+        }
+      ],
+      "elapsed_s": 3.475,
+      "case": "youtube-dl-28",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 380,
+      "output_tokens": 24,
+      "cost_usd": 0.0001904,
+      "status": "rejected",
+      "elapsed_s": 2.629,
+      "case": "youtube-dl-29",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 475,
+      "output_tokens": 103,
+      "cost_usd": 0.0003548,
+      "status": "invalid",
+      "elapsed_s": 4.162,
+      "case": "youtube-dl-30",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 375,
+      "output_tokens": 210,
+      "cost_usd": 0.000486,
+      "status": "rejected",
+      "elapsed_s": 4.574,
+      "case": "youtube-dl-31",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 486,
+      "output_tokens": 104,
+      "cost_usd": 0.0003608,
+      "status": "rejected",
+      "elapsed_s": 4.782,
+      "case": "youtube-dl-32",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 501,
+      "output_tokens": 67,
+      "cost_usd": 0.0003076,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    dt = datetime.datetime.strptime(date_str, date_format) - timezone",
+          "new": "    dt = datetime.datetime.strptime(date_str.split('.')[0] + 'Z', '%Y-%m-%dT%H:%M:%S%z') - timezone"
+        }
+      ],
+      "elapsed_s": 5.16,
+      "case": "youtube-dl-33",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 458,
+      "output_tokens": 56,
+      "cost_usd": 0.0002728,
+      "status": "rejected",
+      "elapsed_s": 3.896,
+      "case": "youtube-dl-34",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 397,
+      "output_tokens": 141,
+      "cost_usd": 0.0003844,
+      "status": "rejected",
+      "elapsed_s": 3.877,
+      "case": "youtube-dl-35",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 476,
+      "output_tokens": 105,
+      "cost_usd": 0.0003584,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return re.sub(\n        r'\\\\U[0-9a-fA-F]{8}',\n        lambda m: m.group(0).decode('unicode-escape'), s)",
+          "new": "return re.sub(\n        r'\\\\U[0-9a-fA-F]{8}',\n        lambda m: m.group(0).encode('utf-8').decode('unicode-escape'), s)"
+        }
+      ],
+      "elapsed_s": 4.133,
+      "case": "youtube-dl-37",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 440,
+      "output_tokens": 196,
+      "cost_usd": 0.0004896,
+      "status": "invalid",
+      "elapsed_s": 5.02,
+      "case": "tqdm-3",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 431,
+      "output_tokens": 53,
+      "cost_usd": 0.0002572,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_tqdm.py",
+          "old": "return self.total if self.iterable is None else \\",
+          "new": "return getattr(self, 'total', 0) if self.iterable is None else \\"
+        }
+      ],
+      "elapsed_s": 4.073,
+      "case": "tqdm-5",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 417,
+      "output_tokens": 63,
+      "cost_usd": 0.0002676,
+      "status": "invalid",
+      "elapsed_s": 3.505,
+      "case": "tqdm-6",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 441,
+      "output_tokens": 50,
+      "cost_usd": 0.0002564,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_main.py",
+          "old": "        tqdm_args[o] = cast(v, opt_types[o])",
+          "new": "        tqdm_args[o] = cast(v, opt_types.get(o, str))"
+        }
+      ],
+      "elapsed_s": 3.533,
+      "case": "tqdm-7",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 473,
+      "output_tokens": 271,
+      "cost_usd": 0.0006228,
+      "status": "invalid",
+      "elapsed_s": 4.904,
+      "case": "tqdm-8",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 567,
+      "output_tokens": 156,
+      "cost_usd": 0.0004764,
+      "status": "invalid",
+      "elapsed_s": 4.613,
+      "case": "tqdm-9",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 539,
+      "output_tokens": 51,
+      "cost_usd": 0.0002972,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "pysnooper/pysnooper.py",
+          "old": "    with open(output_path, 'a') as output_file:",
+          "new": "    with open(self.output_path, 'a') as output_file:"
+        }
+      ],
+      "elapsed_s": 3.986,
+      "case": "PySnooper-3",
+      "condition": "S3-without-read_file",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 425,
+      "output_tokens": 90,
+      "cost_usd": 0.000314,
+      "status": "rejected",
+      "elapsed_s": 3.149,
+      "case": "youtube-dl-1",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 463,
+      "output_tokens": 50,
+      "cost_usd": 0.0002652,
+      "status": "invalid",
+      "elapsed_s": 3.925,
+      "case": "youtube-dl-2",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 444,
+      "output_tokens": 54,
+      "cost_usd": 0.000264,
+      "status": "rejected",
+      "elapsed_s": 1.814,
+      "case": "youtube-dl-3",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 711,
+      "output_tokens": 87,
+      "cost_usd": 0.0004236,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/jsinterp.py",
+          "old": "raise ExtractorError('Unsupported JS expression %r' % expr)",
+          "new": "# Support calling variables as functions if they are callable\n        if fname in local_vars and callable(local_vars[fname]):\n            return local_vars[fname](argvals), False\n        raise ExtractorError('Unsupported JS expression %r' % expr)"
+        }
+      ],
+      "elapsed_s": 6.904,
+      "case": "youtube-dl-4",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 471,
+      "output_tokens": 38,
+      "cost_usd": 0.0002492,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return calendar.timegm(timetuple.timetuple())",
+          "new": "return calendar.timegm(timetuple)"
+        }
+      ],
+      "elapsed_s": 4.325,
+      "case": "youtube-dl-5",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 432,
+      "output_tokens": 433,
+      "cost_usd": 0.0008656,
+      "status": "rejected",
+      "elapsed_s": 5.992,
+      "case": "youtube-dl-6",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 504,
+      "output_tokens": 55,
+      "cost_usd": 0.0002896,
+      "status": "rejected",
+      "elapsed_s": 4.945,
+      "case": "youtube-dl-7",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 590,
+      "output_tokens": 37,
+      "cost_usd": 0.0002952,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/YoutubeDL.py",
+          "old": "    elif selector.type == GROUP:",
+          "new": "    elif selector and selector.type == GROUP:"
+        }
+      ],
+      "elapsed_s": 3.202,
+      "case": "youtube-dl-8",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 484,
+      "output_tokens": 66,
+      "cost_usd": 0.0002992,
+      "status": "invalid",
+      "elapsed_s": 3.353,
+      "case": "youtube-dl-9",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 497,
+      "output_tokens": 192,
+      "cost_usd": 0.000506,
+      "status": "rejected",
+      "elapsed_s": 3.021,
+      "case": "youtube-dl-10",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 485,
+      "output_tokens": 52,
+      "cost_usd": 0.0002772,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "int_str = re.sub(r'[,\\.\\+]', '', int_str)",
+          "new": "int_str = re.sub(r'[,\\.\\+]', '', str(int_str))"
+        }
+      ],
+      "elapsed_s": 3.38,
+      "case": "youtube-dl-11",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 485,
+      "output_tokens": 64,
+      "cost_usd": 0.0002964,
+      "status": "invalid",
+      "elapsed_s": 4.051,
+      "case": "youtube-dl-12",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 435,
+      "output_tokens": 77,
+      "cost_usd": 0.0002972,
+      "status": "rejected",
+      "elapsed_s": 4.213,
+      "case": "youtube-dl-13",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 754,
+      "output_tokens": 36,
+      "cost_usd": 0.0003592,
+      "status": "rejected",
+      "elapsed_s": 3.747,
+      "case": "youtube-dl-15",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 474,
+      "output_tokens": 47,
+      "cost_usd": 0.0002648,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "dfxp_data = dfxp_data.replace(ns, k)",
+          "new": "dfxp_data = dfxp_data.replace(ns.encode(), k.encode())"
+        }
+      ],
+      "elapsed_s": 4.029,
+      "case": "youtube-dl-16",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 431,
+      "output_tokens": 45,
+      "cost_usd": 0.0002444,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "assert isinstance(param, bool)",
+          "new": "if not isinstance(param, bool):\n        raise ValueError('Parameter must be a boolean')"
+        }
+      ],
+      "elapsed_s": 4.226,
+      "case": "youtube-dl-17",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 458,
+      "output_tokens": 36,
+      "cost_usd": 0.0002408,
+      "status": "invalid",
+      "elapsed_s": 4.381,
+      "case": "youtube-dl-18",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 488,
+      "output_tokens": 38,
+      "cost_usd": 0.000256,
+      "status": "invalid",
+      "elapsed_s": 4.011,
+      "case": "youtube-dl-19",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 434,
+      "output_tokens": 110,
+      "cost_usd": 0.0003496,
+      "status": "rejected",
+      "elapsed_s": 4.502,
+      "case": "youtube-dl-20",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 445,
+      "output_tokens": 379,
+      "cost_usd": 0.0007844,
+      "status": "rejected",
+      "elapsed_s": 6.311,
+      "case": "youtube-dl-21",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 715,
+      "output_tokens": 43,
+      "cost_usd": 0.0003548,
+      "status": "invalid",
+      "elapsed_s": 4.053,
+      "case": "youtube-dl-22",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 543,
+      "output_tokens": 185,
+      "cost_usd": 0.0005132,
+      "status": "rejected",
+      "elapsed_s": 5.009,
+      "case": "youtube-dl-23",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 463,
+      "output_tokens": 46,
+      "cost_usd": 0.0002588,
+      "status": "invalid",
+      "elapsed_s": 4.117,
+      "case": "youtube-dl-24",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 480,
+      "output_tokens": 137,
+      "cost_usd": 0.0004112,
+      "status": "rejected",
+      "elapsed_s": 3.314,
+      "case": "youtube-dl-25",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 459,
+      "output_tokens": 58,
+      "cost_usd": 0.0002764,
+      "status": "rejected",
+      "elapsed_s": 3.11,
+      "case": "youtube-dl-26",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 442,
+      "output_tokens": 330,
+      "cost_usd": 0.0007048,
+      "status": "rejected",
+      "elapsed_s": 5.192,
+      "case": "youtube-dl-27",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 546,
+      "output_tokens": 70,
+      "cost_usd": 0.0003304,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return compat_chr(int(numstr, base))",
+          "new": "codepoint = int(numstr, base)\n    if 0 <= codepoint <= 0x10FFFF:\n        return compat_chr(codepoint)\n    return '&#%s;' % numstr"
+        }
+      ],
+      "elapsed_s": 4.168,
+      "case": "youtube-dl-28",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 426,
+      "output_tokens": 84,
+      "cost_usd": 0.0003048,
+      "status": "rejected",
+      "elapsed_s": 4.239,
+      "case": "youtube-dl-29",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 521,
+      "output_tokens": 46,
+      "cost_usd": 0.000282,
+      "status": "invalid",
+      "elapsed_s": 4.242,
+      "case": "youtube-dl-30",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 421,
+      "output_tokens": 228,
+      "cost_usd": 0.0005332,
+      "status": "rejected",
+      "elapsed_s": 4.037,
+      "case": "youtube-dl-31",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 532,
+      "output_tokens": 215,
+      "cost_usd": 0.0005568,
+      "status": "rejected",
+      "elapsed_s": 5.014,
+      "case": "youtube-dl-32",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 547,
+      "output_tokens": 44,
+      "cost_usd": 0.0002892,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "datetime.datetime.strptime(date_str, date_format) - timezone",
+          "new": "datetime.datetime.strptime(date_str.split('.')[0], date_format) - timezone"
+        }
+      ],
+      "elapsed_s": 3.924,
+      "case": "youtube-dl-33",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 504,
+      "output_tokens": 279,
+      "cost_usd": 0.000648,
+      "status": "rejected",
+      "elapsed_s": 5.659,
+      "case": "youtube-dl-34",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 443,
+      "output_tokens": 206,
+      "cost_usd": 0.0005068,
+      "status": "rejected",
+      "elapsed_s": 4.204,
+      "case": "youtube-dl-35",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 522,
+      "output_tokens": 53,
+      "cost_usd": 0.0002936,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "lambda m: m.group(0).decode('unicode-escape'), s)",
+          "new": "lambda m: m.group(0).encode().decode('unicode-escape'), s)"
+        }
+      ],
+      "elapsed_s": 2.858,
+      "case": "youtube-dl-37",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 486,
+      "output_tokens": 50,
+      "cost_usd": 0.0002744,
+      "status": "invalid",
+      "elapsed_s": 4.648,
+      "case": "tqdm-3",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 477,
+      "output_tokens": 88,
+      "cost_usd": 0.0003316,
+      "status": "invalid",
+      "elapsed_s": 3.182,
+      "case": "tqdm-5",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 463,
+      "output_tokens": 270,
+      "cost_usd": 0.0006172,
+      "status": "invalid",
+      "elapsed_s": 4.885,
+      "case": "tqdm-6",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 487,
+      "output_tokens": 52,
+      "cost_usd": 0.000278,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_main.py",
+          "old": "tqdm_args[o] = cast(v, opt_types[o])",
+          "new": "tqdm_args[o] = cast(v, opt_types.get(o, str))"
+        }
+      ],
+      "elapsed_s": 4.153,
+      "case": "tqdm-7",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 519,
+      "output_tokens": 250,
+      "cost_usd": 0.0006076,
+      "status": "invalid",
+      "elapsed_s": 4.526,
+      "case": "tqdm-8",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 613,
+      "output_tokens": 67,
+      "cost_usd": 0.0003524,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_tqdm.py",
+          "old": "def __len__(self):\n        return len(self.iterable)",
+          "new": "def __len__(self):\n        if self.iterable is None:\n            return 0\n        return len(self.iterable)"
+        }
+      ],
+      "elapsed_s": 3.919,
+      "case": "tqdm-9",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 585,
+      "output_tokens": 124,
+      "cost_usd": 0.0004324,
+      "status": "invalid",
+      "elapsed_s": 3.14,
+      "case": "PySnooper-3",
+      "condition": "S3-without-search",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 389,
+      "output_tokens": 35,
+      "cost_usd": 0.0002116,
+      "status": "rejected",
+      "elapsed_s": 1.439,
+      "case": "youtube-dl-1",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 427,
+      "output_tokens": 62,
+      "cost_usd": 0.00027,
+      "status": "invalid",
+      "elapsed_s": 4.636,
+      "case": "youtube-dl-2",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 408,
+      "output_tokens": 55,
+      "cost_usd": 0.0002512,
+      "status": "rejected",
+      "elapsed_s": 2.326,
+      "case": "youtube-dl-3",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 675,
+      "output_tokens": 56,
+      "cost_usd": 0.0003596,
+      "status": "invalid",
+      "elapsed_s": 4.414,
+      "case": "youtube-dl-4",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 435,
+      "output_tokens": 38,
+      "cost_usd": 0.0002348,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return calendar.timegm(timetuple.timetuple())",
+          "new": "return calendar.timegm(timetuple)"
+        }
+      ],
+      "elapsed_s": 4.123,
+      "case": "youtube-dl-5",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 396,
+      "output_tokens": 65,
+      "cost_usd": 0.0002624,
+      "status": "rejected",
+      "elapsed_s": 4.132,
+      "case": "youtube-dl-6",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 468,
+      "output_tokens": 63,
+      "cost_usd": 0.000288,
+      "status": "rejected",
+      "elapsed_s": 3.164,
+      "case": "youtube-dl-7",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 554,
+      "output_tokens": 35,
+      "cost_usd": 0.0002776,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/YoutubeDL.py",
+          "old": "elif selector.type == GROUP:",
+          "new": "elif selector and selector.type == GROUP:"
+        }
+      ],
+      "elapsed_s": 3.953,
+      "case": "youtube-dl-8",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 448,
+      "output_tokens": 76,
+      "cost_usd": 0.0003008,
+      "status": "invalid",
+      "elapsed_s": 4.382,
+      "case": "youtube-dl-9",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 461,
+      "output_tokens": 134,
+      "cost_usd": 0.0003988,
+      "status": "rejected",
+      "elapsed_s": 5.345,
+      "case": "youtube-dl-10",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 449,
+      "output_tokens": 52,
+      "cost_usd": 0.0002628,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "int_str = re.sub(r'[,\\.\\+]', '', int_str)",
+          "new": "int_str = re.sub(r'[,\\.\\+]', '', str(int_str))"
+        }
+      ],
+      "elapsed_s": 4.188,
+      "case": "youtube-dl-11",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 449,
+      "output_tokens": 80,
+      "cost_usd": 0.0003076,
+      "status": "invalid",
+      "elapsed_s": 4.356,
+      "case": "youtube-dl-12",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 399,
+      "output_tokens": 86,
+      "cost_usd": 0.0002972,
+      "status": "rejected",
+      "elapsed_s": 4.295,
+      "case": "youtube-dl-13",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 718,
+      "output_tokens": 87,
+      "cost_usd": 0.0004264,
+      "status": "rejected",
+      "elapsed_s": 3.621,
+      "case": "youtube-dl-15",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 438,
+      "output_tokens": 55,
+      "cost_usd": 0.0002632,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "dfxp_data = dfxp_data.replace(ns, k)",
+          "new": "dfxp_data = dfxp_data.replace(ns.encode('utf-8'), k.encode('utf-8'))"
+        }
+      ],
+      "elapsed_s": 4.615,
+      "case": "youtube-dl-16",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 395,
+      "output_tokens": 60,
+      "cost_usd": 0.000254,
+      "status": "invalid",
+      "elapsed_s": 4.091,
+      "case": "youtube-dl-17",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 422,
+      "output_tokens": 42,
+      "cost_usd": 0.000236,
+      "status": "invalid",
+      "elapsed_s": 3.702,
+      "case": "youtube-dl-18",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 452,
+      "output_tokens": 102,
+      "cost_usd": 0.000344,
+      "status": "invalid",
+      "elapsed_s": 3.909,
+      "case": "youtube-dl-19",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 398,
+      "output_tokens": 192,
+      "cost_usd": 0.0004664,
+      "status": "rejected",
+      "elapsed_s": 4.646,
+      "case": "youtube-dl-20",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 409,
+      "output_tokens": 280,
+      "cost_usd": 0.0006116,
+      "status": "rejected",
+      "elapsed_s": 5.387,
+      "case": "youtube-dl-21",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 679,
+      "output_tokens": 52,
+      "cost_usd": 0.0003548,
+      "status": "invalid",
+      "elapsed_s": 4.399,
+      "case": "youtube-dl-22",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 507,
+      "output_tokens": 136,
+      "cost_usd": 0.0004204,
+      "status": "rejected",
+      "elapsed_s": 4.604,
+      "case": "youtube-dl-23",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 427,
+      "output_tokens": 61,
+      "cost_usd": 0.0002684,
+      "status": "rejected",
+      "elapsed_s": 3.245,
+      "case": "youtube-dl-24",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 444,
+      "output_tokens": 40,
+      "cost_usd": 0.0002416,
+      "status": "rejected",
+      "elapsed_s": 3.136,
+      "case": "youtube-dl-25",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 423,
+      "output_tokens": 59,
+      "cost_usd": 0.0002636,
+      "status": "rejected",
+      "elapsed_s": 4.002,
+      "case": "youtube-dl-26",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 406,
+      "output_tokens": 303,
+      "cost_usd": 0.0006472,
+      "status": "rejected",
+      "elapsed_s": 4.856,
+      "case": "youtube-dl-27",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 510,
+      "output_tokens": 70,
+      "cost_usd": 0.000316,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "    return compat_chr(int(numstr, base))",
+          "new": "    codepoint = int(numstr, base)\n    if 0 <= codepoint <= 0x10FFFF:\n        return compat_chr(codepoint)\n    else:\n        return None"
+        }
+      ],
+      "elapsed_s": 4.427,
+      "case": "youtube-dl-28",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 390,
+      "output_tokens": 24,
+      "cost_usd": 0.0001944,
+      "status": "rejected",
+      "elapsed_s": 3.959,
+      "case": "youtube-dl-29",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 485,
+      "output_tokens": 40,
+      "cost_usd": 0.000258,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/YoutubeDL.py",
+          "old": "    for format in f(formats):",
+          "new": "    for format in f(formats) or []:"
+        }
+      ],
+      "elapsed_s": 5.187,
+      "case": "youtube-dl-30",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 385,
+      "output_tokens": 211,
+      "cost_usd": 0.0004916,
+      "status": "rejected",
+      "elapsed_s": 3.996,
+      "case": "youtube-dl-31",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 496,
+      "output_tokens": 245,
+      "cost_usd": 0.0005904,
+      "status": "rejected",
+      "elapsed_s": 5.036,
+      "case": "youtube-dl-32",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 511,
+      "output_tokens": 55,
+      "cost_usd": 0.0002924,
+      "status": "invalid",
+      "elapsed_s": 4.313,
+      "case": "youtube-dl-33",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 468,
+      "output_tokens": 136,
+      "cost_usd": 0.0004048,
+      "status": "rejected",
+      "elapsed_s": 3.538,
+      "case": "youtube-dl-34",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 407,
+      "output_tokens": 386,
+      "cost_usd": 0.0007804,
+      "status": "rejected",
+      "elapsed_s": 4.91,
+      "case": "youtube-dl-35",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 486,
+      "output_tokens": 53,
+      "cost_usd": 0.0002792,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "lambda m: m.group(0).decode('unicode-escape')",
+          "new": "lambda m: m.group(0).encode('utf-8').decode('unicode-escape')"
+        }
+      ],
+      "elapsed_s": 3.219,
+      "case": "youtube-dl-37",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 450,
+      "output_tokens": 67,
+      "cost_usd": 0.0002872,
+      "status": "rejected",
+      "elapsed_s": 4.367,
+      "case": "tqdm-3",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 441,
+      "output_tokens": 86,
+      "cost_usd": 0.000314,
+      "status": "invalid",
+      "elapsed_s": 4.007,
+      "case": "tqdm-5",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 427,
+      "output_tokens": 40,
+      "cost_usd": 0.0002348,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_tqdm.py",
+          "old": "else self.total)",
+          "new": "else self.total if hasattr(self, 'total') else None)"
+        }
+      ],
+      "elapsed_s": 3.256,
+      "case": "tqdm-6",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 451,
+      "output_tokens": 56,
+      "cost_usd": 0.00027,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_main.py",
+          "old": "tqdm_args[o] = cast(v, opt_types[o])",
+          "new": "tqdm_args[o] = cast(v, opt_types[o]) if o in opt_types else v"
+        }
+      ],
+      "elapsed_s": 3.481,
+      "case": "tqdm-7",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 483,
+      "output_tokens": 111,
+      "cost_usd": 0.0003708,
+      "status": "invalid",
+      "elapsed_s": 4.622,
+      "case": "tqdm-8",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 577,
+      "output_tokens": 59,
+      "cost_usd": 0.0003252,
+      "status": "invalid",
+      "elapsed_s": 4.131,
+      "case": "tqdm-9",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 549,
+      "output_tokens": 50,
+      "cost_usd": 0.0002996,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "pysnooper/pysnooper.py",
+          "old": "with open(output_path, 'a') as output_file:",
+          "new": "with open(self._output_path, 'a') as output_file:"
+        }
+      ],
+      "elapsed_s": 4.034,
+      "case": "PySnooper-3",
+      "condition": "S3-without-run_tests",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 440,
+      "output_tokens": 50,
+      "cost_usd": 0.000256,
+      "status": "rejected",
+      "elapsed_s": 3.299,
+      "case": "youtube-dl-1",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 478,
+      "output_tokens": 234,
+      "cost_usd": 0.0005656,
+      "status": "rejected",
+      "elapsed_s": 3.17,
+      "case": "youtube-dl-2",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 459,
+      "output_tokens": 195,
+      "cost_usd": 0.0004956,
+      "status": "rejected",
+      "elapsed_s": 2.036,
+      "case": "youtube-dl-3",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 726,
+      "output_tokens": 172,
+      "cost_usd": 0.0005656,
+      "status": "invalid",
+      "elapsed_s": 4.995,
+      "case": "youtube-dl-4",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 486,
+      "output_tokens": 38,
+      "cost_usd": 0.0002552,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "return calendar.timegm(timetuple.timetuple())",
+          "new": "return calendar.timegm(timetuple)"
+        }
+      ],
+      "elapsed_s": 3.243,
+      "case": "youtube-dl-5",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 447,
+      "output_tokens": 67,
+      "cost_usd": 0.000286,
+      "status": "rejected",
+      "elapsed_s": 3.314,
+      "case": "youtube-dl-6",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 519,
+      "output_tokens": 55,
+      "cost_usd": 0.0002956,
+      "status": "rejected",
+      "elapsed_s": 4.122,
+      "case": "youtube-dl-7",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 605,
+      "output_tokens": 40,
+      "cost_usd": 0.000306,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/YoutubeDL.py",
+          "old": "    elif selector.type == GROUP:",
+          "new": "    elif selector is not None and selector.type == GROUP:"
+        }
+      ],
+      "elapsed_s": 3.553,
+      "case": "youtube-dl-8",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 499,
+      "output_tokens": 63,
+      "cost_usd": 0.0003004,
+      "status": "invalid",
+      "elapsed_s": 4.398,
+      "case": "youtube-dl-9",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 512,
+      "output_tokens": 152,
+      "cost_usd": 0.000448,
+      "status": "rejected",
+      "elapsed_s": 4.917,
+      "case": "youtube-dl-10",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 500,
+      "output_tokens": 131,
+      "cost_usd": 0.0004096,
+      "status": "invalid",
+      "elapsed_s": 4.743,
+      "case": "youtube-dl-11",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 500,
+      "output_tokens": 62,
+      "cost_usd": 0.0002992,
+      "status": "invalid",
+      "elapsed_s": 4.224,
+      "case": "youtube-dl-12",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 450,
+      "output_tokens": 76,
+      "cost_usd": 0.0003016,
+      "status": "rejected",
+      "elapsed_s": 4.263,
+      "case": "youtube-dl-13",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 769,
+      "output_tokens": 519,
+      "cost_usd": 0.001138,
+      "status": "rejected",
+      "elapsed_s": 5.975,
+      "case": "youtube-dl-15",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 489,
+      "output_tokens": 47,
+      "cost_usd": 0.0002708,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "dfxp_data = dfxp_data.replace(ns, k)",
+          "new": "dfxp_data = dfxp_data.replace(ns.encode(), k.encode())"
+        }
+      ],
+      "elapsed_s": 3.941,
+      "case": "youtube-dl-16",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 446,
+      "output_tokens": 35,
+      "cost_usd": 0.0002344,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "youtube_dl/utils.py",
+          "old": "assert isinstance(param, bool)",
+          "new": "assert isinstance(param, (bool, type(None)))"
+        }
+      ],
+      "elapsed_s": 4.072,
+      "case": "youtube-dl-17",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 473,
+      "output_tokens": 101,
+      "cost_usd": 0.0003508,
+      "status": "invalid",
+      "elapsed_s": 4.316,
+      "case": "youtube-dl-18",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 503,
+      "output_tokens": 35,
+      "cost_usd": 0.0002572,
+      "status": "invalid",
+      "elapsed_s": 2.733,
+      "case": "youtube-dl-19",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 449,
+      "output_tokens": 101,
+      "cost_usd": 0.0003412,
+      "status": "rejected",
+      "elapsed_s": 3.354,
+      "case": "youtube-dl-20",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 460,
+      "output_tokens": 190,
+      "cost_usd": 0.000488,
+      "status": "rejected",
+      "elapsed_s": 4.348,
+      "case": "youtube-dl-21",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 730,
+      "output_tokens": 121,
+      "cost_usd": 0.0004856,
+      "status": "invalid",
+      "elapsed_s": 20.384,
+      "case": "youtube-dl-22",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 558,
+      "output_tokens": 138,
+      "cost_usd": 0.000444,
+      "status": "rejected",
+      "elapsed_s": 4.71,
+      "case": "youtube-dl-23",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 478,
+      "output_tokens": 45,
+      "cost_usd": 0.0002632,
+      "status": "invalid",
+      "elapsed_s": 3.969,
+      "case": "youtube-dl-24",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 495,
+      "output_tokens": 278,
+      "cost_usd": 0.0006428,
+      "status": "rejected",
+      "elapsed_s": 4.7,
+      "case": "youtube-dl-25",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 474,
+      "output_tokens": 163,
+      "cost_usd": 0.0004504,
+      "status": "rejected",
+      "elapsed_s": 3.498,
+      "case": "youtube-dl-26",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 457,
+      "output_tokens": 332,
+      "cost_usd": 0.000714,
+      "status": "rejected",
+      "elapsed_s": 5.272,
+      "case": "youtube-dl-27",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 561,
+      "output_tokens": 59,
+      "cost_usd": 0.0003188,
+      "status": "invalid",
+      "elapsed_s": 2.452,
+      "case": "youtube-dl-28",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 441,
+      "output_tokens": 209,
+      "cost_usd": 0.0005108,
+      "status": "rejected",
+      "elapsed_s": 3.317,
+      "case": "youtube-dl-29",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 536,
+      "output_tokens": 76,
+      "cost_usd": 0.000336,
+      "status": "invalid",
+      "elapsed_s": 1.761,
+      "case": "youtube-dl-30",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 436,
+      "output_tokens": 216,
+      "cost_usd": 0.00052,
+      "status": "rejected",
+      "elapsed_s": 3.053,
+      "case": "youtube-dl-31",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 547,
+      "output_tokens": 154,
+      "cost_usd": 0.0004652,
+      "status": "rejected",
+      "elapsed_s": 2.746,
+      "case": "youtube-dl-32",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 562,
+      "output_tokens": 102,
+      "cost_usd": 0.000388,
+      "status": "invalid",
+      "elapsed_s": 3.289,
+      "case": "youtube-dl-33",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 519,
+      "output_tokens": 101,
+      "cost_usd": 0.0003692,
+      "status": "rejected",
+      "elapsed_s": 2.517,
+      "case": "youtube-dl-34",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 458,
+      "output_tokens": 171,
+      "cost_usd": 0.0004568,
+      "status": "rejected",
+      "elapsed_s": 3.296,
+      "case": "youtube-dl-35",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 537,
+      "output_tokens": 107,
+      "cost_usd": 0.000386,
+      "status": "invalid",
+      "elapsed_s": 3.253,
+      "case": "youtube-dl-37",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 501,
+      "output_tokens": 63,
+      "cost_usd": 0.0003012,
+      "status": "invalid",
+      "elapsed_s": 2.927,
+      "case": "tqdm-3",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 492,
+      "output_tokens": 53,
+      "cost_usd": 0.0002816,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_tqdm.py",
+          "old": "return self.total if self.iterable is None else \\",
+          "new": "return self.total if hasattr(self, 'total') and self.iterable is None else \\"
+        }
+      ],
+      "elapsed_s": 2.825,
+      "case": "tqdm-5",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 478,
+      "output_tokens": 82,
+      "cost_usd": 0.0003224,
+      "status": "invalid",
+      "elapsed_s": 2.97,
+      "case": "tqdm-6",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": false,
+      "steps": 1,
+      "input_tokens": 502,
+      "output_tokens": 53,
+      "cost_usd": 0.0002856,
+      "status": "applicable",
+      "edits": [
+        {
+          "path": "tqdm/_main.py",
+          "old": "tqdm_args[o] = cast(v, opt_types[o])",
+          "new": "tqdm_args[o] = cast(v, opt_types.get(o, type(v)))"
+        }
+      ],
+      "elapsed_s": 3.039,
+      "case": "tqdm-7",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 534,
+      "output_tokens": 1200,
+      "cost_usd": 0.0021336,
+      "status": "invalid",
+      "elapsed_s": 9.797,
+      "case": "tqdm-8",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 628,
+      "output_tokens": 388,
+      "cost_usd": 0.000872,
+      "status": "invalid",
+      "elapsed_s": 6.416,
+      "case": "tqdm-9",
+      "condition": "S3-without-pdb",
+      "tools": []
+    },
+    {
+      "blocked_previews": 0,
+      "off_context": null,
+      "steps": 1,
+      "input_tokens": 600,
+      "output_tokens": 92,
+      "cost_usd": 0.0003872,
+      "status": "invalid",
+      "elapsed_s": 4.292,
+      "case": "PySnooper-3",
+      "condition": "S3-without-pdb",
+      "tools": []
+    }
+  ],
+  "previews": [],
+  "usage": {
+    "requests": 505,
+    "input_tokens": 261189,
+    "output_tokens": 56852,
+    "estimated_usd": 0.1954388,
+    "reserved_usd": 0.0,
+    "limit_usd": 1.0,
+    "rates_per_million": [
+      0.4,
+      1.6
+    ]
+  }
+}
