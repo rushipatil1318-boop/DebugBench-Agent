@@ -1,0 +1,44 @@
+name: Record the failing C inputs in GDB
+on:
+  workflow_dispatch:
+  push:
+    branches: [benchmarks/c-debugger]
+    paths: [.github/workflows/gdb.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the compiler and debugger
+        run: |
+          if ! command -v gdb; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends gdb
+          fi
+          gcc --version
+          gdb --version
+      - name: Reproduce mismatches and capture the stack and local variables
+        run: |
+          python3 extensions/c/run.py --gdb --out runs/c-live.json
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          rows = json.loads(Path("runs/c-live.json").read_text())
+          tests = [t for row in rows for t in row["tests"]]
+          failures = [t for t in tests if not t["passed"]]
+          assert len(rows) == 10 and len(tests) == 20
+          assert failures and all("#0" in test["gdb"] for test in failures)
+          print(f"Recorded GDB frames for {len(failures)} mismatches")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gdb-traces
+          path: runs/c-live.json
+          retention-days: 7
