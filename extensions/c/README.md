@@ -14,6 +14,10 @@ python extensions/c/run.py --symbols --out runs/c-symbols.json
 python extensions/c/run.py --gdb --out runs/c-live.json
 ```
 
-The first command prints two outcomes per program in input order. Use `--symbols` to locate `main` without tracing a process. That worked for all eleven mismatches with GDB 16.3. Use `--gdb` on a machine that permits tracing to inspect the stack and local variables just after the final input read. Live tracing was unavailable during the pilot.
+The first command prints two outcomes per program in input order. Use `--symbols` to locate `main` without tracing a process. That worked for all eleven mismatches with GDB 16.3. Use `--gdb` on a machine that permits tracing to inspect the stack and local variables just after the final input read. The [live run](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51175115499) captured [stack frames and local variables](../../evidence/c-live.json) for all eleven mismatches.
+
+For example, the first failure in `smallest-2694af73.c` stopped with `a = b = c = 2` and `d = 3`. Strict comparisons ruled out all three tied minima, so the program printed no answer.
+
+Use the [manual workflow](../../.github/workflows/gdb.yml) to repeat the run.
 
 This exercise uses the [original submissions and license](LICENSE). It runs independently of the Python model comparison.

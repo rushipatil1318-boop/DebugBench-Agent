@@ -1,9 +1,6 @@
 name: Record the failing C inputs in GDB
 on:
   workflow_dispatch:
-  push:
-    branches: [benchmarks/c-debugger]
-    paths: [.github/workflows/gdb.yml]
 
 permissions:
   contents: read

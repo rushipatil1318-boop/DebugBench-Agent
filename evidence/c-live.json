@@ -1,0 +1,302 @@
+[
+  {
+    "program": "smallest-2694af73",
+    "tests": [
+      {
+        "test": "8",
+        "passed": true,
+        "expected": [
+          "-1"
+        ],
+        "observed": [
+          "-1"
+        ]
+      },
+      {
+        "test": "6",
+        "passed": false,
+        "expected": [
+          "2"
+        ],
+        "observed": [],
+        "gdb": "Breakpoint 1 at 0x11df: file extensions/c/smallest-2694af73.c, line 15.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/smallest-2694af73.c:15\n15\t\tif (a < b && a < c && a < d)\n#0  main () at extensions/c/smallest-2694af73.c:15\na = 2\nb = 2\nc = 2\nd = 3\n"
+      }
+    ]
+  },
+  {
+    "program": "smallest-30074a0e",
+    "tests": [
+      {
+        "test": "8",
+        "passed": true,
+        "expected": [
+          "-1"
+        ],
+        "observed": [
+          "-1"
+        ]
+      },
+      {
+        "test": "6",
+        "passed": false,
+        "expected": [
+          "2"
+        ],
+        "observed": [],
+        "gdb": "Breakpoint 1 at 0x11ff: file extensions/c/smallest-30074a0e.c, line 12.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/smallest-30074a0e.c:12\n12\t\tif(a<b && a<c && a<d)\n#0  main () at extensions/c/smallest-30074a0e.c:12\na = 2\nb = 2\nc = 2\nd = 3\n"
+      }
+    ]
+  },
+  {
+    "program": "smallest-36d8008b",
+    "tests": [
+      {
+        "test": "8",
+        "passed": true,
+        "expected": [
+          "-1"
+        ],
+        "observed": [
+          "-1"
+        ]
+      },
+      {
+        "test": "6",
+        "passed": false,
+        "expected": [
+          "2"
+        ],
+        "observed": [
+          "3"
+        ],
+        "gdb": "Breakpoint 1 at 0x11df: file extensions/c/smallest-36d8008b.c, line 9.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/smallest-36d8008b.c:9\n9\t  if (a<b && a<c && a<d)\n#0  main () at extensions/c/smallest-36d8008b.c:9\na = 2\nb = 2\nc = 2\nd = 3\ne = 32767\n"
+      }
+    ]
+  },
+  {
+    "program": "median-0cea42f9",
+    "tests": [
+      {
+        "test": "3",
+        "passed": true,
+        "expected": [
+          "6"
+        ],
+        "observed": [
+          "6"
+        ]
+      },
+      {
+        "test": "7",
+        "passed": false,
+        "expected": [
+          "9"
+        ],
+        "observed": [],
+        "gdb": "Breakpoint 1 at 0x11d8: file extensions/c/median-0cea42f9.c, line 7.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/median-0cea42f9.c:7\n7\t        if(((a>b)&&(a<c))||((a<b)&&(a>c)))\n#0  main () at extensions/c/median-0cea42f9.c:7\na = 9\nb = 9\nc = 9\n"
+      }
+    ]
+  },
+  {
+    "program": "median-1b31fa5c",
+    "tests": [
+      {
+        "test": "3",
+        "passed": true,
+        "expected": [
+          "6"
+        ],
+        "observed": [
+          "6"
+        ]
+      },
+      {
+        "test": "7",
+        "passed": false,
+        "expected": [
+          "9"
+        ],
+        "observed": [],
+        "gdb": "Breakpoint 1 at 0x11d8: file extensions/c/median-1b31fa5c.c, line 12.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/median-1b31fa5c.c:12\n12\t\tif((((num1 > num2) && (num1 < num3))) || ((num1 > num3) && (num1 < num2)))\n#0  main () at extensions/c/median-1b31fa5c.c:12\nnum1 = 9\nnum2 = 9\nnum3 = 9\n"
+      }
+    ]
+  },
+  {
+    "program": "median-1c2bb3a4",
+    "tests": [
+      {
+        "test": "7",
+        "passed": false,
+        "expected": [
+          "9"
+        ],
+        "observed": [
+          "9",
+          "9",
+          "9"
+        ],
+        "gdb": "Breakpoint 1 at 0x11d8: file extensions/c/median-1c2bb3a4.c, line 15.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/median-1c2bb3a4.c:15\n15\tif (x == y)\n#0  main () at extensions/c/median-1c2bb3a4.c:15\nx = 9\ny = 9\nz = 9\n"
+      },
+      {
+        "test": "3",
+        "passed": false,
+        "expected": [
+          "6"
+        ],
+        "observed": [],
+        "gdb": "Breakpoint 1 at 0x11d8: file extensions/c/median-1c2bb3a4.c, line 15.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/median-1c2bb3a4.c:15\n15\tif (x == y)\n#0  main () at extensions/c/median-1c2bb3a4.c:15\nx = 6\ny = 2\nz = 8\n"
+      }
+    ]
+  },
+  {
+    "program": "grade-0cea42f9",
+    "tests": [
+      {
+        "test": "9",
+        "passed": true,
+        "expected": [
+          [
+            "",
+            "failed"
+          ]
+        ],
+        "observed": [
+          [
+            "",
+            "failed"
+          ]
+        ]
+      },
+      {
+        "test": "8",
+        "passed": false,
+        "expected": [
+          [
+            "d",
+            ""
+          ]
+        ],
+        "observed": [],
+        "gdb": "Breakpoint 1 at 0x1279: file extensions/c/grade-0cea42f9.c, line 12.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/grade-0cea42f9.c:12\n12\tif(num >= a)\n#0  main () at extensions/c/grade-0cea42f9.c:12\nnum = 50\na = 80\nb = 70\nc = 60\nd = 50\n"
+      }
+    ]
+  },
+  {
+    "program": "grade-1b31fa5c",
+    "tests": [
+      {
+        "test": "9",
+        "passed": true,
+        "expected": [
+          [
+            "",
+            "failed"
+          ]
+        ],
+        "observed": [
+          [
+            "",
+            "failed"
+          ]
+        ]
+      },
+      {
+        "test": "8",
+        "passed": false,
+        "expected": [
+          [
+            "d",
+            ""
+          ]
+        ],
+        "observed": [
+          [
+            "c",
+            ""
+          ]
+        ],
+        "gdb": "Breakpoint 1 at 0x123d: file extensions/c/grade-1b31fa5c.c, line 14.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/grade-1b31fa5c.c:14\n14\t\tif(grade >= A)\n#0  main () at extensions/c/grade-1b31fa5c.c:14\nA = 80\nB = 70\nC = 60\nD = 50\ngrade = 50\n"
+      }
+    ]
+  },
+  {
+    "program": "digits-07045530",
+    "tests": [
+      {
+        "test": "3",
+        "passed": true,
+        "expected": [
+          "2\n",
+          "7\n",
+          "2\n",
+          "0\n",
+          "3\n",
+          "7\n",
+          "3\n"
+        ],
+        "observed": [
+          "2\n",
+          "7\n",
+          "2\n",
+          "0\n",
+          "3\n",
+          "7\n",
+          "3\n"
+        ]
+      },
+      {
+        "test": "2",
+        "passed": false,
+        "expected": [
+          "6\n",
+          "7\n",
+          "8\n",
+          "-9\n"
+        ],
+        "observed": [],
+        "gdb": "Breakpoint 1 at 0x11f3: file extensions/c/digits-07045530.c, line 12.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/digits-07045530.c:12\n12\t\twhile( n > 0 ){\n#0  main () at extensions/c/digits-07045530.c:12\nn = -9876\nr = -10576\nnn = 32767\n"
+      }
+    ]
+  },
+  {
+    "program": "digits-08c7ea4a",
+    "tests": [
+      {
+        "test": "3",
+        "passed": true,
+        "expected": [
+          "2\n",
+          "7\n",
+          "2\n",
+          "0\n",
+          "3\n",
+          "7\n",
+          "3\n"
+        ],
+        "observed": [
+          "2\n",
+          "7\n",
+          "2\n",
+          "0\n",
+          "3\n",
+          "7\n",
+          "3\n"
+        ]
+      },
+      {
+        "test": "2",
+        "passed": false,
+        "expected": [
+          "6\n",
+          "7\n",
+          "8\n",
+          "-9\n"
+        ],
+        "observed": [
+          "-6\n"
+        ],
+        "gdb": "Breakpoint 1 at 0x11f3: file extensions/c/digits-08c7ea4a.c, line 15.\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/usr/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, main () at extensions/c/digits-08c7ea4a.c:15\n15\tnuml = num;\n#0  main () at extensions/c/digits-08c7ea4a.c:15\nnum = -9876\nnuml = 0\nn = 0\nd0 = 512\nd1 = 0\nd2 = -1\nd3 = -1\nd4 = -134323712\nd5 = 32767\nd6 = -10752\nd7 = 32767\nd8 = -10576\nd9 = 32767\n"
+      }
+    ]
+  }
+]
