@@ -2,15 +2,15 @@
 
 [![Test DebugBench](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/workflows/ci.yml)
 
-**What helps a model fix a real bug?** On the same 42 failures, GPT-4.1 mini fixed **3 with the traceback alone, 7 with related code and 2 with optional tools**. Qwen2.5-Coder 1.5B fixed one with related code. Neither model called a tool in the main agent run.
+**If a model is shown more code, does it fix more real bugs?** I tested this on 42 of them. GPT-4.1 mini fixed **3 with only the traceback, 7 with related code and 2 with optional tools**. The small local model, Qwen2.5-Coder 1.5B, fixed just one, with related code. I also expected the models to use the tools. In the main agent run, neither of them called one.
 
-[Explore the live Azure report](https://debugbench-rushikesh.azurewebsites.net/) · [Compare the models](site/paired_models.csv) · [Read ten failure notes](evidence/README.md) · [मराठीत सुरुवात](START-HERE-MR.md)
+[Explore the live Azure report](https://debugbench-rushikesh.azurewebsites.net/) · [Compare the models](site/paired_models.csv) · [Read ten failure notes](evidence/README.md)
 
-I built DebugBench to check AI-generated patches against real [BugsInPy](THIRD_PARTY.md) tests. It runs both the buggy revision and the developer’s fix before asking a model for an edit. A patch earns a fix only when the target tests pass, every previous pass survives and no new test fails in the selected suite.
+A patch can look right and still be wrong, so I built DebugBench to run model patches against real [BugsInPy](THIRD_PARTY.md) tests. Before asking a model for anything, it runs the buggy code and the developer’s own fix. I count a bug as fixed only if the failing tests now pass, the tests that passed before still pass, and nothing new breaks in the selected suite.
 
 ## Results on 42 reproducible bugs
 
-I started with 48 cases. Five produced unusable reports and one already passed. Each remaining bug got three strategies and four variations of the agent, once per model. The [Docker controls](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51064115106) matched across runs.
+I started with 48 bugs and had to drop six: five gave unusable test reports and one already passed. Each model then tried every remaining bug once with each of three strategies and four variations of the agent. The [Docker controls](https://github.com/rushipatil1318-boop/DebugBench-Agent/actions/runs/51064115106) matched across runs.
 
 | What the model saw | GPT-4.1 mini | Qwen 1.5B | Azure median | Local median | Azure cost |
 |---|---:|---:|---:|---:|---:|
@@ -31,7 +31,7 @@ In [youtube-dl-29](evidence/azure/youtube-dl-29.diff), an unrecognized date prod
 +    return None if upload_date is None else compat_str(upload_date)
 ```
 
-[All 64 previous passes held](evidence/azure/youtube-dl-29.json), and the failing date test passed too. More context didn't always help. On `youtube-dl-33` the traceback-only patch passed, while the context-based edit was invalid. These are single runs, and 35 of the 42 bugs come from youtube-dl.
+[All 64 previous passes held](evidence/azure/youtube-dl-29.json), and the failing date test passed too. More context didn't always help. On `youtube-dl-33` the traceback-only patch passed, while the context-based edit was invalid. Please read these numbers with care: each is a single run, and 35 of the 42 bugs come from youtube-dl.
 
 ## What the model tried to change
 
